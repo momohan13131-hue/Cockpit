@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+{{CSP}}<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cockpit</title>
+{{TETE}}
+</head>
+<body>
+<main id="main">
+<section id="v-accueil" aria-label="Accueil"><div class="bande" id="bandeAccueil"><h1 style="padding-top:12px">Mon cockpit</h1><p class="sous" style="padding-bottom:22px">Ouverture…</p></div><div id="suiteAccueil"></div></section>
+<section id="v-dates" aria-label="Ce qui arrive" hidden></section>
+<section id="v-argent" aria-label="Argent" hidden></section>
+<section id="v-projets" aria-label="Projets" hidden></section>
+<section id="v-projet" aria-label="Projet" hidden></section>
+<section id="v-papiers" aria-label="Papiers" hidden></section>
+<section id="v-biens" aria-label="Biens" hidden><div class="bande fin" id="bandeBiens"></div><div id="suiteBiens"></div></section>
+<section id="v-bien" aria-label="Bien" hidden></section>
+<section id="v-annee" aria-label="L’année" hidden></section>
+<section id="v-mvts" aria-label="Entrées et dépenses" hidden></section>
+<section id="v-impot" aria-label="Impôt" hidden></section>
+</main>
+<nav aria-label="Pages">
+  <p class="marque">Mon cockpit</p>
+  <div class="ong">
+  <button type="button" data-act="vue" data-v="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9.500L12 4l8 5.500V21M9.500 21v-5.500a2.500 2.500 0 0 1 5 0V21M2.500 21h19"/></svg>Accueil</button>
+  <button type="button" data-act="vue" data-v="biens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3.500h9V21M13 9h7v12M2.500 21h19M7 7.500h3M7 11.500h3M7 15.500h3M16 13h1.500M16 17h1.500"/></svg>Biens</button>
+  <button type="button" data-act="vue" data-v="projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h13l-3 4 3 4H5"/></svg>Projets</button>
+  <button type="button" data-act="vue" data-v="argent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-7M20 16V4"/></svg>Argent</button>
+  <button type="button" class="seul" data-act="vue" data-v="papiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.500 13h6M9.500 17h6"/></svg>Papiers</button>
+  <button type="button" class="seul" data-act="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>Chercher<kbd>⌘K</kbd></button>
+  </div>
+  <button type="button" class="ajout" data-act="deposer" aria-label="Déposer quelque chose"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><em>Déposer</em><kbd class="seul">N</kbd></button>
+  <div id="etat"></div>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="feuille" aria-label="Saisie"></dialog>
+{{SCRIPTS}}
+</body>
+</html>

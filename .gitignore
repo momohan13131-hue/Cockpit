@@ -1,0 +1,4 @@
+appli/
+noms.txt
+*.json
+__pycache__/

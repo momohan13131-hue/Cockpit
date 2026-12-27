@@ -1,0 +1,38 @@
+"""Assemble Cockpit : `python3 construire.py` lit les morceaux de ce dossier et écrit l'appli prête à publier dans appli/.
+L'appli sort vide. Aucune donnée personnelle ne doit entrer dans ce dépôt : il est public."""
+import base64,glob,hashlib,json,os,re,shutil,sys
+ICI=os.path.dirname(os.path.abspath(__file__))+'/'
+L=lambda f:open(ICI+f,encoding='utf-8').read()
+O=ICI+'appli/'; os.makedirs(O,exist_ok=True)
+VERSION='5, du 27 décembre 2026'
+pol=''
+for fam,d,ws in (('Barlow','barlow',(400,500,600)),('Barlow Semi Condensed','barlow-semi-condensed',(500,600))):
+    for w in ws:
+        b=base64.b64encode(open(f'{ICI}polices/{d}-latin-{w}-normal.woff2','rb').read()).decode()
+        pol+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b}) format('woff2')}}\n"
+CSP='''<!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+'''
+TETE='''<meta name="description" content="Un cockpit personnel : ce qu'il y a à faire, l'argent, les projets, les papiers. Tout reste sur l'appareil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17305c" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1630" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cockpit">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-512.png">
+'''
+# parts/ se lit dans l'ordre des noms ; la fin du dernier morceau referme l'accolade
+app='{\n'+''.join(L('parts/'+os.path.basename(x)) for x in sorted(glob.glob(ICI+'parts/*.js'))).replace('{{VERSION}}',VERSION)
+js='\n'.join(f'<script>\n{x}</script>' for x in (L('facades.js'),L('calculs.js'),L('local.js'),app))+"\n<script>if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>"
+h=L('index.modele.html').replace('{{CSP}}',CSP).replace('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"').replace('{{TETE}}',TETE+f'<style>\n{pol}{L("style.css")}</style>').replace('{{SCRIPTS}}',js)
+open(O+'index.html','w').write(h); v=hashlib.sha256(h.encode()).hexdigest()[:10]
+json.dump({'name':'Mon cockpit','short_name':'Cockpit','lang':'fr','start_url':'./','scope':'./','display':'standalone','background_color':'#17305c','theme_color':'#17305c','icons':[{'src':'icone-180.png','sizes':'180x180','type':'image/png'},{'src':'icone-512.png','sizes':'512x512','type':'image/png'}]},open(O+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
+open(O+'sw.js','w').write(f'''// Garde l'appli sur l'appareil pour qu'elle s'ouvre sans internet. Aucune donnée personnelle ne passe ici.
+const V='cockpit-{v}',F=['./','index.html','manifest.webmanifest','icone-180.png','icone-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{{cache:'reload'}})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request)))}});
+''')
+for i in ('icone-180.png','icone-512.png'): shutil.copy(ICI+'icone/'+i,O+i)
+# noms.txt : la liste, gardée chez soi et jamais publiée, des mots qui ne doivent pas apparaître dans l'appli
+noms=[x for x in (L('noms.txt').split('\n') if os.path.exists(ICI+'noms.txt') else []) if x.strip() and re.search(r'(?<![A-Za-z])'+re.escape(x.strip())+r'(?![A-Za-z])',h)]
+if noms: sys.exit('Traces personnelles dans l’appli, à enlever avant de publier : '+', '.join(noms))
+print(len(h)//1024,'Ko dans appli/')
