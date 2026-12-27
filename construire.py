@@ -20,7 +20,8 @@ TETE='''<meta name="description" content="Un cockpit personnel : ce qu'il y a à
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-512.png">
 '''
 # parts/ se lit dans l'ordre des noms ; la fin du dernier morceau referme l'accolade
-app='{\n'+''.join(L('parts/'+os.path.basename(x)) for x in sorted(glob.glob(ICI+'parts/*.js'))).replace('{{VERSION}}',VERSION)
+INSEC=lambda s:re.sub(r"(?<=[^\s(\[{,=?:&|]) (?=[?!:;](?:[\s<'`]|$))",'\u00a0',s,flags=re.M)  # une ligne ne commence jamais par « ? » ou « : »
+app='{\n'+INSEC(''.join(L('parts/'+os.path.basename(x)) for x in sorted(glob.glob(ICI+'parts/*.js')))).replace('{{VERSION}}',VERSION)
 js='\n'.join(f'<script>\n{x}</script>' for x in (L('facades.js'),L('calculs.js'),L('local.js'),app))+"\n<script>if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>"
 h=L('index.modele.html').replace('{{CSP}}',CSP).replace('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"').replace('{{TETE}}',TETE+f'<style>\n{pol}{L("style.css")}</style>').replace('{{SCRIPTS}}',js)
 open(O+'index.html','w').write(h); v=hashlib.sha256(h.encode()).hexdigest()[:10]

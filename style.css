@@ -328,7 +328,7 @@ dialog input,dialog textarea{scroll-margin-block:22px}.envoi{flex:none;display:g
 @media (max-width:899.980px),(max-height:519.980px){
  body::before{height:var(--haut);background:var(--f1);box-shadow:0 5px 9px var(--f1)}
  nav{position:fixed;left:calc(12px + var(--gauche));right:calc(12px + var(--droite));bottom:calc(10px + var(--pied)*.55);z-index:5;display:flex;gap:10px;padding:0;border:0;background:none;pointer-events:none}
- nav .ong{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:66px;padding:0 6px;border-radius:33px;background:rgb(14 24 50/.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);pointer-events:auto}
+ nav .ong{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:66px;padding:0 6px;border-radius:33px;background:rgb(14 24 50/.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);pointer-events:auto}
  nav button{height:66px;color:#c9d4ea}nav [aria-current]{color:#fff}nav .ajout{flex:none;width:66px;border-radius:50%;background:#f7f9fd;color:#14223f;box-shadow:0 6px 18px rgb(10 18 42/.3);pointer-events:auto}nav .ajout span{width:auto;height:auto;background:none;color:inherit}nav .ajout svg{width:29px;height:29px;stroke-width:2.500}
  #toast{bottom:calc(88px + var(--pied) + var(--clavier,0px))}
  .pose main{padding-bottom:0}
