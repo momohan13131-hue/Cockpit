@@ -8,7 +8,7 @@
 <title>Mon cockpit</title>
 <meta name="description" content="Un cockpit personnel : ce qu'il y a à faire, l'argent, les projets, les papiers. Tout reste sur l'appareil.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17305c" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070c1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#16336a" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#050a1a" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cockpit">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-512.png">
 <style>
@@ -365,15 +365,14 @@ dialog input,dialog textarea{scroll-margin-block:22px}.envoi{flex:none;display:g
 
 /* ---------- Version 6 ----------
    L'accueil : une grande tuile, deux petites, une question. Le soir vient quand la journée est faite. */
-#v-accueil::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.1s;background:linear-gradient(172deg,light-dark(#0b1630,#04070f),light-dark(#142347,#070c1a) 40%,light-dark(#262e58,#0d1229) 74%,light-dark(#473c60,#17142e))}#v-accueil.nuit::before{opacity:1}body:has(#v-accueil.nuit:not([hidden]))::before{background:light-dark(#0b1630,#04070f);box-shadow:0 5px 9px light-dark(#0b1630,#04070f)}
 .jour1{display:flex;flex-direction:column;gap:12px;padding-top:12px}.jour1>*{flex:none}.jour1 .sousciel{margin:4px 0 0 6px;min-height:40px}.jour1 .sousciel h2,.sousciel h2{font-size:21px}.jour1 .grille{margin-top:-2px}.jour1 .serre .tui{min-height:70px}.jour1 .serre .tui b{-webkit-line-clamp:3}.jour1 .serre>.tui:last-child:nth-child(odd){grid-column:1/-1}
 .sousciel .lien{display:inline-flex;align-items:center;min-height:42px;margin-left:auto}
 .glisse2{position:relative}.glisse2>span{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:700 20px/1 var(--titre);color:#fff}.glisse2>.g{left:20px;opacity:var(--oui,0)}.glisse2>.d{right:20px;opacity:var(--non,0)}
-.une{position:relative;display:block;padding:19px 20px 18px;border-radius:30px;color-scheme:light;background:#f7f9fd;color:#14223f;box-shadow:0 10px 28px rgb(10 18 42/.26);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .2s ease-in,opacity .2s}
+.une{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 13px;padding:15px 16px 14px;border-radius:26px;color-scheme:light;background:#f7f9fd;color:#14223f;box-shadow:0 10px 28px rgb(10 18 42/.26);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .2s ease-in,opacity .2s}
 .une.droite{transform:translateX(112%) rotate(6deg);opacity:0}.une.gauche{transform:translateX(-112%) rotate(-6deg);opacity:0}.une.entre{animation:arrive .24s ease-out}@keyframes arrive{from{transform:translateY(16px) scale(.95);opacity:0}}
-.ligne1{display:flex;align-items:center;gap:13px;font-weight:600;font-size:16px;color:#4f5f7c}.ligne1 .fort{color:#b3205f}.ligne1 .bulle{position:static;margin-left:auto}
-.une h2{margin:14px 0 0;font-size:27px;line-height:1.12}.une h2.long{font-size:22.5px;line-height:1.18}.une h2 button{font:inherit;letter-spacing:inherit;text-align:left;text-wrap:balance;overflow-wrap:anywhere}.une .mot1{margin-top:7px;font-size:16.5px;line-height:1.4;color:#4f5f7c;text-wrap:pretty}
-.gestes{display:flex;gap:8px;margin-top:17px}.gestes button{flex:1 1 auto;min-height:52px;padding:0 10px;border-radius:26px;background:#e6edf8;color:#14223f;font-weight:600;font-size:16.5px;white-space:nowrap;transition:transform .12s}.gestes .oui{flex-grow:2.2;background:#1f62b8;color:#fff}.gestes button:active,.puces1 button:active,.petits button:active,.bien1:active{transform:scale(.98)}
+.ligne1{display:contents;font-weight:600;font-size:15px;line-height:1.3;color:#4f5f7c}.ligne1>span{grid-area:1/2}.ligne1 .fort{color:#b3205f}.ligne1 .rond{grid-area:1/1/4;width:42px;height:42px;margin-top:1px}.ligne1 .rond svg{width:23px;height:23px}.ligne1 .bulle{top:12px;right:12px}
+.une h2{grid-area:2/2;margin:1px 0 0;font-size:20.5px;line-height:1.2}.une h2.long{font-size:19px;line-height:1.22}.une h2 button{font:inherit;letter-spacing:inherit;text-align:left;text-wrap:balance;overflow-wrap:anywhere}.une .mot1{grid-area:3/2;margin-top:3px;font-size:15px;line-height:1.38;color:#4f5f7c;text-wrap:pretty}
+.gestes{grid-area:4/1/5/3;display:flex;gap:7px;margin-top:13px}.gestes button{flex:1 1 auto;min-height:46px;padding:0 10px;border-radius:23px;background:#e6edf8;color:#14223f;font-weight:600;font-size:16.5px;white-space:nowrap;transition:transform .12s}.gestes .oui{flex-grow:1.7;background:#1f62b8;color:#fff}.gestes button:active,.puces1 button:active,.petits button:active,.bien1:active{transform:scale(.98)}
 .une.fin1{cursor:default;background:rgb(255 255 255/.11);color:#fff;box-shadow:none}.fin1 .rond{background:rgb(255 255 255/.18)}.une.fin1 .mot1{color:#dbe4f4}.fin1 .gestes button{background:rgb(255 255 255/.16);color:#fff}
 /* La question du jour */
 .quand{padding:14px;border-radius:26px;background:var(--verre);color:#fff}.quand .q{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.quand .rond{width:38px;height:38px;background:rgb(255 255 255/.18)}.quand .rond svg{width:21px;height:21px}.quand .q>span,.quand .q>p{flex:1}.quand b{display:block;font-weight:600;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}.quand small{display:block;margin-top:2px;font-size:14px;color:#d6dff0}.quand .lien{flex:none;color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -405,13 +404,13 @@ dialog input,dialog textarea{scroll-margin-block:22px}.envoi{flex:none;display:g
 .voirf .piece.grand{display:block;margin:0 -8px;border-radius:14px;overflow:hidden;background:#fff}.voirf .piece.grand img{display:block;border-radius:0;background:#fff;cursor:default}.voirf .piece.grand b{display:block;padding:34px 18px;text-align:center;color:#14223f}
 @media(min-width:760px){.biens1,.pjs,.idees{grid-template-columns:1fr 1fr}}
 @media(min-width:900px) and (min-height:520px){.jour1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:12px 26px;padding-top:16px}.jour1>*{grid-column:2}.jour1>.glisse2,.jour1>.une{grid-column:1;grid-row:1/9}.pjs{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
-@media(max-width:350px){.une{padding:16px 15px 15px}.une h2{font-size:24px}.gestes button{font-size:15px;padding:0 7px}.bien1{padding-left:15px}}
+@media(max-width:350px){.une{padding:14px 13px 13px}.une h2{font-size:19px}.gestes button{font-size:15px;padding:0 7px}.bien1{padding-left:15px}}
 @media(max-width:374px){.serre .tui{gap:8px;padding:10px}.serre .tui b{font-size:14px}.serre .rond{width:34px;height:34px}}
 @media(max-width:340px){.mz h1{font-size:25px}table{font-size:13px}th,td{padding-left:4px}}
 
 /* ---------- Version 7 ----------
    Le faire maintenant : le gros bouton prend sa ligne, les réponses courtes dessous */
-.tui.crit{white-space:normal}.gestes.deux{flex-wrap:wrap}.gestes.deux .oui{flex:1 0 100%}.detache{margin-top:-4px}.detache .lien{min-height:0;font-weight:600;padding:0}.repd{display:block;color:var(--encre)}
+.tui.crit{white-space:normal}.detache{margin-top:-4px}.detache .lien{min-height:0;font-weight:600;padding:0}.repd{display:block;color:var(--encre)}
 .encart.fact{display:grid;gap:12px}.encart.fact h3{font-size:18px}form .encart .champ input,form .encart .champ select{background-color:var(--sol)}
 .segm.clair button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 10px}.segm .plus{flex:none;width:52px;display:grid;place-items:center}.segm .plus svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
 /* L'analyse */
@@ -431,11 +430,60 @@ dialog input,dialog textarea{scroll-margin-block:22px}.envoi{flex:none;display:g
 .bloc .puces2{margin:10px 0 2px}
 /* La réponse à une question */
 #trouve{display:grid;gap:12px}.rep{padding:17px 18px 12px;border-radius:22px;background:var(--voile)}.rep .gros{white-space:normal;margin:5px 0 7px}.rep .gros.long{font-size:25px;line-height:1.16}.rep a{color:var(--bleu)}.rep .et{margin:0}.rep .gris{line-height:1.45}.aussi{font-size:16px;color:var(--gris);margin-top:4px}
+
+/* La fiche d'une tâche : un texte long se lit en entier, « C'est fait » est à portée de pouce */
+.champ textarea.pousse{display:block;min-height:46px;padding:10px 13px;font-size:inherit;line-height:1.4;resize:none;overflow:hidden;border:1px solid light-dark(#8fa1ba,#5a6e8e)}
+.crits #critdit{margin-top:10px}.actions .finir{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:50px;font-size:17px}.actions .finir svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.liensT .rose{color:var(--rose)}
+/* Les cartes fondent sous la barre du bas, comme elles fondent déjà sous l'heure */
+@media (max-width:899.980px),(max-height:519.980px){nav::before{content:"";position:fixed;inset:auto 0 0;height:calc(104px + var(--pied));z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);background:color-mix(in srgb,var(--t2) 52%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)}body:has(dialog[open]) nav::before{display:none}}
+
+/* ---------- Version 8 : le ciel ----------
+   Les couleurs viennent de heure(), dans parts/068-ciel.js : le ciel suit le vrai soleil. n1 à n4 le ciel, lh la lueur de l'horizon,
+   m m2 o les murs, omb l'ombre, t1 et t2 la terre. Ici, une nuit, le temps que la page s'ouvre */
+:root{--n1:#050a1a;--n2:#0a1230;--n3:#141a44;--n4:#241e4b;--lh:#33306a;--m:#2b3a72;--m2:#36478a;--o:#1d2856;--omb:#050918;--t1:#18224c;--t2:#080d20;--or:#ffd98a}
+:root[data-ciel=jour]{--verre:rgb(12 22 48/.42)}:root[data-ciel=nuit]{--verre:rgb(255 255 255/.12)}
+body{--f1:var(--n1);--f2:var(--n2);--f3:var(--n3);--f4:var(--n4)}
+body[data-d=maison]{--f1:color-mix(in oklab,var(--n1) 56%,#5c2410);--f2:color-mix(in oklab,var(--n2) 50%,#7f3a1f);--f3:color-mix(in oklab,var(--n3) 44%,#8f4b2c);--f4:color-mix(in oklab,var(--n4) 38%,#935231)}
+body[data-d=famille]{--f1:color-mix(in oklab,var(--n1) 56%,#0b3a31);--f2:color-mix(in oklab,var(--n2) 50%,#175346);--f3:color-mix(in oklab,var(--n3) 44%,#286353);--f4:color-mix(in oklab,var(--n4) 38%,#4d6a44)}
+body[data-d=perso]{--f1:color-mix(in oklab,var(--n1) 56%,#2f1660);--f2:color-mix(in oklab,var(--n2) 50%,#4d2f86);--f3:color-mix(in oklab,var(--n3) 44%,#6f4487);--f4:color-mix(in oklab,var(--n4) 38%,#8a5070)}
+#poudre{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.scene{position:relative;transition:height .3s}.scene::before{content:"";position:absolute;inset:auto 0 0;height:calc(var(--hz)*1.75);background:linear-gradient(transparent,color-mix(in srgb,var(--lh) 22%,transparent) 46%,color-mix(in srgb,var(--lh) 78%,transparent) 76%,var(--lh));pointer-events:none}
+.voute{position:absolute;inset:0 0 auto;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}.voute::-webkit-scrollbar{display:none}
+.carteciel{position:relative;margin:0 auto}.carteciel>svg,.cons1>svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.tr{fill:none;stroke:#d3dfff;stroke-opacity:.55;stroke-width:1.3}.tr.v{stroke-opacity:.36;stroke-width:1.4;stroke-dasharray:.1 6;stroke-linecap:round}.tr.or{stroke:#ffd27a;stroke-opacity:.95;stroke-width:1.7}
+.et{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;pointer-events:none;color:var(--e);--e:#cfdcff;--d:14px}.et svg{width:var(--d);height:var(--d);fill:currentColor}
+.et::before{content:"";position:absolute;inset:calc(22px - var(--d)*1.1);border-radius:50%;background:radial-gradient(circle,var(--e),transparent 68%);opacity:.2}
+.e-fait{--e:#ffd27a;--d:25px}.e-fait::before{opacity:.42}.e-jour{--e:#fff;--d:21px}.e-jour::before{opacity:.4}.e-jour::after,.nait::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.6px solid var(--e);animation:onde 2.6s ease-out infinite}.nait::after{animation:onde .8s ease-out both}
+.creux{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff;opacity:.42}
+.nomc{position:absolute;transform:translateX(-50%);padding:5px 8px 12px;font-weight:600;font-size:14px;line-height:1.2;color:#eaf0fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 10px var(--n1),0 0 5px var(--n1),0 0 2px var(--n2)}
+@keyframes onde{from{transform:scale(.5);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.entree .et{animation:naitre .5s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i)*32ms)}.entree .tr:not(.v){stroke-dasharray:1;animation:tracer .7s ease-out both .7s}.entree :is(.tr.v,.creux,.nomc){animation:paraitre .8s both 1s}
+@keyframes naitre{from{opacity:0;transform:scale(.1)}}@keyframes tracer{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes paraitre{from{opacity:0}}
+.vole{position:fixed;z-index:9;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;color:#ffe2a4;pointer-events:none}.vole svg{width:28px;height:28px;fill:currentColor}.vole::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,#ffd98a,transparent 66%);opacity:.6}
+/* L'horizon : tes biens, fenêtres allumées quand le loyer est rentré, et la terre sous les cartes */
+.horizon{position:absolute;inset:auto 0 0;height:var(--hz);pointer-events:none}.horizon>svg{display:block;width:100%;height:100%;overflow:visible}.horizon g[data-act]{pointer-events:auto;cursor:pointer;outline:0}.horizon g[data-act]:focus-visible .hz{outline:3px solid var(--or)}
+.fm{fill:var(--m)}.fm2{fill:var(--m2)}.fo{fill:var(--o)}.fen{fill:var(--n2)}.fen.on{fill:var(--or)}.lueur{fill:url(#lueur)}.lui{stroke:var(--omb);stroke-linecap:round;stroke-linejoin:round;fill:none}.lui circle{fill:var(--omb);stroke:none}
+.hz{--v:var(--n2);--p:color-mix(in srgb,var(--n2) 72%,var(--m))}.hz.on{--v:var(--or)}
+#suiteAccueil{position:relative;isolation:isolate}#suiteAccueil::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--t1),var(--t2) 460px);box-shadow:0 40vh 0 0 var(--t2)}
+.soir.allu,.jourf.allu{--v:#ffcf70}
+/* Un projet : ses étapes en ligne d'étoiles, sa constellation sur sa page */
+.pjt>svg.fil{grid-column:1/-1;width:100%;height:auto;max-width:340px;padding:0;margin:1px 0 0;border-radius:0;background:none;stroke:none}.fil path{fill:none;stroke:light-dark(#c3d0e6,#4c629c);stroke-width:1.6}.fil .or{stroke:light-dark(#eab04a,#ffd27a);stroke-width:2}.fil circle{fill:var(--sol);stroke:light-dark(#8b9fc2,#93a8d8);stroke-width:1.9}.fil .as{fill:light-dark(#e59512,#ffd27a);stroke:none}
+.cons1{position:relative;flex:none;align-self:center;margin:0 -4px 14px 0}.cons1 .et{width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:auto}.cons1 .et::before{inset:calc(18px - var(--d)*1.1)}
+@media (max-width:899.980px),(max-height:519.980px){nav [aria-current] svg{color:var(--or)}}
+/* Derrière l'heure : rien tant qu'on est en haut de la page, le ciel continue ; dès qu'on descend, une bande cache ce qui passe */
+@media (max-width:899.980px),(max-height:519.980px){body::before{opacity:0;transition:opacity .18s;box-shadow:0 5px 9px var(--f1)}body[data-bas]::before{opacity:1}}
+/* Sur l'accueil, la carte est sous le pouce : le mot de l'appli passe en haut, il ne couvre pas ses boutons */
+@media (max-width:899.980px),(max-height:519.980px){body[data-v=accueil]>#toast{top:calc(var(--haut) + 6px);bottom:auto;background:#f7f9fd;color:#14223f;box-shadow:0 8px 24px rgb(4 8 24/.4)}}
+.demo1{display:inline-block;margin-left:9px;padding:4px 9px 5px;border-radius:11px;background:var(--or);color:#2a1b00;font:700 12.5px/1 var(--texte);vertical-align:1px}
+.mon-ia{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;padding:11px 16px 11px 12px;border-radius:22px;background:linear-gradient(100deg,#14215c,#4b3f86 70%,#80589a);color:#fff;text-align:left}.mon-ia .rond{width:42px;height:42px;background:rgb(255 255 255/.16);color:var(--or)}.mon-ia .rond svg{width:22px;height:22px;fill:currentColor;stroke:none}.mon-ia span{flex:1}.mon-ia b{display:block;font-weight:600;line-height:1.25}.mon-ia small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:#e3e8fa}.mon-ia>svg{flex:none;width:9px;fill:none;stroke:#e3e8fa;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mon-ia>svg:not(.chev){width:22px;stroke:var(--or);stroke-width:3}
+.deuxb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}.etat2 .deuxb button{grid-area:auto}
+.scene.fini::after{content:"";position:absolute;left:72%;top:6%;width:120px;height:2.4px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-28deg);opacity:0;animation:filer 7s ease-in 1.4s infinite;pointer-events:none}@keyframes filer{0%{opacity:0;translate:120px -64px}2%{opacity:1}12%{opacity:0;translate:-250px 133px}100%{opacity:0;translate:-250px 133px}}
 </style>
 </head>
 <body>
+<canvas id="poudre" aria-hidden="true"></canvas>
 <main id="main">
-<section id="v-accueil" aria-label="Accueil"><div class="bande" id="bandeAccueil"><h1 style="padding-top:12px">Mon cockpit</h1><p class="sous" style="padding-bottom:22px">Ouverture…</p></div><div id="suiteAccueil"></div></section>
+<section id="v-accueil" aria-label="Accueil"><div class="bande" id="bandeAccueil"><h1 style="padding-top:12px">Mon cockpit</h1><p class="sous" style="padding-bottom:22px">Ouverture…</p></div><div class="scene" id="scene" role="group" aria-label="Ton ciel"><div class="voute" id="voute"><div class="carteciel" id="cc"></div></div><div class="horizon" id="horizon"></div></div><div id="suiteAccueil"></div></section>
 <section id="v-dates" aria-label="Tout voir" hidden></section>
 <section id="v-fetes" aria-label="Anniversaires" hidden></section>
 <section id="v-voiture" aria-label="La voiture" hidden></section>
@@ -850,11 +898,12 @@ window.COCKPIT_LOCAL=true;
 (()=>{
  const mem=new Map(),ecoutes=new Set(),alea=()=>Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>(b%36).toString(36)).join(''),copie=o=>JSON.parse(JSON.stringify(o));
  const fini=tx=>new Promise((ok,ko)=>{tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>ko(tx.error)}),rend=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
- let bd=null,canal=null,secours=false;
- try{canal=new BroadcastChannel('mon-cockpit');canal.onmessage=async e=>{const p=e.data;if(p==='*')return location.reload();if(!bd)return;const v=await rend(bd.transaction('lignes').objectStore('lignes').get(p));v===undefined?mem.delete(p):mem.set(p,v);prevenir()}}catch{}
+ let bd=null,canal=null,secours=false;const demo=window.COCKPIT_DEMO,sacs=new Map(); // la démo vit en mémoire : elle ne lit rien et n'écrit rien sur l'appareil
+ if(!demo)try{canal=new BroadcastChannel('mon-cockpit');canal.onmessage=async e=>{const p=e.data;if(p==='*')return location.reload();if(!bd)return;const v=await rend(bd.transaction('lignes').objectStore('lignes').get(p));v===undefined?mem.delete(p):mem.set(p,v);prevenir()}}catch{}
  const prevenir=()=>ecoutes.forEach(f=>f());
  const lsGarde=()=>localStorage.setItem('mon-cockpit',JSON.stringify([...mem]));
  async function charger(){
+  if(demo){for(const [k,v] of Object.entries(demo()))mem.set(k,v);return true}
   try{bd=await new Promise((ok,ko)=>{const r=indexedDB.open('mon-cockpit',1);r.onupgradeneeded=()=>{r.result.createObjectStore('lignes');r.result.createObjectStore('fichiers')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko('bloque');setTimeout(()=>ko('lent'),6000)});
    const st=bd.transaction('lignes').objectStore('lignes'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>mem.set(x,v[i]));navigator.storage?.persist?.().catch(()=>{})}
   catch(e){bd=null;secours=true;for(const [k,v] of JSON.parse(localStorage.getItem('mon-cockpit')||'[]'))mem.set(k,v);lsGarde()}
@@ -863,6 +912,7 @@ window.COCKPIT_LOCAL=true;
  }
  async function poser(l){ // plusieurs lignes d'un coup ; null efface
   const anc=l.map(([p])=>[p,mem.get(p)]);for(const [p,v] of l)v===null?mem.delete(p):mem.set(p,copie(v));prevenir();
+  if(demo)return;
   try{if(secours)lsGarde();else{const tx=bd.transaction('lignes','readwrite'),st=tx.objectStore('lignes');for(const [p,v] of l)v===null?st.delete(p):st.put(copie(v),p);await fini(tx)}for(const [p] of l)canal?.postMessage(p)}
   catch(e){for(const [p,v] of anc)v===undefined?mem.delete(p):mem.set(p,v);prevenir();throw {code:'unavailable',message:String(e)}}
  }
@@ -872,16 +922,16 @@ window.COCKPIT_LOCAL=true;
  const doc=p=>({id:p.split('/').pop(),path:p,get:async()=>vue(p),set:v=>poser([[p,v]]),delete:()=>poser([[p,null]]),onSnapshot:f=>ecoute(()=>f(vue(p)))});
  const db={doc,collection:c=>({path:c,doc:i=>doc(c+'/'+(i||alea())),onSnapshot:f=>ecoute(()=>{const docs=[...mem.keys()].filter(k=>k.startsWith(c+'/')).sort().map(vue);f({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})})})};
  // la lecture du fichier se fait avant d'ouvrir la transaction, sinon elle se ferme toute seule
- const assets={upload:async b=>{const data=await b.arrayBuffer(),i=alea(),tx=bd.transaction('fichiers','readwrite');tx.objectStore('fichiers').put({type:b.type,data},i);await fini(tx);return {id:i,contentType:b.type,sizeBytes:b.size}}};
+ const assets={upload:async b=>{const data=await b.arrayBuffer(),i=alea();if(demo){sacs.set(i,new Blob([data],{type:b.type}));return {id:i,contentType:b.type,sizeBytes:b.size}}const tx=bd.transaction('fichiers','readwrite');tx.objectStore('fichiers').put({type:b.type,data},i);await fini(tx);return {id:i,contentType:b.type,sizeBytes:b.size}}};
  const downloads={async save({filename,data}){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
  const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},deB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
  let pret=null;
  window.claude={
-  use:async n=>{try{await (pret??=charger())}catch{return null}return {db,assets:bd?assets:null,downloads}[n]??null},
-  async fichier(i){const f=bd&&await rend(bd.transaction('fichiers').objectStore('fichiers').get(i));return f?new Blob([f.data],{type:f.type}):null},
+  use:async n=>{try{await (pret??=charger())}catch{return null}return {db,assets:bd||demo?assets:null,downloads}[n]??null},
+  async fichier(i){if(demo)return sacs.get(i)||null;const f=bd&&await rend(bd.transaction('fichiers').objectStore('fichiers').get(i));return f?new Blob([f.data],{type:f.type}):null},
   async copie(){const fichiers={};if(bd){const st=bd.transaction('fichiers').objectStore('fichiers'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>fichiers[x]={type:v[i].type,b64:b64(v[i].data)})}return JSON.stringify({cockpit:1,date:new Date().toISOString(),lignes:Object.fromEntries(mem),fichiers})},
   async recharge(o){if(![1,2,3].includes(o?.cockpit)||typeof o.lignes!=='object'||!o.lignes['reglages/app'])throw 'pas une copie';
-   if(bd){const tx=bd.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers');l.clear();f.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const [i,x] of Object.entries(o.fichiers||{}))f.put({type:x.type,data:deB64(x.b64)},i);await fini(tx)}
+   if(demo)throw 'demo';if(bd){const tx=bd.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers');l.clear();f.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const [i,x] of Object.entries(o.fichiers||{}))f.put({type:x.type,data:deB64(x.b64)},i);await fini(tx)}
    mem.clear();for(const [p,v] of Object.entries(o.lignes))mem.set(p,v);if(secours)lsGarde();prevenir();canal?.postMessage('*')}
  };
 })();
@@ -920,7 +970,7 @@ const DEPENSES=['Travaux','Syndic','STEG','SONEDE','Internet','Assurance','Impô
 const FREQ=[[0,'Une seule fois'],[1,'Tous les mois'],[2,'Tous les 2 mois'],[3,'Tous les 3 mois'],[6,'Tous les 6 mois'],[12,'Tous les ans']],FREQT=[FREQ[0],[-7,'Toutes les semaines'],...FREQ.slice(1)];
 const GENRES={tache:'Tâche',projet:'Projet',papier:'Papier',loyer:'Loyer reçu',depense:'Dépense',entree:'Entrée',avenir:'À payer',mensuel:'Chaque mois',idee:'Idée',fete:'Anniversaire',cadeau:'Idée cadeau'};
 const COL={biens:'biens',mouvements:'tous',echeances:'ech',taches:'taches',projets:'projets',papiers:'papiers',comptes:'comptes',releves:'releves',mensuel:'mensuel',boite:'boite',mots:'mots',suivis:'suivis',fetes:'fetes',voitures:'voitures',compteurs:'compteurs',litiges:'litiges',faits:'faits'};
-const lireL=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},garderL=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const DEMO=!!window.COCKPIT_DEMO,sac=new Map(),lireL=(k,d)=>{if(DEMO)return sac.get(k)??d;try{return localStorage.getItem(k)??d}catch{return d}},garderL=(k,v)=>{if(DEMO)return void sac.set(k,v);try{localStorage.setItem(k,v)}catch{}};
 const S={vue:'accueil',mois:'',devise:lireL('devise','D'),reg:{taux:3.33,debut:''},pret:0,f:{type:'',bien:'',q:''},form:null,projet:'',bien:'',mvts:[],fr:[],frise:'',etape:'',qp:'',auto:'',ouvert:'',litige:'',anaB:'',anaM:'',anaT:''};
 for(const k of Object.values(COL))S[k]=[];
 let db=null,dl=null,as=null;
@@ -1073,7 +1123,7 @@ function grande(i){
  const [q,fort]=presseDit(i),m=motDe(i),t=tiersDe(i),r=i.k==='tache'&&remplirDe(i.x),neuve=S.une&&S.une!==i.cle;S.une=i.cle;
  return `<div class="glisse2"><span class="g" aria-hidden="true">${ouiDe(i)}</span><span class="d" aria-hidden="true">Demain</span><article class="une d-${domDi(i)}${i.c===2?' urg':''}${neuve?' entre':''}" data-act="${i.k==='loyers'?'vue':'ouvre'}" ${i.k==='loyers'?'data-v="biens"':''} ${attr(i.cle)}>
  <p class="ligne1"><i class="rond">${dessinIco(icoDi(i))}</i><span${fort?' class="fort"':''}>${q}</span>${motsDe(i.cle).length?`<i class="bulle">${BULLE}</i>`:''}</p><h2${nomC(i).length>36?' class="long"':''}><button type="button" data-act="${i.k==='loyers'?'vue':'ouvre'}" ${i.k==='loyers'?'data-v="biens"':''} ${attr(i.cle)}>${joli(nomC(i))}</button></h2>${m?`<p class="mot1">${m}</p>`:''}
- <div class="gestes${r?' deux':''}">${r?`<button type="button" class="oui" data-act="faire" data-id="${esc(i.x.id)}">${r.nom}</button>`:''}<button type="button"${r?'':' class="oui"'} data-act="jfait" ${attr(i.cle)}>${ouiDe(i)}</button><button type="button" data-act="jdemain" ${attr(i.cle)}>Demain</button>${t?`<button type="button" data-act="${t[0]}" ${t[1]}>${t[2]}</button>`:''}</div></article></div>`;
+ <div class="gestes">${r?`<button type="button" class="oui" data-act="faire" data-id="${esc(i.x.id)}">${r.court}</button>`:''}<button type="button"${r?'':' class="oui"'} data-act="jfait" ${attr(i.cle)}>${ouiDe(i)}</button><button type="button" data-act="jdemain" ${attr(i.cle)}>Demain</button>${t&&!r?`<button type="button" data-act="${t[0]}" ${t[1]}>${t[2]}</button>`:''}</div></article></div>`;
 }
 /* Une question par jour, pour que rien ne reste sans date : d'abord celles qu'on n'a jamais posées, la plus vieille en premier */
 const lireQ=()=>{try{const q=JSON.parse(lireL('question','{}'));return {vues:{},...q}}catch{return {vues:{}}}};
@@ -1092,13 +1142,13 @@ function blocQuestion(){
  if(q.dit)return `<div class="quand"><div class="q"><i class="rond">${coche}</i><p>${esc(q.dit)}</p>${q.reste?'<button type="button" class="lien" data-act="qencore">Une autre</button>':''}</div></div>`;
  const t=q.t,a=age(t);return `<div class="quand"><button type="button" class="q" data-act="ouvre" data-cle="t:${esc(t.id)}"><i class="rond">${dessinIco(icoTache(t))}</i><span><b>${joli(t.titre)}, quand ?</b>${a>2?`<small>Ça attend ${ageDit(t)}</small>`:projetDe(t.projet)?`<small>${esc(projetDe(t.projet).nom)}</small>`:''}</span></button><div class="puces1">${joursQ().map(([n,d])=>`<button type="button" data-act="qdate" data-id="${esc(t.id)}" data-j="${d}">${n}</button>`).join('')}<button type="button" data-act="qjamais" data-id="${esc(t.id)}">Jamais</button></div></div>`;
 }
+const NOVICE=(n=>(garderL('ciel1',n+1),n<4))(+lireL('ciel1',0)||0); // les quatre premières fois, l'accueil dit ce qu'est une étoile
 const ENTIERS=['','Une chose faite','Deux choses faites','Trois choses faites','Quatre choses faites','Cinq choses faites','Six choses faites'];
 function vueAccueil(){
- const j=auj(),d=tout(),F=Vie.focus(d,j),on=F.filter(i=>!i.dort),vide=rienDedans(),cop=S.reg.copie?ecart(S.reg.copie,j):-1,an=+j.slice(0,4),{l,faits,remis}=vide?{l:[],faits:0,remis:0}:duJour(on),n=l.length,suite=on.length-n;
- $('bandeAccueil').innerHTML=`<div class="haut"><span class="jour">${maj1(nomJour(j))} ${date(j,0)}</span><span class="outils"><button type="button" data-act="chercher" aria-label="Chercher"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6.500"/><path d="m14.500 14.500 5 5"/></svg></button><button type="button" data-act="reglages" aria-label="Réglages"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h10M17 6h3M2 16h3M10 16h10"/><circle cx="14.500" cy="6" r="2.500"/><circle cx="7.500" cy="16" r="2.500"/></svg></button></span></div>
- <h1>${vide?'Prêt à servir':n>1?`${n} choses t’attendent`:n?'Une chose t’attend':suite||faits||remis?'C’est tout pour aujourd’hui':'Rien ne t’attend'}</h1>${vide?'<p class="sous">Charge ton fichier de départ, ou commence de zéro.</p>':n&&suite?`<p class="sous">${suite>1?`Les ${suite} autres viendront après.`:'Une autre viendra après.'}</p>`:''}`;
- $('v-accueil').classList.toggle('nuit',!vide&&!n);
- if(vide){$('suiteAccueil').innerHTML=`<div class="corps"><div class="bloc"><h2>Ton fichier de départ</h2><p class="gris" style="margin:6px 0 14px">Tes biens, tes projets et tes dates, déjà rangés. Il sert aussi à reprendre une copie de secours.</p><label class="btn plein fich">Choisir le fichier<input type="file" id="fdebut" accept=".json,.txt,application/json,text/plain"></label><p class="err" id="errd" role="alert" style="margin-top:10px" hidden></p></div><div class="bloc"><h2>De zéro</h2><p class="gris" style="margin:6px 0 14px">Une phrase suffit pour commencer.</p><button type="button" class="btn" data-act="deposer">Déposer quelque chose</button></div></div>`;return}
+ const novice=DEMO||NOVICE,j=auj(),d=tout(),F=Vie.focus(d,j),on=F.filter(i=>!i.dort),vide=rienDedans(),cop=S.reg.copie?ecart(S.reg.copie,j):-1,an=+j.slice(0,4),{l,faits,remis}=vide?{l:[],faits:0,remis:0}:duJour(on),n=l.length,suite=on.length-n;
+ $('bandeAccueil').innerHTML=`<div class="haut"><span class="jour">${maj1(nomJour(j))} ${date(j,0)}${DEMO?'<em class="demo1">Démo</em>':''}</span><span class="outils"><button type="button" data-act="chercher" aria-label="Chercher"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6.500"/><path d="m14.500 14.500 5 5"/></svg></button><button type="button" data-act="reglages" aria-label="Réglages"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h10M17 6h3M2 16h3M10 16h10"/><circle cx="14.500" cy="6" r="2.500"/><circle cx="7.500" cy="16" r="2.500"/></svg></button></span></div>
+ <h1>${vide?'Prêt à servir':n>1?`${n} choses t’attendent`:n?'Une chose t’attend':suite||faits||remis?'C’est tout pour aujourd’hui':'Rien ne t’attend'}</h1>${vide?`<p class="sous">${DEMO?'Ton ciel est vide. On le remplit ?':'Charge ton fichier de départ, ou commence de zéro.'}</p>`:n&&novice?'<p class="sous">Une étoile s’allume quand c’est fait.</p>':n&&suite?`<p class="sous">${suite>1?`Les ${suite} autres viendront après.`:'Une autre viendra après.'}</p>`:''}`;
+ if(vide){$('suiteAccueil').innerHTML=`<div class="corps">${DEMO?'':`<div class="bloc"><h2>Ton fichier de départ</h2><p class="gris" style="margin:6px 0 14px">Tes biens, tes projets et tes dates, déjà rangés. Il sert aussi à reprendre une copie de secours.</p><label class="btn plein fich">Choisir le fichier<input type="file" id="fdebut" accept=".json,.txt,application/json,text/plain"></label><p class="err" id="errd" role="alert" style="margin-top:10px" hidden></p></div>`}<div class="bloc"><h2>Tu as déjà une IA ?</h2><p class="gris" style="margin:6px 0 14px">Elle te connaît. Donne-lui ce texte, colle sa réponse ici, et ton ciel s’allume.</p><button type="button" class="btn plein" data-act="monia">Copier le texte pour ton IA</button></div><div class="bloc"><h2>De zéro</h2><p class="gris" style="margin:6px 0 14px">Une phrase suffit pour commencer.</p><button type="button" class="btn" data-act="deposer">Déposer quelque chose</button></div></div>`;return scene([],0,true)}
  if(!n)S.une='';
  // la copie de secours et les règles d'impôt : ce qui s'use tout seul se rappelle tout seul
  const copie=cop>14||cop<0,regles=S.biens.length>0&&an>=2027&&j>=an+'-01-10'&&(S.reg.regles||0)<an,pt=S.reg.point,semaine=!(pt&&ecart(pt,j)<7&&!(jourDe(j).getDay()===0&&pt!==j)),bo=S.boite.length,pro=Vie.avenir(d,j)[0];
@@ -1109,6 +1159,7 @@ function vueAccueil(){
  ${blocQuestion()}
  ${petits.length?`<div class="petits">${petits.map(([a,s,b,c])=>`<button type="button" data-act="${a}"><i class="rond">${s}</i><span><b>${b}</b><small>${c}</small></span>${chevron}</button>`).join('')}</div>`:''}
  <div class="sousciel"><h2>Sous la main</h2></div><div class="grille serre">${tui({act:'vue',att:'data-v="papiers"',ico:'papiers',nom:'Papiers',sous:pa?pl(pa,'à renouveler','à renouveler'):S.papiers.length?pl(S.papiers.length,'rangé','rangés'):'Ranger le premier',cls:'off'})}${tui({act:'vue',att:'data-v="fetes"',ico:'gateau',nom:'Anniversaires',sous:fe?`${esc(fe.f.nom)}, ${dansN(ecart(j,fe.r.q))}`:'Noter le premier',cls:'off'})}${tui({act:'vue',att:'data-v="voiture"',ico:'voiture',nom:au>1?'Les voitures':'La voiture',sous:sousAutos(),cls:'off'})}${tui({act:'vue',att:'data-v="compteurs"',svg:dessinIco('jauge'),nom:'Compteurs',sous:sousCompteurs(),cls:'off'})}</div></div><div id="etat2" class="etat2"></div>`;
+ scene(l,faits);
 }
 
 /* ---------- Tout voir : rien ne se perd ----------
@@ -1117,7 +1168,7 @@ const SYMB={tache:'<i class="sy tache"></i>',du:'<i class="sy du"></i>',papier:'
 const quandL=i=>i.k==='litige'?`Rien de noté depuis ${Vie.duree(ecart(i.p,auj()))}`:i.k==='fete'?maj1(dansN(ecart(auj(),i.p))):i.q==='a'?'Cette semaine':i.tard?`En retard de ${Vie.duree(-ecart(auj(),i.q))}`:i.q?jourC(i.q):'';
 /* Une ligne, quelle que soit la chose : son dessin, son nom, quand, et à quoi elle se rattache */
 function rangDe(i,dit){const t=i.k==='tache'&&i.x,b=bienDi(i),l=i.k==='loyers',a=i.k==='papier'?'papier':i.k==='bail'?'bien':l?'vue':'ouvre';
- return `<li><button type="button" class="rangt d-${domDi(i)}${i.c===2?' urg':''}" data-act="${a}" ${a==='ouvre'?attr(i.cle):l?'data-v="biens"':`data-id="${esc(i.x.id||'')}"`}><i class="rond">${dessinIco(icoDi(i))}</i><span><b>${joli(i.k==='papier'?i.x.nom:nomC(i))}</b><small>${[dit,combien(i),t&&t.freq?freqDit(t.freq):''].filter(Boolean).join(', ')}${t||i.k==='du'||i.k==='piece'||i.k==='papier'?appart(i.x):i.k==='compteur'&&b?plaque(b):''}</small></span>${motsDe(i.cle).length?`<i class="bulle">${BULLE}</i>`:''}</button></li>`}
+ return `<li><button type="button" class="rangt d-${domDi(i)}${i.c===2?' urg':''}" data-act="${a}" ${a==='ouvre'?attr(i.cle):l?'data-v="biens"':`data-id="${esc(i.x.id||'')}"`}><i class="rond">${dessinIco(icoDi(i))}</i><span><b>${joli(i.k==='papier'?i.x.nom:nomC(i))}</b><small><span>${[dit,combien(i),t&&t.freq?freqDit(t.freq):''].filter(Boolean).join(', ')}</span>${t||i.k==='du'||i.k==='piece'||i.k==='papier'?appart(i.x):i.k==='compteur'&&b?plaque(b):''}</small></span>${motsDe(i.cle).length?`<i class="bulle">${BULLE}</i>`:''}</button></li>`}
 const T1=t=>({k:'tache',x:t,cle:'t:'+t.id,q:t.date||'',c:Vie.critDe(t)});
 function vueDates(){
  const j=auj(),d=tout(),F=Vie.focus(d,j),on=F.filter(i=>!i.dort),dort=F.filter(i=>i.dort),ven=Vie.avenir(d,j),mm=S.frise&&ven.some(v=>v.date.slice(0,7)===S.frise)?S.frise:'',vus=new Set(F.map(i=>i.cle)),lim=plusJours(j,30);
@@ -1134,7 +1185,7 @@ const freqDit=f=>(FREQT.find(q=>q[0]===f)?.[1].toLowerCase()||`tous les ${esc(f)
 const frise=(ven,mm)=>`<div class="frise">${Array.from({length:12},(_,i)=>ajoutMois(mc(),i)).map(m=>{const l=ven.filter(v=>v.date.slice(0,7)===m);return `<button type="button" data-act="frise" data-m="${m}" aria-pressed="${m===mm}" aria-label="${maj1(nomMois(m,1))} : ${l.length?pl(l.length,'date','dates'):'rien'}"${l.length?'':' disabled'}><span>${l.slice(0,6).map(v=>SYMB[v.k]).join('')}</span><small>${nomMois(m)[0].toUpperCase()}</small></button>`}).join('')}</div><p class="cles">${SYMB.tache}à faire ${SYMB.du}à payer ${SYMB.papier}date limite${ven.some(v=>v.k==='fete')?` ${SYMB.fete}anniversaire`:''}</p>`;
 
 /* À valider : une carte à la fois, à la couleur de son domaine */
-const deCarte=b=>b.projet&&projetDe(b.projet)?projetDe(b.projet):b.bien&&b.bien!=='FR'?{domaine:'tunisie',icone:'cle',...b}:b.genre==='fete'||b.genre==='cadeau'?{domaine:'famille',icone:b.genre==='fete'?'gateau':'cadeau'}:b.genre==='tache'&&!b.icone?{...b,icone:icoTache(b)}:b;
+const deCarte=b=>b.projet&&projetDe(b.projet)?projetDe(b.projet):b.genre==='mensuel'?{...b,domaine:b.domaine||(b.devise==='D'?'tunisie':'perso'),icone:'monnaie'}:b.bien&&b.bien!=='FR'?{domaine:'tunisie',icone:'cle',...b}:b.genre==='fete'||b.genre==='cadeau'?{domaine:'famille',icone:b.genre==='fete'?'gateau':'cadeau'}:b.genre==='tache'&&!b.icone?{...b,icone:icoTache(b)}:b;
 const ouCarte=b=>b.projet&&projetDe(b.projet)?projetDe(b.projet).nom:DOMAINES[domDe(deCarte(b))];
 function detail(b){
  if(b.genre==='projet')return `${b.but?`<p>${esc(b.but)}</p>`:''}${b.etapes?.length?`<ul class="et">${b.etapes.map(e=>`<li>${esc(Array.isArray(e)?e[0]:e)}</li>`).join('')}</ul>`:''}`;
@@ -1146,7 +1197,7 @@ function detail(b){
 const carte=b=>`<div class="carte d-${domDe(deCarte(b))}" data-carte="${esc(b.id)}"><p class="etiq">${pastille(deCarte(b),'ptite')}${esc(ouCarte(b))}${b.genre==='tache'&&critT(b)||`<span>${GENRES[b.genre]||'Note'}</span>`}</p><h3>${esc(b.titre||b.nom)}</h3>${detail(b)}${b.fichier?'<p class="gris petit">Avec la photo.</p>':''}${b.pourquoi?`<p class="gris petit">${esc(b.pourquoi)}</p>`:''}<div class="actions"><button type="button" class="btn" data-act="bnon" data-id="${esc(b.id)}">Non</button><button type="button" class="btn" data-act="bmod" data-id="${esc(b.id)}">Modifier</button><button type="button" class="btn plein" data-act="boui" data-id="${esc(b.id)}">Oui</button></div></div>`;
 const tacheNeuve=o=>({titre:'',date:'',projet:'',bien:'',freq:0,note:'',rang:Date.now()+Math.random(),cree:auj(),fait:'',semaine:'',...o});
 /* Un projet et ses étapes, d'un coup. Une étape est une phrase, ou une phrase et sa date */
-const opsProjet=(p,b)=>[['projets',p,{nom:b.titre,but:b.but||'',etat:b.etat||'cours',ordre:Date.now(),touche:auj(),cible:b.cible||null,mis:b.mis||null,parMois:b.parMois||null,forme:b.forme||'',domaine:b.domaine||'',icone:b.icone||'',...(b.jour?{jour:b.jour}:{}),...(b.retour?{retour:b.retour}:{}),...(b.budget?{budget:b.budget}:{}),...(b.modele?{modele:b.modele}:{}),...(b.valises?.length?{valises:b.valises.map(t=>({t,ok:0}))}:{})}],...(b.etapes||[]).map((e,i)=>{const [t,d]=Array.isArray(e)?e:[e,''];return ['taches',id(),tacheNeuve({titre:t,date:d||'',projet:p,rang:i+1})]})];
+const opsProjet=(p,b)=>[['projets',p,{nom:b.titre,but:b.but||'',etat:b.etat||'cours',ordre:Date.now(),touche:auj(),cible:b.cible||null,mis:b.mis||null,parMois:b.parMois||null,forme:b.forme||'',domaine:b.domaine||'',icone:b.icone||'',...(b.jour?{jour:b.jour}:{}),...(b.retour?{retour:b.retour}:{}),...(b.budget?{budget:b.budget}:{}),...(b.modele?{modele:b.modele}:{}),...(b.valises?.length?{valises:b.valises.map(t=>({t,ok:0}))}:{})}],...(b.etapes||[]).map((e,i)=>{const [t,d,ok]=Array.isArray(e)?e:[e,''];return ['taches',id(),tacheNeuve({titre:t,date:d||'',projet:p,rang:i+1,...(ok?{fait:auj()}:{})})]})];
 /* La personne d'un anniversaire, retrouvée par son nom */
 const feteDe=n=>{const q=Vie.plat(n||'').replace(/^(mon|ma|mes) /,'').trim();return q&&S.fetes.find(f=>Vie.plat(f.nom).replace(/^(mon|ma|mes) /,'')===q)};
 const feteNeuve=o=>({nom:'',jour:'',annee:null,avant:Vie.AVANT_FETE,idees:'',offerts:[],...o}),avecIdee=(f,t)=>({...f,idees:[...lignesDe(f.idees),t].join('\n')}),lignesDe=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean),jourFete=mj=>date('2000-'+mj,0);
@@ -1196,7 +1247,7 @@ const parDate=l=>[...l].sort((a,b)=>{const j=auj(),x=a.jour&&(a.retour||a.jour)>
 const parDomaine=l=>{const o=Object.keys(DOMAINES);return [...l].sort((a,b)=>o.indexOf(domDe(a))-o.indexOf(domDe(b)))};
 const ligneTache=(t,ou)=>`<li${t.fait?' class="faite"':''}><button type="button" class="coche${t.fait?' oui':''}" data-act="${t.fait?'defait':'fait'}" data-id="${esc(t.id)}" aria-label="${t.fait?'Remettre à faire':'Fait'} : ${esc(t.titre)}">${coche}</button><button type="button" class="corpsl" data-act="tache" data-id="${esc(t.id)}"><b>${joli(t.titre)}</b>${t.date||t.note||t.freq||t.qui||t.fait&&t.rep||!t.fait&&Vie.critDe(t)||ou&&appart(t)||t.bien?`<small>${t.fait?'':critT(t)}${t.date||t.freq||t.note?`<span>${[[t.date?`<span class="${!t.fait&&t.date<auj()?'rose':''}">${maj1(quand(t.date).replace(/^le /,''))}</span>`:'',t.freq?freqDit(t.freq):''].filter(Boolean).join(', '),joli(t.note)].filter(Boolean).join('. ')}</span>`:''}${t.fait&&t.rep?`<span class="repd">${joli(t.rep)}</span>`:''}${quiEt(t)}${ou==='projet'?(projetDe(t.projet)?appart({projet:t.projet}):''):ou?appart(t):appart({bien:t.bien})}</small>`:''}</button></li>`;
 function carteProjet(p){const s=suivante(p),o=objectifDe(p),e=etapesDe(p),dort=p.touche&&ecart(p.touche,auj())>21;
- return `<article class="pj d-${domDe(p)}"><button type="button" class="pjt" data-act="projet" data-id="${esc(p.id)}">${dessinIco(icoDe(p))}<span><b>${esc(p.nom)}</b>${p.jour||p.but?`<small>${rebours(p)||esc(p.but)}</small>`:''}</span><em>${avancement(p)}</em>${o||e.length?`<i class="j fin1"><i style="width:${(o?o.p:e.filter(t=>t.fait).length/e.length)*100}%"></i></i>`:''}</button>${s?`<ul class="fos">${ligneTache(s)}</ul>`:`<button type="button" class="lien" data-act="projet" data-id="${esc(p.id)}">Choisir la prochaine étape</button>`}${dort?`<p class="rose petit">Rien n’a bougé depuis ${pl(Math.floor(ecart(p.touche,auj())/7),'semaine','semaines')}.</p>`:''}</article>`}
+ return `<article class="pj d-${domDe(p)}"><button type="button" class="pjt" data-act="projet" data-id="${esc(p.id)}">${dessinIco(icoDe(p))}<span><b>${esc(p.nom)}</b>${p.jour||p.but?`<small>${rebours(p)||esc(p.but)}</small>`:''}</span><em>${avancement(p)}</em>${o?`<i class="j fin1"><i style="width:${o.p*100}%"></i></i>`:e.length?filEtoiles(parRang(e)):''}</button>${s?`<ul class="fos">${ligneTache(s)}</ul>`:`<button type="button" class="lien" data-act="projet" data-id="${esc(p.id)}">Choisir la prochaine étape</button>`}${dort?`<p class="rose petit">Rien n’a bougé depuis ${pl(Math.floor(ecart(p.touche,auj())/7),'semaine','semaines')}.</p>`:''}</article>`}
 const rangProjet=(p,mot)=>`<div class="idee d-${domDe(p)}"><button type="button" data-act="projet" data-id="${esc(p.id)}"><i class="rond">${dessinIco(icoDe(p))}</i><span><b>${esc(p.nom)}</b>${p.but?`<small>${esc(p.but)}</small>`:''}</span></button><button type="button" class="lien" data-act="${mot==='Lancer'?'lance':'etat'}" data-id="${esc(p.id)}" data-e="cours">${mot}</button></div>`;
 /* Où tu vas : ce que tu construis, à la date où tu l'auras à ce rythme, et les dates lointaines */
 function blocCap(){
@@ -1241,7 +1292,7 @@ function vueProjet(){
  const p=projetDe(S.projet);if(!p){S.vue='projets';return rendu()}
  const e=etapesDe(p),o=objectifDe(p),af=e.filter(t=>!t.fait),fa=e.filter(t=>t.fait),m=p.forme==='maison',id1=`data-id="${esc(p.id)}"`,sous=[rebours(p),p.jour?datesP(p):''].filter(Boolean).join(', ')||p.but||({pause:'En pause',idee:'Une idée',fini:'Terminé'}[p.etat]||''),bu=blocBudget(p),bi=blocBillets(p),va=blocValises(p),plus=[p.jour?'':['fprojet','Une date'],bu?'':['fprojet','Un budget'],bi?'':['plusp','Des billets','billets'],va?'':['plusp','Une liste à emporter','valises']].filter(Boolean);$('v-projet').className='d-'+domDe(p);
  $('v-projet').innerHTML=`<div class="bande${m?' avec':' fin'}"><div class="haut"><button type="button" class="retour" data-act="vue" data-v="projets">${fleche}Projets</button><button type="button" class="retour" data-act="fprojet">Modifier</button></div>
- <div class="mz"><div><h1>${m?'':`<i class="gico">${dessinIco(icoDe(p))}</i>`}${esc(p.nom)}</h1><p class="sous">${esc(sous)}</p>${p.jour&&p.but?`<p class="sous but1">${esc(p.but)}</p>`:''}</div>${m?`<span class="fac grande">${facade('chantier','att')}${facade('maison','pei')}</span>`:''}</div></div><div class="corps">
+ <div class="mz"><div><h1>${m?'':`<i class="gico">${dessinIco(icoDe(p))}</i>`}${esc(p.nom)}</h1><p class="sous">${esc(sous)}</p>${p.jour&&p.but?`<p class="sous but1">${esc(p.but)}</p>`:''}</div>${m?`<span class="fac grande">${facade('chantier','att')}${facade('maison','pei')}</span>`:cielProjet(p)}</div></div><div class="corps">
  ${bu}${m||p.cible?`<div class="bloc">${o?`<div class="titre2"><h2>Mis de côté</h2><span class="gros moyen" id="opc">${pc(o.p)}</span></div><i class="j gd"><i style="width:${o.p*100}%"></i></i><p class="gris">${eur(o.mis)} sur ${eur(p.cible)}${o.lies?', d’après tes comptes':''}. Il manque ${eur(o.reste)}.</p>
  <label class="champ" style="margin-top:18px"><span>Si tu mets <b id="cv">${eur(p.parMois||0)}</b> par mois</span><input type="range" id="curseur" min="0" max="${Math.max(2000,Math.ceil((p.parMois||0)/500)*500)}" step="50" value="${p.parMois||0}"></label><p class="gros moyen" id="cq">${quandPret(p,p.parMois||0)}</p>`:`<h2>La somme à réunir</h2><p class="gris" style="margin:6px 0 14px">Fixe-la, et ${m?'la maison se construit à mesure que tu mets de côté':'tu verras où tu en es'}.</p><button type="button" class="btn plein" data-act="fprojet">Fixer la somme</button>`}</div>`:''}
  <div class="bloc"><h2>${e.length?`${fa.length?pl(fa.length,'étape faite','étapes faites'):'Aucune étape faite'} sur ${e.length}`:'Étapes'}</h2>${e.length?`<i class="j"><i style="width:${fa.length/e.length*100}%"></i></i>`:''}<ul class="fos">${af.map(t=>ligneTache(t)).join('')}</ul><form class="ajoutl" data-f="etape"><input id="etape" autocomplete="off" maxlength="120" placeholder="${af.length?'Une autre étape':'La prochaine étape'}" aria-label="Nouvelle étape" value="${esc(S.etape)}"><button class="btn">Ajouter</button></form>${fa.length?`<details><summary>Ce qui est fait</summary><ul class="fos">${fa.map(t=>ligneTache(t)).join('')}</ul></details>`:''}</div>
@@ -1322,7 +1373,7 @@ function vueBiens(){
 function carteBien(b,m,F){
  const j=auj(),q=moisDu(b),e=etatP(b,q),c=etatP(b,periode(b,m)),d=Calc.echus(S,debut(),j).find(x=>x.b.id===b.id),dort=d&&F.find(i=>i.cle===`l:${b.id}|${d.m}`)?.dort,l=F.filter(i=>!i.dort&&!['loyer','loyers'].includes(i.k)&&bienDi(i)===b),on=d&&!dort||l.length>0;
  const [t,p,rose]=d&&!dort?[d.tard?`Loyer en retard${d.du&&ecart(d.du,j)>0?' de '+Vie.duree(ecart(d.du,j)):''}`:'Loyer à recevoir',`${arg(d.r)} pour ${nomP(b,d.m)}`,d.tard]:dort?['Loyer remis à plus tard',`${arg(d.r)}, ${quand(dort)}`]:!e.a&&!c.a&&!c.r?['Vide en ce moment','']:q>m&&c.r?['Loyer reçu',e.a?`Le prochain ${e.du?quand(e.du):'en '+nomMois(q)}`:'']:[`Prochain loyer ${e.du?quand(e.du):'en '+nomMois(q)}`,arg(e.reste)];
- return `<button type="button" class="bien1${on?' on':''}" data-act="bien" data-id="${esc(b.id)}"><span><b>${esc(b.nom)}</b><em${rose?' class="rose"':''}>${t}</em>${p?`<small>${maj1(p)}</small>`:''}${l.length?`<small class="af1${l.some(i=>i.tard||i.c===2)?' rose':''}">${esc(l[0].k==='piece'?(l[0].x.piece==='com'?'À déclarer à la mairie':'Attestation à demander'):l[0].k==='revision'?nomC(l[0]).replace(/,.*$/,''):nomC(l[0]).replace(new RegExp(',? (de |d’)?'+b.nom.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'),''))}${l.length>1?`, et ${pl(l.length-1,'autre','autres')}`:''}</small>`:''}</span><i class="fac2">${facade(b.forme,on?'jourf':'soir')}</i></button>`;
+ return `<button type="button" class="bien1${on?' on':''}" data-act="bien" data-id="${esc(b.id)}"><span><b>${esc(b.nom)}</b><em${rose?' class="rose"':''}>${t}</em>${p?`<small>${maj1(p)}</small>`:''}${l.length?`<small class="af1${l.some(i=>i.tard||i.c===2)?' rose':''}">${esc(l[0].k==='piece'?(l[0].x.piece==='com'?'À déclarer à la mairie':'Attestation à demander'):l[0].k==='revision'?nomC(l[0]).replace(/,.*$/,''):nomC(l[0]).replace(new RegExp(',? (de |d’)?'+b.nom.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'),''))}${l.length>1?`, et ${pl(l.length-1,'autre','autres')}`:''}</small>`:''}</span><i class="fac2">${facade(b.forme,(on?'jourf':'soir')+(rentre(b)?' allu':''))}</i></button>`;
 }
 function ligneVenir(e){const tard=e.date<auj(),cle=cleDu(e),nom=esc(titre(e)),tag=e.pot?'div':'button',b=bienDe(e.bien),c=Vie.critDu(e);
  return `<li><${tag} class="corpsl"${e.pot?'':` type="button" data-act="${e.loi?'taxe':'ech'}" ${cle}`}><b>${nom}</b><small>${c===2&&plusJours(e.date,-Vie.AVANT[2])<=auj()?etiqCrit(2):''}<span class="${tard?'rose':''}">${maj1((e.montant?(e.type==='entree'?'+':'')+montantDe(e)+', ':'')+(tard?'à payer depuis le ':e.loi||e.pot||e.cat==='Impôts'?'avant le ':'le ')+date(e.date))}${e.freq?', '+freqDit(e.freq):''}</span>${b?plaque(b):''}</small></${tag}><button type="button" class="btn" data-act="${e.loi?'taxe':'payer'}" ${cle} aria-label="${nom} : ${e.type==='entree'?'reçu':'payé'}">${e.type==='entree'?'C’est reçu':'C’est payé'}</button></li>`}
@@ -2010,7 +2061,7 @@ function remplirDe(t){ // ce que la tâche demande, ou rien
  if(!t||t.fait)return null;const r=Vie.remplir(t.titre);if(!r)return null;const b=bienDe(t.bien)||bienCite(t.titre),simple=()=>({f:'reponse',choix:r.choix,l:r.l||[]});let q=r;
  if(r.f==='piece'){const p=b&&piecesDe(b).filter(x=>x.piece===r.p&&!x.non).sort((x,y)=>x.ok-y.ok)[0];q=p?{f:'piece',b,p}:r.p==='ass'?{f:'papier',papier:'Assurance habitation'}:simple()}
  else if(r.f==='bail')q=b?{f:'bail',b}:simple();else if(r.f==='somme')q=projetDe(t.projet)?r:simple();
- q.nom=q.f==='reponse'?(q.choix?'Noter mon choix':'Noter la réponse'):'Le faire maintenant';return q;
+ q.nom=q.f==='reponse'?(q.choix?'Noter mon choix':'Noter la réponse'):'Le faire maintenant';q.court=q.f==='reponse'?(q.choix?'Choisir':'Répondre'):'Le faire';return q;
 }
 /* À quelle voiture on pense : celle qui est nommée, sinon celle du pays, sinon la seule */
 function autoCitee(t,pays){const s=phraseDe(t.titre),n=S.voitures.find(v=>s.includes(phraseDe(v.nom)));if(n)return n.id;const p=pays||(domDe(projetDe(t.projet)||{})==='tunisie'?'TN':''),l=S.voitures.filter(v=>!p||(v.pays==='TN'?'TN':'FR')===p);return l.length===1?l[0].id:'_'}
@@ -2322,6 +2373,137 @@ Object.assign(ACTF,{
  demande:t=>{const f=S.form;f.v.q=t.dataset.q;dessineForm()},
  verspage:t=>{const v=t.dataset.v,an=t.dataset.an;if(v==='analyse'){S.anaB=t.dataset.id||'';S.anaM=''}if(an){const [a,z]=bornes(),m=an+S.mois.slice(4);S.mois=m<a?a:m>z?z:m}else if(v==='biens')S.mois=moisSuivi();fermer();aller(v)}
 });
+/* ---------- Le ciel ----------
+   Un projet en cours est une constellation, une étape est une étoile : elle s'allume quand c'est fait.
+   À l'horizon, tes biens : une fenêtre s'allume quand le loyer est rentré. Le ciel est à l'heure, il suit le vrai soleil. */
+const FORMES={
+ maison:{p:[[76,8],[12,62],[12,130],[52,130],[76,88],[100,130],[140,130],[140,62]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]},
+ cle:{p:[[40,6],[8,42],[40,78],[72,42],[114,42],[158,42],[158,90],[114,84]],t:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[4,7]]},
+ page:{p:[[26,8],[92,8],[126,42],[126,140],[26,140],[52,74],[98,74],[52,106],[98,106]],t:[[0,1],[1,2],[2,3],[3,4],[4,0],[5,6],[7,8]]},
+ plante:{p:[[76,142],[76,94],[34,82],[12,40],[58,48],[96,34],[138,20],[122,66]],t:[[0,1],[1,2],[2,3],[3,4],[4,1],[1,5],[5,6],[6,7],[7,1]]},
+ voilier:{p:[[8,106],[36,140],[116,140],[144,106],[72,106],[72,8],[128,86],[24,86]],t:[[0,1],[1,2],[2,3],[3,4],[4,0],[4,5],[5,6],[6,4],[5,7],[7,4]]},
+ voiture:{p:[[8,104],[14,70],[44,62],[62,30],[106,30],[128,62],[148,72],[148,104],[114,104],[42,104]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0]]},
+ coeur:{p:[[76,136],[14,72],[36,22],[76,50],[116,22],[138,72]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]},
+ gateau:{p:[[14,140],[14,92],[40,92],[40,56],[76,56],[76,12],[112,56],[112,92],[138,92],[138,140]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[4,6],[6,7],[7,8],[8,9],[9,0],[2,7]]},
+ cadeau:{p:[[18,58],[18,142],[76,142],[134,142],[134,58],[76,58],[42,18],[110,18]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[5,2],[5,6],[5,7]]},
+ livre:{p:[[76,46],[10,22],[10,112],[76,136],[142,112],[142,22]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,3]]},
+ fusee:{p:[[76,4],[44,50],[44,104],[8,140],[76,132],[144,140],[108,104],[108,50],[76,74]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[2,6]]},
+ escalier:{p:[[6,140],[50,140],[50,98],[94,98],[94,56],[138,56],[138,14]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]},
+ etoile:{p:[[76,8],[116,134],[10,56],[142,56],[36,134]],t:[[0,1],[1,2],[2,3],[3,4],[4,0]]},
+ ourse:{p:[[4,30],[44,18],[78,38],[106,62],[100,106],[150,116],[160,66]],t:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]}};
+const FORMEI={maison:'maison',immeuble:'maison',outils:'maison',cle:'cle',facture:'page',papiers:'page',mairie:'page',calendrier:'page',plante:'plante',valise:'voilier',train:'voilier',soleil:'voilier',voiture:'voiture',famille:'coeur',gateau:'gateau',cadeau:'cadeau',ecole:'livre',mallette:'fusee',ampoule:'fusee',appareil:'fusee',monnaie:'escalier'};
+const formeDe=p=>FORMES[FORMEI[icoDe(p)]||'etoile'],ASTRE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C12.900 8 16 11.100 23.500 12 16 12.900 12.900 16 12 23.500 11.100 16 8 12.900.5 12 8 11.100 11.100 8 12 .5z"/></svg>';
+/* Autant de places que d'étapes : s'il y a plus d'étapes que de pointes, des étoiles se posent au milieu des plus longs traits */
+function places(f,n){const p=f.p.map(x=>[...x]),t=f.t.map(x=>[...x]);while(p.length<n){let i=0,d=-1;t.forEach(([a,b],k)=>{const q=Math.hypot(p[a][0]-p[b][0],p[a][1]-p[b][1]);if(q>d+.5){d=q;i=k}});const [a,b]=t[i];p.push([(p[a][0]+p[b][0])/2,(p[a][1]+p[b][1])/2]);t.splice(i,1,[a,p.length-1],[p.length-1,b])}return {p,t}}
+const etoileDe=(t,jour)=>({cle:'t:'+t.id,id:t.id,nom:t.titre,e:t.fait||t.dernier===auj()?'fait':jour.has('t:'+t.id)?'jour':'todo'}),parRang=l=>[...l].sort((a,b)=>(a.rang||0)-(b.rang||0)||(a.id<b.id?-1:1));
+/* Les constellations du jour : les projets en cours, puis ce qui n'a pas de projet (ce qui y a été fait reste allumé une semaine) */
+function groupesCiel(jour){
+ const j=auj(),G=parDate(S.projets.filter(p=>p.etat==='cours')).map(p=>({id:p.id,nom:p.nom,f:formeDe(p),l:parRang(S.taches.filter(t=>t.projet===p.id)).map(t=>etoileDe(t,jour))})),r=S.taches.filter(t=>!projetDe(t.projet)&&(!t.fait||ecart(t.fait,j)<7));
+ if(r.length)G.push({id:'',nom:'Le reste',f:FORMES.ourse,l:parRang(r).map(t=>etoileDe(t,jour))});return G;
+}
+/* Une constellation dans sa case : ses traits, ses étoiles, son nom */
+function trace(g,x,y,s,o={}){
+ const {p,t}=places(g.f,g.l.length),P=p.map(([a,b])=>[Math.round((x+a*s)*10)/10,Math.round((y+b*s)*10)/10]),L=g.l;let l='',e='';
+ for(const [a,b] of t){const on=L[a]&&L[b],or=on&&L[a].e==='fait'&&L[b].e==='fait';l+=`<path class="tr${or?' or':on?'':' v'}"${on?' pathLength="1"':''} d="M${P[a]}L${P[b]}"/>`}
+ P.forEach(([a,b],i)=>{const q=L[i];e+=q?`<button type="button" class="et e-${q.e}" style="left:${a}px;top:${b}px" data-et="${esc(q.id)}" data-act="etoile" aria-label="${esc(q.nom)}${q.e==='fait'?', fait':''}">${ASTRE}</button>`:`<i class="creux" style="left:${a}px;top:${b}px"></i>`});
+ return {l,e,P:L.map((q,i)=>[q.id,...P[i]])};
+}
+const taille=f=>{const X=f.p.map(p=>p[0]),Y=f.p.map(p=>p[1]);return [Math.min(...X),Math.max(...X),Math.min(...Y),Math.max(...Y)]};
+/* Chaque constellation a sa place, sur une ou deux rangées, un peu décalée pour que ça ressemble à un ciel */
+const DEC=[[-5,3],[7,-6],[-2,6],[5,4],[-7,-4],[3,7],[-3,-6],[6,2]];
+function dessineCiel(G,W,H){
+ const n=G.length,r=n>2&&H>=196?2:1,h1=Math.ceil(n/r),R=r===2?[G.slice(0,h1),G.slice(h1)]:[G],h0=9,hc=(H-h0)/r,LA=Math.max(W,h1*124);let l='',e='',nm='',P=[],k=0;
+ R.forEach((R1,i)=>{const w=LA/R1.length;R1.forEach((g,j)=>{const [x0,x1,y0,y1]=taille(g.f),[dx,dy]=DEC[k++%8],s=Math.min((w-48)/(x1-x0),(hc-44)/(y1-y0),n<3?1.12:.92),dl=(x1-x0)*s/2+22,cx=Math.max(dl,Math.min(LA-dl,w*(j+.5)+(R1.length>1||r>1?dx*1.6:0))),y=h0+hc*i+(hc-26-(y1-y0)*s)/2+(r>1?dy*.7:0),d=trace(g,cx-(x0+x1)/2*s,y-y0*s,s);
+  l+=d.l;e+=d.e;P.push(...d.P);nm+=`<button type="button" class="nomc" style="left:${Math.round(cx)}px;top:${Math.round(y+(y1-y0)*s+5)}px;max-width:${Math.round(w-4)}px" ${g.id?`data-act="projet" data-id="${esc(g.id)}"`:'data-act="vue" data-v="dates"'}>${esc(g.nom)}</button>`})});
+ return {html:`<svg width="${LA}" height="${H}" aria-hidden="true">${l}</svg>${e}${nm}`,LA,P};
+}
+/* L'horizon : tes biens posés sur la terre, quelqu'un sur un toit. Sans bien, un village */
+const LUI=(x,y,k=1)=>`<g class="lui" transform="translate(${x} ${y}) scale(${k})" stroke-width="5.200"><path d="M0-16.500c-4 5-5 10-3.500 16.500"/><path d="M-3 0l15-8.500 5.500 10" stroke-width="4.600"/><path d="M0-14l12 4.500" stroke-width="3.400"/><circle cx="3" cy="-22.500" r="5"/></g>`;
+const fenV=(x,y,on)=>`<path class="fen${on?' on':''}" transform="translate(${x} ${y})" d="M-8 27V8a8 8 0 0 1 16 0V27z"/>${on?`<circle class="lueur" cx="${x}" cy="${y+14}" r="34"/>`:''}`;
+const village=n=>`<rect class="fm" x="262" y="34" width="68" height="117"/><rect class="fm2" x="258" y="30" width="76" height="6" rx="1"/><circle class="fm2" cx="122" cy="20" r="2.600"/><path class="fm2" d="M83 62a39 39 0 0 1 78 0z"/><rect class="fm" x="74" y="61" width="96" height="90"/><rect class="fm2" x="70" y="58" width="104" height="5" rx="1"/><rect class="fo" x="-30" y="80" width="104" height="71"/><rect class="fm" x="-30" y="76" width="107" height="6" rx="1"/><rect class="fo" x="170" y="100" width="92" height="51"/><rect class="fm" x="167" y="96" width="98" height="6" rx="1"/><path class="fm" d="M340 90a27 27 0 0 1 54 0z"/><rect class="fo" x="330" y="89" width="90" height="62"/><rect class="fm" x="327" y="87" width="93" height="5" rx="1"/>${[[103,84],[141,84],[296,60],[30,100],[367,106]].map(([x,y],i)=>fenV(x,y,i<n)).join('')}${LUI(206,94)}`;
+const rentre=b=>{const e=etatP(b,periode(b,moisSuivi()));return e.ok||!!e.r};
+function horizon(faits){
+ const B=S.biens.slice(0,6),n=B.length;if(!n)return village(Math.min(5,faits));
+ const k=Math.min(.82,350/(n*108)),w=100*k,g=(390-n*w)/(n+1),bas=151,H=b=>(DESSINS[b.forme]||DESSINS.immeuble)[0]*k,plats=B.map((b,i)=>({i,h:H(b),f:b.forme})).filter(x=>['petit','local'].includes(x.f)).sort((a,b)=>a.h-b.h)[0];
+ let s=`<rect class="fo" x="-600" y="${bas-24}" width="1600" height="25"/><rect class="fm" x="-600" y="${bas-28}" width="1600" height="5"/>`;
+ B.forEach((b,i)=>{const h=H(b),x=g+i*(w+g),on=rentre(b);s+=`${on?`<circle class="lueur" cx="${x+w/2}" cy="${bas-h*.5}" r="${w*.8}"/>`:''}<g data-act="bien" data-id="${esc(b.id)}" data-toit="${esc(b.id)}" role="button" tabindex="0" aria-label="${esc(b.nom)}${on?', loyer rentré':''}"><rect x="${x-2}" y="${bas-h}" width="${w+4}" height="${h}" fill="transparent"/><svg x="${x}" y="${bas-h}" width="${w}" height="${h+.5}" viewBox="0 0 100 ${(DESSINS[b.forme]||DESSINS.immeuble)[0]}" class="hz${on?' on':''}">${(DESSINS[b.forme]||DESSINS.immeuble)[1]()}</svg></g>`});
+ const L=plats?[g+plats.i*(w+g)+w*.36,bas-plats.h+(plats.f==='petit'?5:5)*k]:[g*.5+(w+g)*Math.min(1,n-1)-2,bas-27];return s+LUI(L[0],L[1]);
+}
+
+/* Le vrai soleil : son lever et son coucher, calculés pour la ville du fuseau de l'appareil. Rien à demander à internet */
+const VILLES={'Europe/Paris':[48.85,2.35],'Africa/Tunis':[36.8,10.18]};
+function soleil(d){
+ const [la,lo]=VILLES[Intl.DateTimeFormat().resolvedOptions().timeZone]||[46,-d.getTimezoneOffset()/4],N=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)-new Date(d.getFullYear(),0,1,12))/864e5)+1,r=Math.PI/180,D=-23.44*r*Math.cos(2*Math.PI/365*(N+10)),b=2*Math.PI*(N-81)/364,eq=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),c=(Math.sin(-.833*r)-Math.sin(la*r)*Math.sin(D))/(Math.cos(la*r)*Math.cos(D)),m=12-lo/15-d.getTimezoneOffset()/60-eq/60,a=Math.acos(Math.max(-1,Math.min(1,c)))/r/15;
+ return [m-a,m+a];
+}
+const TEINTES={nuit:['050a1a','0a1230','141a44','241e4b','33306a','2b3a72','36478a','1d2856','050918','18224c','080d20'],aube0:['060c20','0d1639','1e2255','4a3563','7d5176','303f79','3f5093','202b5c','080d20','1b2450','0a1026'],rose:['0f1c42','24386f','52497f','91607f','f0a78c','6d6b9c','8583b2','4c4d80','111a3c','3a3a68','161d42'],jour:['16336a','23508f','2f5f9d','4672aa','a9cbec','e2eaf6','f6f9fe','b9c9e2','20345f','3f64a2','1f3a72'],soir:['111d45','333a74','664675','965a76','f09a78','75638f','9079a4','4f4677','121a3a','3b3463','151a3d'],brune:['080f28','121b45','25285c','44325f','6d4672','303f79','3f5093','202b5c','080d20','1e2653','0a1028']};
+function heure(){
+ const d=new Date(),h=d.getHours()+d.getMinutes()/60,[lv,co]=soleil(d),K=[[co-23.9,'soir'],[co-23.1,'brune'],[co-21.8,'nuit'],[lv-2,'nuit'],[lv-.9,'aube0'],[lv+.1,'rose'],[lv+1.5,'jour'],[co-1.5,'jour'],[co+.1,'soir'],[co+.9,'brune'],[co+2.2,'nuit'],[lv+24,'nuit']].filter((x,i,a)=>!i||x[0]>a[i-1][0]),i=Math.max(1,K.findIndex(x=>x[0]>h)),A=TEINTES[K[i-1][1]],B=TEINTES[K[i][1]],t=Math.max(0,Math.min(1,(h-K[i-1][0])/(K[i][0]-K[i-1][0]))),m=(x,y)=>'#'+[0,2,4].map(k=>Math.round(parseInt(x.substr(k,2),16)*(1-t)+parseInt(y.substr(k,2),16)*t).toString(16).padStart(2,'0')).join(''),z=document.documentElement;
+ ['n1','n2','n3','n4','lh','m','m2','o','omb','t1','t2'].forEach((n,k)=>z.style.setProperty('--'+n,m(A[k],B[k])));z.dataset.ciel=parseInt(m(A[2],B[2]).slice(3,5),16)>56?'jour':'nuit';
+}
+/* La poussière d'étoiles : dessinée une fois, elle ne bouge pas, elle ne coûte rien */
+function poudre(){
+ const c=$('poudre'),w=innerWidth,h=Math.max(innerHeight,document.body.clientHeight),r=Math.min(2,devicePixelRatio||1);if(!w||!h||c.dataset.t===w+'x'+h)return;c.dataset.t=w+'x'+h;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);let g=7;const al=()=>(g=(g*16807)%2147483647)/2147483647,cx=t=>w*(.98-t*.92),cy=t=>h*(.05+t*.55);
+ for(let i=0;i<7;i++){const t=i/6,q=x.createRadialGradient(cx(t),cy(t),0,cx(t),cy(t),w*.3);q.addColorStop(0,'rgba(176,186,255,.07)');q.addColorStop(1,'rgba(176,186,255,0)');x.fillStyle=q;x.fillRect(0,0,w,h)}
+ for(let i=0;i<360;i++){const t=al(),e=(al()+al()+al()-1.5)*w*.24;x.globalAlpha=.1+al()*.32;x.fillStyle='#e6ecff';x.beginPath();x.arc(cx(t)+e*.62,cy(t)+e*.78,.25+al()*.55,0,7);x.fill()}
+ for(let i=0;i<210;i++){const y=al()**1.5*h*.92;x.globalAlpha=.12+al()*.5*(1-y/h);x.fillStyle=al()>.8?'#ffe3b0':'#dfe8ff';x.beginPath();x.arc(al()*w,y,.35+al()*.85,0,7);x.fill()}
+}
+
+/* La scène de l'accueil. Elle prend la place qui reste, pour que la chose à faire tombe juste sous le pouce */
+const CI={P:new Map(),vus:null,toits:null,une:1,html:''};
+function scene(L,faits,vide){
+ const z=$('scene'),v=$('voute'),cc=$('cc'),W=$main.clientWidth,etroit=matchMedia('(max-width:899.980px),(max-height:519.980px)').matches,une=document.querySelector('#suiteAccueil .une,#suiteAccueil .bloc'),haut=$('bandeAccueil').offsetHeight,hz=etroit?Math.min(112,Math.max(78,innerHeight*.13)):132;
+ const libre=etroit&&une?$main.clientHeight-parseFloat(getComputedStyle($main).paddingBottom)-parseFloat(getComputedStyle($main).paddingTop)-haut-Math.min(une.offsetHeight,250)-18:360,court=vide||libre<hz+96,H0=Math.round(Math.max(court?hz+16:hz+118,Math.min(libre,vide?hz+120:court?hz+96:hz+(etroit?300:236)))),ou=W+'x'+innerHeight+court,H=CI.ou===ou?Math.min(CI.H,H0):H0,hc=H-Math.round(hz*.8);CI.ou=ou;CI.H=H; // d'une carte à l'autre, le ciel ne remonte pas : il ne ferait que sauter
+ z.style.height=H+'px';z.style.setProperty('--hz',hz+'px');v.style.height=hc+'px';
+ const jour=new Set(L.map(i=>i.cle)),G=court?[]:groupesCiel(jour),d=dessineCiel(G,W,hc);
+ if(d.html!==CI.html){CI.html=d.html;cc.style.width=d.LA+'px';cc.style.height=hc+'px';cc.innerHTML=d.html}
+ $('horizon').innerHTML=`<svg viewBox="0 0 390 151" preserveAspectRatio="xMidYMax meet"><defs><radialGradient id="lueur"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>${horizon(faits)}</svg>`;
+ CI.P=new Map(d.P.map(([i,x,y])=>[i,[x,y]]));
+ const E=new Map(G.flatMap(g=>g.l.map(q=>[q.id,q.e]))),T=new Map(S.biens.map(b=>[b.id,rentre(b)])),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(CI.une&&!calme&&!vide){CI.une=0;z.classList.add('entree');cc.querySelectorAll('.et').forEach((e,i)=>e.style.setProperty('--i',i));setTimeout(()=>z.classList.remove('entree'),2600)}
+ else if(!calme){let n=0;if(CI.vus)for(const [i,e] of E)if(e==='fait'&&CI.vus.has(i)&&CI.vus.get(i)!=='fait')allume(()=>cc.querySelector(`.et[data-et="${CSS.escape(i)}"]`),n++,i);if(CI.toits)for(const [i,e] of T)if(e&&CI.toits.get(i)===false)allume(()=>z.querySelector(`[data-toit="${CSS.escape(i)}"]`),n++)}
+ CI.vus=E;CI.toits=T;
+ z.classList.toggle('fini',!vide&&!L.length&&faits>0); // la journée est finie : une étoile filante passe de temps en temps
+}
+/* Ce qui vient d'être fait part de la carte et va s'allumer là-haut */
+function allume(ou,n,i){
+ const c=ou();if(!c)return;if(i){const x=CI.P.get(i)?.[0]||0,v=$('voute');if(x<v.scrollLeft+20||x>v.scrollLeft+v.clientWidth-20)v.scrollTo({left:x-v.clientWidth/2,behavior:'smooth'})}c.style.opacity=i?0:'';
+ setTimeout(()=>{const f=ou();if(!f)return;const a=document.querySelector('#suiteAccueil .une')?.getBoundingClientRect(),b=f.getBoundingClientRect();f.style.opacity=i?0:'';if(!a||!b.width){f.style.opacity='';return}
+  const x0=a.left+40,y0=Math.min(innerHeight-120,a.top+40),x1=b.left+b.width/2,y1=b.top+b.height/2,v=document.createElement('span'),k=[];v.className='vole';v.innerHTML=ASTRE;document.body.append(v);
+  for(let q=0;q<=20;q++){const t=q/20,u=1-(1-t)**2.1;k.push({left:x0+(x1-x0)*u-Math.sin(t*Math.PI)*44+'px',top:y0+(y1-y0)*t+'px',transform:`scale(${.5+Math.sin(t*Math.PI)*.8+t*.5}) rotate(${t*200}deg)`})}
+  v.animate(k,{duration:950,easing:'cubic-bezier(.45,.05,.4,1)'}).onfinish=()=>{v.remove();const g=ou();if(!g)return;g.style.opacity='';if(i){g.classList.add('nait');g.animate([{transform:'scale(2.6)'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1.2)'});setTimeout(()=>g.classList.remove('nait'),900)}else g.animate([{filter:'brightness(2.2)'},{filter:'none'}],{duration:700})}},260+n*380);
+}
+/* Le doigt est plus gros qu'une étoile : la plus proche répond */
+const procheE=e=>{const r=$('cc').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=30;for(const [i,[a,c]] of CI.P){const q=Math.hypot(a-x,c-y);if(q<d){d=q;b=i}}return b};
+/* Le texte à coller dans l'IA qu'on a déjà. Elle rend un tableau, l'appli en fait des cartes, et c'est toi qui gardes ou non */
+const POUR_IA=()=>`Tu me connais déjà. Sers-toi de ce que tu sais de moi, de ta mémoire et de nos conversations, pour remplir mon appli, SophAI, qui range ma vie : mes projets, ce que j'ai à faire, les anniversaires, les papiers, ce qui revient chaque mois.
+
+Réponds uniquement avec un tableau JSON dans un bloc de code. Rien avant, rien après. Nous sommes le ${auj()}.
+
+Les objets possibles :
+{"genre":"projet","titre":"Vacances d'été","but":"Une semaine à la mer","domaine":"famille","icone":"valise","jour":"${plusJours(auj(),180)}","etapes":[{"titre":"Choisir les dates","fait":true},{"titre":"Réserver le train","date":"${plusJours(auj(),30)}"}]}
+{"genre":"tache","titre":"Appeler le dentiste","date":"${plusJours(auj(),3)}","crit":1}
+{"genre":"fete","titre":"Maman","jour":"03-12","annee":1960}
+{"genre":"papier","titre":"Passeport","fin":"${plusJours(auj(),400)}"}
+{"genre":"mensuel","titre":"Loyer","montant":900,"devise":"€","sens":"depense"}
+{"genre":"idee","titre":"Apprendre la photo","domaine":"perso"}
+
+domaine : maison, famille ou perso. icone : maison, cle, plante, valise, voiture, famille, gateau, cadeau, ecole, mallette, papiers, outils, monnaie ou etoile. crit : 0 normal, 1 important, 2 critique. Les dates s'écrivent AAAA-MM-JJ.
+
+Mes règles :
+- N'invente rien. Si tu n'es pas sûr, laisse de côté.
+- 6 projets au plus, 3 à 8 étapes chacun, "fait" à true pour ce qui est déjà derrière moi.
+- Des titres courts, qui commencent par un verbe.
+- Jamais de mot de passe, de numéro de carte ou de compte, ni rien sur la santé.
+- Si tu ne sais presque rien de moi, pose-moi cinq questions d'abord, puis fais le tableau.`;
+const copieTexte=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const z=document.createElement('textarea');z.value=t;z.style.cssText='position:fixed;opacity:0';(feuille.open?feuille:document.body).append(z);z.select();let ok=false;try{ok=document.execCommand('copy')}catch{}z.remove();return ok}};
+const ACTG={redemo:()=>{location.hash='';location.reload()},demovide:()=>{location.hash='vide';location.reload()},
+ monia:async()=>{const ok=await copieTexte(POUR_IA());if(S.form?.genre!=='depot')ouvrir({genre:'depot',v:{texte:''},fichiers:[]});if(!ok)return erreur('Le téléphone n’a pas voulu copier. Touche encore une fois.','depot');releve();S.form.copie=1;dessineForm()},etoile:t=>{const x=S.taches.find(q=>q.id===t.dataset.et);if(x)x.fait?ACT.tache({dataset:{id:x.id}}):ACT.ouvre({dataset:{cle:'t:'+x.id}})}};
+/* Les étapes d'un projet, en une petite ligne d'étoiles */
+const ZIG=[17,8,20,11,6,18,9,21,10,15];
+function filEtoiles(l){const n=l.length,p=n>1?Math.min(40,296/(n-1)):0,X=i=>Math.round((12+i*p)*10)/10,Y=i=>ZIG[i%10],r=n>12?6:9;return `<svg class="fil" viewBox="0 0 320 28" aria-hidden="true">${l.slice(1).map((t,i)=>`<path class="${t.fait&&l[i].fait?'or':''}" d="M${X(i)} ${Y(i)}L${X(i+1)} ${Y(i+1)}"/>`).join('')}${l.map((t,i)=>t.fait?`<path class="as" transform="translate(${X(i)-r} ${Y(i)-r}) scale(${r/12})" d="M12 .5C12.900 8 16 11.100 23.500 12 16 12.900 12.900 16 12 23.500 11.100 16 8 12.900.5 12 8 11.100 11.100 8 12 .5z"/>`:`<circle cx="${X(i)}" cy="${Y(i)}" r="${n>12?2.8:3.6}"/>`).join('')}</svg>`}
+/* La constellation d'un projet, dans l'en-tête de sa page */
+function cielProjet(p){const l=parRang(S.taches.filter(t=>t.projet===p.id));if(!l.length)return '';const f=formeDe(p),[x0,x1,y0,y1]=taille(f),s=Math.min(116/(x1-x0),112/(y1-y0)),w=Math.round((x1-x0)*s)+28,h=Math.round((y1-y0)*s)+28,d=trace({f,l:l.map(t=>etoileDe(t,new Set()))},14-x0*s,14-y0*s,s);return `<div class="cons1" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}" aria-hidden="true">${d.l}</svg>${d.e}</div>`}
 /* ---------- Affichage ---------- */
 const VUES={accueil:vueAccueil,dates:vueDates,argent:vueArgent,projets:vueProjets,projet:vueProjet,papiers:vuePapiers,biens:vueBiens,bien:vueBien,annee:vueAnnee,mvts:vueMvts,impot:vueImpot,analyse:vueAnalyse,litige:vueLitige,fetes:vueFetes,voiture:vueVoiture,compteurs:vueCompteurs},ONGLET={dates:'accueil',papiers:'accueil',fetes:'accueil',voiture:'accueil',compteurs:'accueil',bien:'biens',annee:'biens',mvts:'biens',impot:'biens',analyse:'biens',litige:'biens',projet:'projets'};
 function rendu(){
@@ -2329,13 +2511,13 @@ function rendu(){
  const [a,z]=bornes();if(!S.mois)S.mois=mc()<debut()?debut():mc();if(S.mois<a)S.mois=a;if(S.mois>z)S.mois=z;
  const f=document.activeElement,fi=$main.contains(f)&&f.id,fv=f?.value,fs=fi&&f.type!=='range'?f.selectionStart:0;
  VUES[S.vue]();
- const pr=S.vue==='projet'&&projetDe(S.projet);document.body.dataset.d=pr?domDe(pr):'';
+ const pr=S.vue==='projet'&&projetDe(S.projet);document.body.dataset.d=pr?domDe(pr):'';document.body.dataset.v=S.vue;
  for(const v of Object.keys(VUES))$('v-'+v).hidden=v!==S.vue;
  const o=ONGLET[S.vue]||S.vue;document.querySelectorAll('nav [data-v]').forEach(b=>b.dataset.v===o?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  const g=fi&&$(fi);if(g&&g!==f&&'value' in g){g.value=fv;g.focus({preventScroll:true});try{g.setSelectionRange(fs,fs)}catch{}}
  etatLocal();if(S.form?.genre==='depot'&&S.form.ids)dessineForm();if(S.form?.genre==='point')dessineForm();if(S.form?.genre==='tuile'){releve();dessineForm()}majPastille();
 }
-const etatLocal=()=>{const c=S.reg.copie,n=c?ecart(c,auj()):-1;const h=`<b>Tout est sur cet appareil</b><span>${n<0?'Pas encore de copie de secours':'Copie de secours : '+(n===0?'aujourd’hui':n===1?'hier':`il y a ${n} jours`)}</span><button type="button" data-act="sauver">Faire une copie</button>`;for(const z of [$('etat'),$('etat2')])if(z){z.innerHTML=h;z.className=(z.id==='etat2'?'etat2 ':'')+(n<0||n>14?'vieux':'')}};
+const etatLocal=()=>{if(DEMO){for(const z of [$('etat'),$('etat2')])if(z){z.innerHTML='<b>'+(location.hash==='#vide'?'Un essai':'Une famille inventée')+'</b><span>Rien n’est enregistré.</span><span class="deuxb"><button type="button" data-act="demovide">Avec ma vie à moi</button><button type="button" data-act="redemo">Recommencer</button></span>';z.className=z.id==='etat2'?'etat2':''}return}const c=S.reg.copie,n=c?ecart(c,auj()):-1;const h=`<b>Tout est sur cet appareil</b><span>${n<0?'Pas encore de copie de secours':'Copie de secours : '+(n===0?'aujourd’hui':n===1?'hier':`il y a ${n} jours`)}</span><button type="button" data-act="sauver">Faire une copie</button>`;for(const z of [$('etat'),$('etat2')])if(z){z.innerHTML=h;z.className=(z.id==='etat2'?'etat2 ':'')+(n<0||n>14?'vieux':'')}};
 const aller=v=>{S.vue=v;S.frise='';rendu();$main.scrollTop=0};
 const patience=t=>{if(!S.pret){$('bandeAccueil').innerHTML=`<h1 style="padding-top:12px">Mon cockpit</h1><p class="sous" style="padding-bottom:22px">${t}</p>`}};
 /* ---------- Feuilles de saisie ---------- */
@@ -2366,7 +2548,7 @@ const saisieReg=f=>`<form id="f" novalidate>${tetef('Réglages')}
  ${pastillePossible()?`<div class="bloc petitb"><ul class="menu" style="margin:0"><li><button type="button" data-act="pastille" aria-pressed="${!!S.reg.pastille}"><span><b>Pastille rouge sur l’icône</b><small>${S.reg.pastille?'Activée : elle compte tes choses critiques':'Le nombre de choses critiques, à jour chaque fois que tu ouvres l’appli'}</small></span><em>${S.reg.pastille?'Enlever':'Activer'}</em></button></li></ul></div>`:''}
  <div class="bloc petitb"><h3>Tes données</h3><p class="gris">Elles sont dans cette appli, sur cet appareil. Si tu supprimes l’appli, elles partent avec elle : garde une copie.</p><p class="gris">La sauvegarde iCloud de l’iPhone emporte aussi cette appli. Pour qu’Apple n’en ait pas la clé : Réglages de l’iPhone, ton nom, iCloud, Protection avancée des données.</p>
  <ul class="menu"><li><button type="button" data-act="sauver"><span><b>Faire une copie de secours</b></span>${fleche}</button></li><li><label class="fich"><span><b>Charger un fichier</b><small>Une mise à jour ou une copie</small></span>${fleche}<input type="file" id="frecharge" accept=".json,.txt,application/json,text/plain"></label></li><li><button type="button" data-act="histoire"><span><b>Revenir sur un changement</b><small>Les quinze derniers</small></span>${fleche}</button></li></ul></div>
- <p class="gris petit">Version 7, du 31 décembre 2026</p></form>`;
+ <p class="gris petit">Version 8, du 31 décembre 2026</p></form>`;
 const saisieRecharge=f=>`<form id="f" novalidate>${tetef('Reprendre une copie')}<p>Copie du ${date(f.data.date.slice(0,10),1)} : ${pl(Object.keys(f.data.lignes).length,'ligne','lignes')}, ${pl(Object.keys(f.data.fichiers||{}).length,'fichier','fichiers')}.</p><p class="gris">Elle remplace tout ce qui est dans ton cockpit aujourd’hui.</p>${erreurP}<div class="actions"><button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="recharger">Tout remplacer</button></div></form>`;
 
 /* Un fichier préparé pour toi : il ajoute et complète, sans toucher à ce que tu as changé, validé ou supprimé.
@@ -2392,7 +2574,7 @@ const saisieHistoire=()=>{const l=journal();return `<form id="f" novalidate>${te
 
 /* Les fiches simples se décrivent ici : [nom, étiquette, genre de champ, options] ; une liste de deux se met côte à côte */
 const FICHES={
- taches:{t:['Nouvelle tâche','Tâche'],c:[['titre','Quoi','texte',{oblige:'Écris ce qu’il y a à faire.'}],['crit','Criticité','crit'],[['date','Pour quand','date'],['freq','Revient','choix',{l:()=>FREQT}]],[['projet','Projet','projet'],['bien','Bien','bienseul']],['qui','Qui s’en occupe','qui'],['note','Note','texte']]},
+ taches:{t:['Nouvelle tâche','Tâche'],c:[['titre','Quoi','texte',{oblige:'Écris ce qu’il y a à faire.',long:1}],['crit','Criticité','crit'],[['date','Pour quand','date'],['freq','Revient','choix',{l:()=>FREQT}]],[['projet','Projet','projet'],['bien','Bien','bienseul']],['qui','Qui s’en occupe','qui'],['note','Note','texte',{long:1}]]},
  projets:{t:['Nouveau projet','Projet'],c:[['nom','Nom','texte',{oblige:'Donne un nom à ce projet.',max:40}],['but','Le but, en une phrase','texte'],[['jour','La date','date'],['retour','La fin','date']],['budget','Budget (€)','nombre',{ph:'facultatif'}],['domaine','Domaine','domaine'],['icone','Dessin','icone'],[['cible','Somme à réunir (€)','nombre',{ph:'facultatif'}],['parMois','Par mois (€)','nombre',{ph:'facultatif'}]],['mis','Déjà de côté (€)','nombre',{ph:'facultatif',aide:'Si un compte est relié à ce projet, c’est lui qui compte.'}],['forme','Sur sa page','choix',{l:()=>[['','Rien de plus'],['maison','Une maison qui se construit avec la somme']]}]]},
  papiers:{t:['Nouveau papier','Papier'],c:[['nom','Nom','texte',{oblige:'Donne un nom à ce papier.'}],[['fin','Valable jusqu’au','date'],['prevenir','Me prévenir','choix',{l:()=>[[0,'Non'],[30,'1 mois avant'],[60,'2 mois avant'],[90,'3 mois avant']]}]],['ou','Où est l’original','texte',{ph:'Tiroir du bureau'}],['bien','Pour','bien'],['note','Note','texte'],['fichier','Photo ou PDF','fichier']]},
  comptes:{t:['Nouveau compte','Compte'],c:[['nom','Nom','texte',{oblige:'Donne un nom à ce compte.',ph:'Compte courant'}],[['solde','Solde','nombre',{oblige:'Écris le solde.',zero:1}],['devise','Monnaie','choix',{l:()=>[['€','Euros'],['D','Dinars']]}]],['projet','Compte pour','projet'],['dette','Type','choix',{l:()=>[['','Argent que tu as'],['1','Dette ou crédit à rembourser']]}]]},
@@ -2410,17 +2592,18 @@ function champ([n,e,g,o={}],v){const i='x-'+n,x=v[n]??'';let h;
  else if(g==='bienseul')h=`<select id="${i}" name="${n}">${opt([['','Aucun'],...S.biens.map(b=>[b.id,b.nom])],x)}</select>`;
  else if(g==='bien')h=`<select id="${i}" name="${n}">${opt([['','Général'],['FR','France'],...S.biens.map(b=>[b.id,b.nom])],x)}</select>`;
  else if(g==='fichier')h=`${x?`<span class="piece"><img data-src="${esc(x)}" data-act="agrandir" alt="Aperçu du papier"><button type="button" class="btn" data-act="agrandir">Agrandir</button><button type="button" class="btn" data-act="envoyer">Partager</button></span>`:''}${as?`<input type="file" id="${i}" accept="image/*,application/pdf">`:x?'':'<em>Le dépôt de fichiers n’est pas disponible ici.</em>'}`;
+ else if(o.long)h=`<textarea id="${i}" name="${n}" class="pousse" rows="1" autocomplete="off" enterkeyhint="done" maxlength="${o.max||140}">${esc(x)}</textarea>`;
  else h=`<input id="${i}" name="${n}" ${g==='date'?'type="date"':g==='nombre'?'inputmode="decimal"':''} autocomplete="off" maxlength="${o.max||140}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} value="${esc(x)}">`;
  return `<label class="champ"><span>${e}</span>${h}${o.aide?`<em>${o.aide}</em>`:''}</label>`}
-function saisieFiche(f){const d=FICHES[f.genre],t=f.genre==='taches'&&f.id&&S.taches.find(x=>x.id===f.id),r=t&&remplirDe(t);return `<form id="f" novalidate>${tetef(d.t[f.id?1:0])}${r?`<button type="button" class="btn large" style="margin:0" data-act="faire" data-id="${esc(f.id)}">${r.nom}</button>`:''}${t?.fait&&t.rep?`<div class="encart"><h3>Ta réponse</h3><p>${joli(t.rep)}</p></div>`:''}${d.c.map(c=>Array.isArray(c[0])?`<div class="cote">${c.map(q=>champ(q,f.v)).join('')}</div>`:champ(c,f.v)).join('')}${f.genre==='taches'&&f.id?'<button type="button" class="lien" data-act="envoietache">Envoyer par message</button>':''}${erreurP}<div class="actions">${f.id?'<button type="button" class="btn" data-act="supprimer">Supprimer</button>':''}<button class="btn plein">Enregistrer</button></div></form>`}
+function saisieFiche(f){const d=FICHES[f.genre],t=f.genre==='taches'&&f.id&&S.taches.find(x=>x.id===f.id),r=t&&remplirDe(t);return `<form id="f" novalidate>${tetef(d.t[f.id?1:0])}${r?`<button type="button" class="btn large" style="margin:0" data-act="faire" data-id="${esc(f.id)}">${r.nom}</button>`:''}${t?.fait&&t.rep?`<div class="encart"><h3>Ta réponse</h3><p>${joli(t.rep)}</p></div>`:''}${d.c.map(c=>Array.isArray(c[0])?`<div class="cote">${c.map(q=>champ(q,f.v)).join('')}</div>`:champ(c,f.v)).join('')}${t?'<div class="liensT"><button type="button" class="lien" data-act="envoietache">Envoyer par message</button><button type="button" class="lien rose" data-act="supprimer">Supprimer</button></div>':''}${erreurP}<div class="actions">${t?`<button type="button" class="btn finir" data-act="fichefait">${t.fait?'Remettre à faire':`${coche}C’est fait`}</button>`:f.id?'<button type="button" class="btn" data-act="supprimer">Supprimer</button>':''}<button class="btn plein">Enregistrer</button></div></form>`}
 async function validerFiche(f){
  const v=f.v,g=f.genre,plats=FICHES[g].c.flatMap(c=>Array.isArray(c[0])?c:[c]),o=f.id?avant(g,f.id):{};
- for(const [n,,t,q={}] of plats){const x=typeof v[n]==='string'?v[n].trim():v[n];
+ for(const [n,,t,q={}] of plats){const x=typeof v[n]==='string'?(q.long?v[n].replace(/\s*\n\s*/g,' '):v[n]).trim():v[n];
   if(t==='nombre'){const y=x===''||x===undefined||x===null?null:nombre(x);if(y!==null&&!(y>=0)||q.oblige&&(y===null||!q.zero&&!(y>0)))return erreur(q.oblige||'Écris un nombre.','x-'+n);o[n]=y}
   else if(t!=='fichier'){if(q.oblige&&!x)return erreur(q.oblige,'x-'+n);o[n]=x??''}}
  if(g==='projets'&&o.retour&&(!o.jour||o.retour<o.jour))return erreur('La fin vient après le début.','x-retour');
  const i=f.id||id(),ops=[];let dit;
- if(g==='taches'){Object.assign(o,{freq:+o.freq||0,crit:+o.crit||0});if(!o.qui)delete o.qui;const n=f.id?o:tacheNeuve(o);ops.push([g,i,n],n.projet&&toucher(n.projet));dit='Noté.'}
+ if(g==='taches'){Object.assign(o,{freq:+o.freq||0,crit:+o.crit||0});if(!o.qui)delete o.qui;let n=f.id?o:tacheNeuve(o);const deja=!!n.fait;if(f.fini)n=deja?{...n,fait:''}:finTache(n,auj());ops.push([g,i,n],n.projet&&toucher(n.projet),f.fini&&!deja&&finSuivi('t:'+i));dit=!f.fini?'Noté.':deja?'Remis à faire.':n.freq?`Fait. Prochaine fois : ${quand(n.date)}.`:'Fait.'}
  if(g==='projets'){Object.assign(o,{etat:o.etat||f.etat||'cours',ordre:o.ordre||Date.now(),touche:auj()});ops.push([g,i,o]);dit=`${o.nom} enregistré.`}
  if(g==='comptes'){const d=!!o.dette;Object.assign(o,{dette:d,maj:auj(),ordre:o.ordre||Date.now()});ops.push([g,i,o],releveAvec({[i]:o}));dit=`${o.nom} enregistré.`}
  if(g==='mensuel'){o.freq=+o.freq||1;ops.push([g,i,o]);dit=`${o.nom} enregistré.`}
@@ -2438,10 +2621,10 @@ function saisieDepot(f){
  const l=f.ids?S.boite.filter(b=>f.ids.includes(b.id)):[];
  if(f.ids)return `<form id="f" novalidate>${tetef(!l.length?'C’est rangé':f.tout?`${l.length} à valider`:l.length>1?`J’ai compris ${l.length} choses`:'J’ai compris ça')}${f.note?`<p class="gris">${esc(f.note)}</p>`:''}${l.map(b=>carte(b)).join('')}<div class="actions">${f.tout&&l.length?'<button type="button" class="btn" style="flex:1" data-act="fermer">Fermer</button>':l.length>1?'<button type="button" class="btn plein" data-act="toutgarder">Tout garder</button>':l.length?'':'<button type="button" class="btn" data-act="encore">Déposer autre chose</button><button type="button" class="btn plein" data-act="fermer">Fermer</button>'}</div></form>`;
  return `<form id="f" novalidate>${tetef('Écris comme un message')}
- <textarea id="depot" name="texte" rows="4" placeholder="Payé 60 € de courses&#10;Préparer les vacances de février&#10;Anniversaire de Karim le 12 mars" aria-label="Ce que tu veux ranger"${f.lit?' disabled':''}>${esc(f.v.texte)}</textarea>
+ <textarea id="depot" name="texte" rows="4" placeholder="${f.copie?'Colle ici la réponse de ton IA':'Payé 60 € de courses&#10;Préparer les vacances de février&#10;Anniversaire de Karim le 12 mars'}" aria-label="Ce que tu veux ranger"${f.lit?' disabled':''}>${esc(f.v.texte)}</textarea>
  ${f.fichiers?.length?`<div class="pieces">${f.fichiers.map((x,i)=>`<span class="piece">${x.url?`<img src="${x.url}" alt="">`:''}<b>${esc(x.nom)}</b><button type="button" class="fermer" data-act="otefichier" data-i="${i}" aria-label="Retirer ${esc(x.nom)}">${croix}</button></span>`).join('')}</div>`:''}
  ${erreurP}<div class="actions"><label class="btn fich"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.500-2.500h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>Photo ou fichier<input type="file" id="fdepot" multiple accept="image/*,application/pdf,.json,application/json"${f.lit?' disabled':''}></label><button class="btn plein"${f.lit?' disabled':''}>${f.lit?'Je lis…':'Ranger'}</button></div>
- ${f.lit?'<p class="gris petit" role="status">Quelques secondes. Rien n’est rangé sans ton accord.</p>':`<div class="directs"><span class="gris">Ou directement :</span>${[['dtache','Tâche'],['dloyer','Loyer'],['dmvt','Dépense'],['dpapier','Papier'],['idee','Idée']].map(([a,n])=>`<button type="button" class="lien" data-act="${a}">${n}</button>`).join('')}</div>`}</form>`;
+ ${f.lit?'<p class="gris petit" role="status">Quelques secondes. Rien n’est rangé sans ton accord.</p>':`<div class="directs"><span class="gris">Ou directement :</span>${[['dtache','Tâche'],['dloyer','Loyer'],['dmvt','Dépense'],['dpapier','Papier'],['idee','Idée']].map(([a,n])=>`<button type="button" class="lien" data-act="${a}">${n}</button>`).join('')}</div><button type="button" class="mon-ia" data-act="monia"><i class="rond">${ASTRE}</i><span><b>Demander à ton IA</b><small>${f.copie?'C’est copié. Colle-le chez elle, puis colle sa réponse ici':'Elle te connaît déjà : copie ce texte, elle remplit ton ciel'}</small></span>${f.copie?coche:chevron}</button>`}</form>`;
 }
 const image=(f,cote,q=.82)=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,cote/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',q)};i.onerror=()=>{URL.revokeObjectURL(u);ko()};i.src=u});
 async function prendre(fs){const f=S.form;f.fichiers??=[];releve();
@@ -2461,20 +2644,22 @@ function propre(x){ // ne garde que ce que la page connaît
  else if(g==='papier')Object.assign(o,{fin:dt(x.fin),bien,ou:String(x.ou||'').slice(0,80),prevenir:x.prevenir===undefined?60:+x.prevenir||0});
  else if(g==='fete')Object.assign(o,{jour:/^\d\d-\d\d$/.test(x.jour||'')?x.jour:'',annee:+x.annee>1899&&+x.annee<=+auj().slice(0,4)?+x.annee:null});
  else if(g==='cadeau'){if(!x.pour)return null;o.pour=String(x.pour).slice(0,40)}
- else if(g==='projet')Object.assign(o,{...(dt(x.jour)?{jour:x.jour}:{}),...(dt(x.retour)?{retour:x.retour}:{}),...(+x.budget>0?{budget:+x.budget}:{}),...(x.modele?{modele:String(x.modele)}:{}),but:String(x.but||'').slice(0,140),etapes:(Array.isArray(x.etapes)?x.etapes:[]).slice(0,12).map(e=>String(e).slice(0,120)),etat:x.etat==='pause'?'pause':'cours'});
+ else if(g==='projet')Object.assign(o,{...(dt(x.jour)?{jour:x.jour}:{}),...(dt(x.retour)?{retour:x.retour}:{}),...(+x.budget>0?{budget:+x.budget}:{}),...(x.modele?{modele:String(x.modele)}:{}),but:String(x.but||'').slice(0,140),etapes:(Array.isArray(x.etapes)?x.etapes:[]).slice(0,12).map(e=>e&&typeof e==='object'&&!Array.isArray(e)?[String(e.titre||e.t||'').slice(0,120),dt(e.date),e.fait?1:0]:String(e).slice(0,120)).filter(e=>Array.isArray(e)?e[0]:e),etat:x.etat==='pause'?'pause':'cours'});
  else if(g==='idee')o.but=String(x.but||'').slice(0,140);
  else if(g==='mensuel'){if(!mt)return null;Object.assign(o,{montant:mt,devise:dev,sens:x.sens==='entree'?'entree':'depense',freq:[1,3,12].includes(+x.freq)?+x.freq:1})}
  else{if(!mt&&g!=='avenir')return null;Object.assign(o,{montant:mt,devise:dev,date:dt(x.date)||(g==='avenir'?plusJours(auj(),30):auj()),bien,cat:[...DEPENSES,...DEPENSES_FR].includes(x.cat)?x.cat:'Autre',freq:g==='avenir'?Math.max(0,fq):0,titre:t||x.cat||''})}
  for(const k of ['pourquoi','source','domaine','icone'])if(x[k])o[k]=String(x[k]).slice(0,200);return o;
 }
+/* Une réponse d'IA collée telle quelle : on prend le tableau, avec ou sans ce qu'elle a écrit autour. Ce n'est que du texte : propre() trie, et rien n'entre sans un oui */
+function reponseIA(t){const a=t.indexOf('['),z=t.lastIndexOf(']');if(a<0||z<a||!/"genre"/.test(t))return null;const lit=x=>{try{const o=JSON.parse(x);return Array.isArray(o)?o.filter(i=>i&&typeof i==='object'):null}catch{return null}},x=t.slice(a,z+1);return lit(x)||lit(x.replace(/[\u201c\u201d]/g,'"').replace(/,\s*([\]}])/g,'$1'))}
 async function ranger(){
  releve();const f=S.form,txt=(f.v.texte||'').trim(),fs=f.fichiers||[];if(!txt&&!fs.length)return erreur('Écris quelque chose, ou ajoute une photo.','depot');
  if(!db)return erreur('Le cockpit n’est pas encore ouvert. Réessaie dans un instant.','depot');
  f.lit=1;dessineForm();let items=[],note='';
  for(const x of fs)if(x.json){try{const o=JSON.parse(x.json);items.push(...(Array.isArray(o)?o:o.items||[]).slice(0,60).map(i=>({source:'fichier',...i})))}catch{note='Un fichier n’est pas lisible.'}}
- const docs=fs.filter(x=>x.blob);
- if(txt||docs.length){
-  const lu=txt?Vie.lire(txt,auj(),S.biens,S.projets.filter(p=>p.etat==='cours')):[];
+ const docs=fs.filter(x=>x.blob),colle=reponseIA(txt);if(colle)items.push(...colle.slice(0,60).reverse()); // la première ligne sera la première carte
+ if(txt&&!colle||docs.length){
+  const lu=txt&&!colle?Vie.lire(txt,auj(),S.biens,S.projets.filter(p=>p.etat==='cours')):[];
   if(lu.length===1&&lu[0].genre==='projet'&&!docs.length&&!items.length)return ouvreLance(lu[0],{phrase:maj1(txt)});
   if(docs.length===1&&lu.length===1&&lu[0].genre!=='tache'&&lu[0].genre!=='mensuel')lu[0].doc=docs[0];else if(!note&&docs.length)note='Donne un nom à chaque papier, et une date limite s’il en a une.';
   for(const d of docs)if(!lu.some(q=>q.doc===d))lu.push({genre:'papier',titre:d.type==='application/pdf'?d.nom.replace(/\.pdf$/i,''):'Photo du '+date(auj()),doc:d});
@@ -2484,7 +2669,7 @@ async function ranger(){
   if(q.doc&&as){if(!envoyes.has(q.doc))try{const r=await as.upload(q.doc.blob);envoyes.set(q.doc,r)}catch{envoyes.set(q.doc,null);note='Le fichier n’a pas pu être gardé, mais la ligne est prête.'}
    const r=envoyes.get(q.doc);if(r)Object.assign(o,{fichier:r.id,type:r.contentType})}
   const i=id();ids.push(i);ops.push(['boite',i,{source:'depot',...o,rang:rang--}])}
- if(!ops.length){f.lit=0;if(S.form===f){dessineForm();erreur(note||'Je n’ai rien reconnu à ranger. Précise un peu, ou choisis directement ci-dessous.','depot')}return}
+ if(!ops.length){f.lit=0;if(S.form===f){dessineForm();erreur(note||(/"genre"/.test(txt)?'Je n’arrive pas à lire cette réponse. Copie-la en entier, du premier crochet au dernier.':'Je n’ai rien reconnu à ranger. Précise un peu, ou choisis directement ci-dessous.'),'depot')}return}
  if(!(await ecrire(ops))){f.lit=0;if(S.form===f)dessineForm();return}
  Object.assign(f,{lit:0,ids,note,v:{texte:''},fichiers:[]});if(S.form===f)dessineForm();else toast(`${pl(ids.length,'chose','choses')} à valider.`);
 }
@@ -2520,7 +2705,7 @@ const liens=new Map(),lien=async i=>{if(!liens.has(i)){const b=await claude.fich
 const poseLiens=()=>{const i=S.form?.v?.fichier;if(i)lien(i).then(l=>{const e=feuille.querySelector('[data-src]');if(!e)return;const sans=()=>{const z=e.closest('.piece');z.querySelector('button[data-act=agrandir]')?.remove();if(!l.u)z.replaceChildren('Fichier introuvable');else e.replaceWith(Object.assign(document.createElement('b'),{textContent:'PDF'}))};e.onerror=sans;l.u?e.src=l.u:sans()});feuille.querySelectorAll('[data-vig]').forEach(e=>lien(e.dataset.vig).then(l=>{if(l.u)e.src=l.u}))},tactile=()=>matchMedia('(pointer:coarse)').matches;
 function dessineForm(){const f=S.form,a=document.activeElement,i=feuille.contains(a)&&a.id;feuille.dataset.g=f.genre;feuille.innerHTML=(DESSIN[f.genre]||saisieFiche)(f);if(f.tache)feuille.querySelector('form>.actions:last-child')?.insertAdjacentHTML('beforebegin',ditTache(f));if(feuille.open)feuille.append(zt);futur();poseLiens();posePad();hausse();if(i&&$(i)&&/INPUT|TEXTAREA/.test($(i).tagName)&&$(i).type!=='file')$(i).focus()}
 /* Le commentaire s'agrandit avec ce qu'on écrit */
-const hausse=()=>{const z=$('tmot');if(z){z.style.height='auto';z.style.height=Math.min(200,z.scrollHeight+2)+'px'}};
+const hausse=()=>{for(const z of feuille.querySelectorAll('#tmot,.pousse')){z.style.height='auto';z.style.height=Math.min(200,z.scrollHeight+2)+'px'}};
 function releve(){const f=S.form,form=$('f');if(f?.v&&form)for(const [k,x] of new FormData(form))if(typeof x==='string')f.v[k]=x}
 function futur(){const f=S.form,z=$('futur');if(z)z.hidden=!(f.mode==='nouveau'&&f.v.date>auj())}
 const erreur=(t,c)=>{const z=$('err');if(z){z.textContent=t;z.hidden=false}$(c)?.focus()};
@@ -2575,7 +2760,7 @@ const finTache=(t,j)=>t.freq?{...t,date:Vie.apres(t.date||j,t.freq,j),semaine:''
    Si la copie a été longue à préparer, le téléphone refuse le partage sans un nouveau toucher : on le redemande. */
 const donner=async x=>{const nom=`Mon cockpit ${auj()}`,f=tactile()&&[['json','application/json'],['txt','text/plain']].map(([e,m])=>new File([x],nom+'.'+e,{type:m})).find(f=>navigator.canShare?.({files:[f]}));
  if(f)await navigator.share({files:[f]});else await dl.save({filename:nom+'.json',data:x});toast('Copie faite.');reglage({copie:auj()})},rate=e=>{if(e?.name!=='AbortError')toast('La copie n’a pas été enregistrée. Recommence.')};
-const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,
+const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,...ACTG,
  vue:t=>{const v=t.dataset.v;if(v==='biens')S.mois=moisSuivi();aller(v)},
  pas:t=>{const [a,z]=bornes();let m=ajoutMois(S.mois,+t.dataset.n);S.mois=m<a?a:m>z?z:m;rendu()},
  allermois:t=>{S.mois=t.dataset.m;rendu()},
@@ -2599,7 +2784,7 @@ const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,
  soldes:()=>{const r=S.form?.genre==='point'?S.form:null;ouvrir({genre:'soldes',retour:r,v:Object.fromEntries(S.comptes.map(c=>[c.id,nf2.format(c.solde)]))})},
  boui:t=>{if(tropVite())return;const b=boiteDe(t);if(b&&dejaLa(b))return modifierCarte(b);if(b)ecrire([...opsDe(b),['boite',b.id,null]],'Rangé.')},
  bnon:t=>{if(tropVite())return;const b=boiteDe(t);if(b)ecrire([['boite',b.id,null]],'Écarté.')},bmod:t=>{const b=boiteDe(t);if(b)modifierCarte(b)},
- toutgarder:()=>{const l=S.boite.filter(b=>S.form.ids.includes(b.id)&&!dejaLa(b));fermer();const ops=[];for(const b of l){const k=(b.genre==='cadeau'||b.genre==='fete')&&ops.find(o=>o?.[0]==='fetes'&&Vie.plat(o[2].nom)===Vie.plat(b.pour||b.titre));if(!k)ops.push(...opsDe(b));else k[2]=b.genre==='cadeau'?avecIdee(k[2],b.titre):{...k[2],jour:b.jour||k[2].jour,annee:b.annee||k[2].annee};ops.push(['boite',b.id,null])}ecrire(ops,`${pl(l.length,'chose rangée','choses rangées')}.`)},
+ toutgarder:()=>{const l=S.boite.filter(b=>S.form.ids.includes(b.id)&&!dejaLa(b));fermer();const ops=[];for(const b of l){const k=(b.genre==='cadeau'||b.genre==='fete')&&ops.find(o=>o?.[0]==='fetes'&&Vie.plat(o[2].nom)===Vie.plat(b.pour||b.titre));if(!k)ops.push(...opsDe(b));else k[2]=b.genre==='cadeau'?avecIdee(k[2],b.titre):{...k[2],jour:b.jour||k[2].jour,annee:b.annee||k[2].annee};ops.push(['boite',b.id,null])}if(l.some(b=>b.genre==='projet')){CI.une=1;S.vue='accueil';$main.scrollTop=0}ecrire(ops,`${pl(l.length,'chose rangée','choses rangées')}.`)},
  point:()=>ouvrir({genre:'point',vu:[],v:{}}),psuite:()=>{const f=S.form;if(f.ou==='semaine'){f.fait=1;reglage({point:auj()})}else f.vu.push(f.ou);dessineForm()},
  choisir:t=>{const sem=lundi(jourDe(auj()).getDay()===0?plusJours(auj(),1):auj()),x=avant('taches',t.dataset.id),n=S.taches.filter(q=>!q.fait&&q.semaine===sem).length;if(x.semaine!==sem&&n>=3)return toast('Trois, pas plus. Retire-en une d’abord.');ecrire([['taches',t.dataset.id,{...x,semaine:x.semaine===sem?'':sem}]])},
  reporter:t=>{const c=t.dataset.c,x=avant(c,t.dataset.id),v=plusJours(lundi(auj()),jourDe(auj()).getDay()===0||jourDe(auj()).getDay()>4?11:4);ecrire([[c,t.dataset.id,{...x,date:v}]],`Reporté à ${nomJour(v)}.`)},laisser:t=>ecrire([[t.dataset.c,t.dataset.id,null]],'Abandonné.'),
@@ -2609,6 +2794,7 @@ const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,
  ftype:t=>{S.f.type=t.dataset.t;vueMvts()},ftout:()=>{S.f={type:'',bien:'',q:''};$('fbien').value='';$('fq').value='';vueMvts()},
  fermer,sens:t=>{releve();const v=S.form.v;v.type=t.dataset.t;v.cat=v.type==='entree'?'Autre':'Travaux';dessineForm()},
  fdev:()=>{releve();const v=S.form.v;v.devise=v.devise==='D'?'€':'D';S.form.dev=1;dessineForm()},
+ fichefait:async()=>{const f=S.form;if(tropVite())return;releve();f.fini=1;await validerFiche(f);if(S.form===f)f.fini=0}, // coche depuis la fiche, et garde ce qui vient d'être modifié
  supprimer:()=>{const f=S.form,g=f.genre,c={bien:'biens',fete:'fetes',auto:'voitures',compteur:'compteurs',litige:'litiges',fait:'faits'}[g]||(FICHES[g]?g:f.mode==='ech'?'echeances':'mouvements'),ops=[[c,f.id,null]];
   if(['biens','projets','comptes','voitures','compteurs','litiges'].includes(c)&&!f.oui){releve();f.oui=1;dessineForm();return erreur(c==='biens'?'Le bien disparaît, ses loyers et ses dépenses restent dans l’année. Touche encore une fois pour confirmer.':c==='projets'?'Le projet disparaît, ses étapes restent à faire. Touche encore une fois pour confirmer.':c==='voitures'?'La voiture disparaît, ses dépenses et ses papiers restent. Touche encore une fois pour confirmer.':c==='compteurs'?'Ses relevés partent avec lui. Touche encore une fois pour confirmer.':c==='litiges'?'Le dossier disparaît avec ses notes et ses photos. Ses dépenses restent. Touche encore une fois pour confirmer.':'Touche encore une fois pour supprimer ce compte.')}
   if(c==='taches'||c==='echeances'){const k=(c==='taches'?'t:':'e:')+f.id;oublierJour(k);ops.push(finSuivi(k),...motsDe(k).map(m=>['mots',m.id,null]))}if(c==='comptes')ops.push(releveAvec({[f.id]:null}));if(c==='papiers'&&S.taches.some(t=>t.id==='fin-'+f.id))ops.push(['taches','fin-'+f.id,null]);if(c==='projets'){for(const t of S.taches.filter(t=>t.projet===f.id)){const {id:i,...o}=t;ops.push(['taches',i,t.fait?null:{...o,projet:''}])}S.vue='projets'}if(c==='biens')S.vue='biens';if(c==='litiges'){for(const x of S.faits.filter(x=>x.litige===f.id))ops.push(['faits',x.id,null]);S.bien=litigeDe(f.id)?.bien||'';S.vue=bienDe(S.bien)?'bien':'biens'}if(c==='faits')for(const x of photosF({id:f.id}))ops.push(['faits',x.id,null]);
@@ -2624,13 +2810,13 @@ $main.addEventListener('pointermove',e=>{const g=pousse;if(!g||g.id!==e.pointerI
  g.dx=dx;const p=g.el.parentElement.style;g.el.style.transition='none';g.el.style.transform=`translateX(${dx}px) rotate(${dx/45}deg)`;p.setProperty('--oui',Math.max(0,Math.min(1,dx/90)));p.setProperty('--non',Math.max(0,Math.min(1,-dx/90)))});
 const lacher=e=>{const g=pousse;if(!g||g.id!==e.pointerId)return;pousse=null;if(!g.vif)return;muet=performance.now();g.el.style.transition='';const p=g.el.parentElement.style;p.removeProperty('--oui');p.removeProperty('--non');if(e.type==='pointerup'&&Math.abs(g.dx)>90)ACT[g.dx>0?'jfait':'jdemain']({dataset:{cle:g.el.dataset.cle}});else g.el.style.transform=''};
 $main.addEventListener('pointerup',lacher);$main.addEventListener('pointercancel',lacher);
-document.addEventListener('click',e=>{if(performance.now()-muet<350)return;const t=e.target.closest('[data-act]');if(t)ACT[t.dataset.act](t);else if(e.target===feuille)fermer()});
+document.addEventListener('click',e=>{if(performance.now()-muet<350)return;const t=e.target.closest('[data-act]');if((!t||t.dataset.act==='etoile'&&e.detail)&&e.target.closest('#cc')){const i=procheE(e);if(i)ACTG.etoile({dataset:{et:i}});return}if(t)ACT[t.dataset.act](t);else if(e.target===feuille)fermer()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();ACT[e.target.dataset.act](e.target)}});
 feuille.addEventListener('mousedown',e=>{if(e.target.closest('.envoi'))e.preventDefault()}); // la flèche ne ferme pas le clavier, et ne bouge pas sous le doigt
-feuille.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='letapeT'){e.preventDefault();ACT.letapeplus()}}); // la touche Entrée ajoute l'étape, elle ne crée pas le projet
+feuille.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pousse')){e.preventDefault();return $('f').requestSubmit()}if(e.key==='Enter'&&e.target.id==='letapeT'){e.preventDefault();ACT.letapeplus()}}); // la touche Entrée ajoute l'étape, elle ne crée pas le projet
 feuille.addEventListener('submit',e=>{e.preventDefault();valider()});
 feuille.addEventListener('close',()=>{document.body.append(zt);if(S.form?.genre==='tuile')sauveMot(S.form);S.form=null;S.avec=null}); // fermée à la main pendant qu'une photo s'enregistre : la tâche ne se coche pas toute seule
-feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.target.id==='q')$('trouve').innerHTML=resultats(f.v.q);if(f.genre==='somme')$('dit').textContent=ditSomme(f);if(e.target.id==='tmot')return hausse();futur();
+feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.target.id==='q')$('trouve').innerHTML=resultats(f.v.q);if(f.genre==='somme')$('dit').textContent=ditSomme(f);if(e.target.id==='tmot')return hausse();if(e.target.classList.contains('pousse'))hausse();futur();
  if(f.sur&&e.target.name){f.sur='';const z=$('err'),b=$('f').querySelector('.actions .plein');if(z)z.hidden=true;if(b&&f.surT)b.textContent=f.surT}
  if(f.genre==='releve')$('dit').textContent=ditReleve(f);if(f.genre==='lance'&&e.target.id==='lnom')reconnaitre(f);if(f.genre==='lance'&&e.target.id==='ljour'){const d=etapesLance(f);feuille.querySelectorAll('.etapes1 small').forEach((z,i)=>{z.textContent=d[i]?jourC(d[i]):''})}
  if(f.genre==='loyer'&&e.target.id!=='lmois'){f.v.surplus=$('lsurplus')?.checked?'1':'0';$('dit').innerHTML=ditLoyer(f);$('surp').hidden=!!f.id||!(compteLoyer(f).trop>1)}
@@ -2670,7 +2856,7 @@ $main.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.dataset.f==='valise'){const z=$('valise'),x=z.value.trim(),p=avant('projets',S.projet);if(!x)return z.focus();z.value='';p.valises=[...(p.valises||[]),{t:maj1(x),ok:0}];return void ecrire([['projets',S.projet,p]])}
  const t=S.etape.trim();if(!t)return $('etape').focus();S.etape='';$('etape').value='';ecrire([['taches',id(),tacheNeuve({titre:t,projet:S.projet})],toucher(S.projet)])});
 
-let vuMaj=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S.pret&&!feuille.open)rendu();if(Date.now()-vuMaj>36e5){vuMaj=Date.now();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}});
+let vuMaj=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;heure();if(S.pret&&!feuille.open)rendu();if(Date.now()-vuMaj>36e5){vuMaj=Date.now();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}});
 if(navigator.serviceWorker?.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>toast('L’appli a été améliorée.',[['Voir',()=>location.reload()]]));
 
 /* Quand le clavier du téléphone monte, la feuille se pose juste au-dessus : le bouton reste visible */
@@ -2685,8 +2871,11 @@ document.addEventListener('keydown',e=>{if(!S.pret||feuille.open)return;if((e.me
  if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const v={1:'accueil',2:'biens',3:'projets',4:'argent',5:'papiers'}[e.key];if(v)aller(v);else if(e.key==='n'){e.preventDefault();ACT.deposer()}else if(e.key==='/'){e.preventDefault();ACT.chercher()}});
 
 /* ---------- Démarrage ---------- */
+heure();poudre();setInterval(heure,3e5);
+$main.addEventListener('scroll',()=>{const b=$main.scrollTop>5;if(b!==('bas' in document.body.dataset))b?document.body.dataset.bas='':delete document.body.dataset.bas},{passive:true});
+let large=innerWidth;addEventListener('resize',()=>{if(innerWidth===large&&document.activeElement?.closest?.('dialog'))return;large=innerWidth;poudre();if(S.pret&&S.vue==='accueil'&&!feuille.open)rendu()}); // le clavier qui monte ne redessine rien
 async function demarrer(){
- if(navigator.standalone===false&&!/^file/.test(location.protocol)){$('bandeAccueil').innerHTML='<h1 style="padding-top:14px">Mon cockpit</h1><p class="sous" style="padding-bottom:26px">Trois gestes pour l’installer.</p>';$('suiteAccueil').innerHTML='<div class="corps"><ol class="pose"><li>Dans Safari, touche Partager : le carré avec une flèche vers le haut. S’il n’est pas là, il est derrière les trois points.</li><li>Choisis « Sur l’écran d’accueil ». Laisse « Ouvrir comme app web » activé, puis touche Ajouter.</li><li>Ferme Safari et ouvre Cockpit depuis sa nouvelle icône.</li></ol><p class="gris">Tes données vivront dans cette appli, sur ton téléphone. Elle marche ensuite sans internet.</p></div>';document.body.classList.add('pose');return}
+ if(navigator.standalone===false&&!DEMO&&!/^file/.test(location.protocol)){$('bandeAccueil').innerHTML='<h1 style="padding-top:14px">Mon cockpit</h1><p class="sous" style="padding-bottom:26px">Trois gestes pour l’installer.</p>';$('suiteAccueil').innerHTML='<div class="corps"><ol class="pose"><li>Dans Safari, touche Partager : le carré avec une flèche vers le haut. S’il n’est pas là, il est derrière les trois points.</li><li>Choisis « Sur l’écran d’accueil ». Laisse « Ouvrir comme app web » activé, puis touche Ajouter.</li><li>Ferme Safari et ouvre Cockpit depuis sa nouvelle icône.</li></ol><p class="gris">Tes données vivront dans cette appli, sur ton téléphone. Elle marche ensuite sans internet.</p></div>';document.body.classList.add('pose');return}
  const lent=setTimeout(()=>patience('Ton cockpit met du temps à s’ouvrir. Ferme l’appli et rouvre-la.'),10000);
  db=await (window.claude?.use?.('db')??null);
  if(!db){clearTimeout(lent);return patience('Ce navigateur refuse d’enregistrer. Ouvre l’appli depuis son icône, hors navigation privée.')}
