@@ -99,10 +99,10 @@ function saisieDepot(f){
  const l=f.ids?S.boite.filter(b=>f.ids.includes(b.id)):[];
  if(f.ids)return `<form id="f" novalidate>${tetef(!l.length?'C’est rangé':f.tout?`${l.length} à valider`:l.length>1?`J’ai compris ${l.length} choses`:'J’ai compris ça')}${f.note?`<p class="gris">${esc(f.note)}</p>`:''}${l.map(b=>carte(b)).join('')}<div class="actions">${f.tout&&l.length?'<button type="button" class="btn" style="flex:1" data-act="fermer">Fermer</button>':l.length>1?'<button type="button" class="btn plein" data-act="toutgarder">Tout garder</button>':l.length?'':'<button type="button" class="btn" data-act="encore">Déposer autre chose</button><button type="button" class="btn plein" data-act="fermer">Fermer</button>'}</div></form>`;
  return `<form id="f" novalidate>${tetef('Écris comme un message')}
- <textarea id="depot" name="texte" rows="4" placeholder="Payé 60 € de courses&#10;Préparer les vacances de février&#10;Anniversaire de Karim le 12 mars" aria-label="Ce que tu veux ranger"${f.lit?' disabled':''}>${esc(f.v.texte)}</textarea>
+ <textarea id="depot" name="texte" rows="4" placeholder="${f.copie?'Colle ici la réponse de ton IA':'Payé 60 € de courses&#10;Préparer les vacances de février&#10;Anniversaire de Karim le 12 mars'}" aria-label="Ce que tu veux ranger"${f.lit?' disabled':''}>${esc(f.v.texte)}</textarea>
  ${f.fichiers?.length?`<div class="pieces">${f.fichiers.map((x,i)=>`<span class="piece">${x.url?`<img src="${x.url}" alt="">`:''}<b>${esc(x.nom)}</b><button type="button" class="fermer" data-act="otefichier" data-i="${i}" aria-label="Retirer ${esc(x.nom)}">${croix}</button></span>`).join('')}</div>`:''}
  ${erreurP}<div class="actions"><label class="btn fich"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.500-2.500h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>Photo ou fichier<input type="file" id="fdepot" multiple accept="image/*,application/pdf,.json,application/json"${f.lit?' disabled':''}></label><button class="btn plein"${f.lit?' disabled':''}>${f.lit?'Je lis…':'Ranger'}</button></div>
- ${f.lit?'<p class="gris petit" role="status">Quelques secondes. Rien n’est rangé sans ton accord.</p>':`<div class="directs"><span class="gris">Ou directement :</span>${[['dtache','Tâche'],['dloyer','Loyer'],['dmvt','Dépense'],['dpapier','Papier'],['idee','Idée']].map(([a,n])=>`<button type="button" class="lien" data-act="${a}">${n}</button>`).join('')}</div>`}</form>`;
+ ${f.lit?'<p class="gris petit" role="status">Quelques secondes. Rien n’est rangé sans ton accord.</p>':`<div class="directs"><span class="gris">Ou directement :</span>${[['dtache','Tâche'],['dloyer','Loyer'],['dmvt','Dépense'],['dpapier','Papier'],['idee','Idée']].map(([a,n])=>`<button type="button" class="lien" data-act="${a}">${n}</button>`).join('')}</div><button type="button" class="mon-ia" data-act="monia"><i class="rond">${ASTRE}</i><span><b>Demander à ton IA</b><small>${f.copie?'C’est copié. Colle-le chez elle, puis colle sa réponse ici':'Elle te connaît déjà : copie ce texte, elle remplit ton ciel'}</small></span>${f.copie?coche:chevron}</button>`}</form>`;
 }
 const image=(f,cote,q=.82)=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,cote/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',q)};i.onerror=()=>{URL.revokeObjectURL(u);ko()};i.src=u});
 async function prendre(fs){const f=S.form;f.fichiers??=[];releve();
@@ -122,20 +122,22 @@ function propre(x){ // ne garde que ce que la page connaît
  else if(g==='papier')Object.assign(o,{fin:dt(x.fin),bien,ou:String(x.ou||'').slice(0,80),prevenir:x.prevenir===undefined?60:+x.prevenir||0});
  else if(g==='fete')Object.assign(o,{jour:/^\d\d-\d\d$/.test(x.jour||'')?x.jour:'',annee:+x.annee>1899&&+x.annee<=+auj().slice(0,4)?+x.annee:null});
  else if(g==='cadeau'){if(!x.pour)return null;o.pour=String(x.pour).slice(0,40)}
- else if(g==='projet')Object.assign(o,{...(dt(x.jour)?{jour:x.jour}:{}),...(dt(x.retour)?{retour:x.retour}:{}),...(+x.budget>0?{budget:+x.budget}:{}),...(x.modele?{modele:String(x.modele)}:{}),but:String(x.but||'').slice(0,140),etapes:(Array.isArray(x.etapes)?x.etapes:[]).slice(0,12).map(e=>String(e).slice(0,120)),etat:x.etat==='pause'?'pause':'cours'});
+ else if(g==='projet')Object.assign(o,{...(dt(x.jour)?{jour:x.jour}:{}),...(dt(x.retour)?{retour:x.retour}:{}),...(+x.budget>0?{budget:+x.budget}:{}),...(x.modele?{modele:String(x.modele)}:{}),but:String(x.but||'').slice(0,140),etapes:(Array.isArray(x.etapes)?x.etapes:[]).slice(0,12).map(e=>e&&typeof e==='object'&&!Array.isArray(e)?[String(e.titre||e.t||'').slice(0,120),dt(e.date),e.fait?1:0]:String(e).slice(0,120)).filter(e=>Array.isArray(e)?e[0]:e),etat:x.etat==='pause'?'pause':'cours'});
  else if(g==='idee')o.but=String(x.but||'').slice(0,140);
  else if(g==='mensuel'){if(!mt)return null;Object.assign(o,{montant:mt,devise:dev,sens:x.sens==='entree'?'entree':'depense',freq:[1,3,12].includes(+x.freq)?+x.freq:1})}
  else{if(!mt&&g!=='avenir')return null;Object.assign(o,{montant:mt,devise:dev,date:dt(x.date)||(g==='avenir'?plusJours(auj(),30):auj()),bien,cat:[...DEPENSES,...DEPENSES_FR].includes(x.cat)?x.cat:'Autre',freq:g==='avenir'?Math.max(0,fq):0,titre:t||x.cat||''})}
  for(const k of ['pourquoi','source','domaine','icone'])if(x[k])o[k]=String(x[k]).slice(0,200);return o;
 }
+/* Une réponse d'IA collée telle quelle : on prend le tableau, avec ou sans ce qu'elle a écrit autour. Ce n'est que du texte : propre() trie, et rien n'entre sans un oui */
+function reponseIA(t){const a=t.indexOf('['),z=t.lastIndexOf(']');if(a<0||z<a||!/"genre"/.test(t))return null;const lit=x=>{try{const o=JSON.parse(x);return Array.isArray(o)?o.filter(i=>i&&typeof i==='object'):null}catch{return null}},x=t.slice(a,z+1);return lit(x)||lit(x.replace(/[\u201c\u201d]/g,'"').replace(/,\s*([\]}])/g,'$1'))}
 async function ranger(){
  releve();const f=S.form,txt=(f.v.texte||'').trim(),fs=f.fichiers||[];if(!txt&&!fs.length)return erreur('Écris quelque chose, ou ajoute une photo.','depot');
  if(!db)return erreur('Le cockpit n’est pas encore ouvert. Réessaie dans un instant.','depot');
  f.lit=1;dessineForm();let items=[],note='';
  for(const x of fs)if(x.json){try{const o=JSON.parse(x.json);items.push(...(Array.isArray(o)?o:o.items||[]).slice(0,60).map(i=>({source:'fichier',...i})))}catch{note='Un fichier n’est pas lisible.'}}
- const docs=fs.filter(x=>x.blob);
- if(txt||docs.length){
-  const lu=txt?Vie.lire(txt,auj(),S.biens,S.projets.filter(p=>p.etat==='cours')):[];
+ const docs=fs.filter(x=>x.blob),colle=reponseIA(txt);if(colle)items.push(...colle.slice(0,60).reverse()); // la première ligne sera la première carte
+ if(txt&&!colle||docs.length){
+  const lu=txt&&!colle?Vie.lire(txt,auj(),S.biens,S.projets.filter(p=>p.etat==='cours')):[];
   if(lu.length===1&&lu[0].genre==='projet'&&!docs.length&&!items.length)return ouvreLance(lu[0],{phrase:maj1(txt)});
   if(docs.length===1&&lu.length===1&&lu[0].genre!=='tache'&&lu[0].genre!=='mensuel')lu[0].doc=docs[0];else if(!note&&docs.length)note='Donne un nom à chaque papier, et une date limite s’il en a une.';
   for(const d of docs)if(!lu.some(q=>q.doc===d))lu.push({genre:'papier',titre:d.type==='application/pdf'?d.nom.replace(/\.pdf$/i,''):'Photo du '+date(auj()),doc:d});
@@ -145,7 +147,7 @@ async function ranger(){
   if(q.doc&&as){if(!envoyes.has(q.doc))try{const r=await as.upload(q.doc.blob);envoyes.set(q.doc,r)}catch{envoyes.set(q.doc,null);note='Le fichier n’a pas pu être gardé, mais la ligne est prête.'}
    const r=envoyes.get(q.doc);if(r)Object.assign(o,{fichier:r.id,type:r.contentType})}
   const i=id();ids.push(i);ops.push(['boite',i,{source:'depot',...o,rang:rang--}])}
- if(!ops.length){f.lit=0;if(S.form===f){dessineForm();erreur(note||'Je n’ai rien reconnu à ranger. Précise un peu, ou choisis directement ci-dessous.','depot')}return}
+ if(!ops.length){f.lit=0;if(S.form===f){dessineForm();erreur(note||(/"genre"/.test(txt)?'Je n’arrive pas à lire cette réponse. Copie-la en entier, du premier crochet au dernier.':'Je n’ai rien reconnu à ranger. Précise un peu, ou choisis directement ci-dessous.'),'depot')}return}
  if(!(await ecrire(ops))){f.lit=0;if(S.form===f)dessineForm();return}
  Object.assign(f,{lit:0,ids,note,v:{texte:''},fichiers:[]});if(S.form===f)dessineForm();else toast(`${pl(ids.length,'chose','choses')} à valider.`);
 }

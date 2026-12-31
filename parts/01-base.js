@@ -30,7 +30,7 @@ const DEPENSES=['Travaux','Syndic','STEG','SONEDE','Internet','Assurance','Impô
 const FREQ=[[0,'Une seule fois'],[1,'Tous les mois'],[2,'Tous les 2 mois'],[3,'Tous les 3 mois'],[6,'Tous les 6 mois'],[12,'Tous les ans']],FREQT=[FREQ[0],[-7,'Toutes les semaines'],...FREQ.slice(1)];
 const GENRES={tache:'Tâche',projet:'Projet',papier:'Papier',loyer:'Loyer reçu',depense:'Dépense',entree:'Entrée',avenir:'À payer',mensuel:'Chaque mois',idee:'Idée',fete:'Anniversaire',cadeau:'Idée cadeau'};
 const COL={biens:'biens',mouvements:'tous',echeances:'ech',taches:'taches',projets:'projets',papiers:'papiers',comptes:'comptes',releves:'releves',mensuel:'mensuel',boite:'boite',mots:'mots',suivis:'suivis',fetes:'fetes',voitures:'voitures',compteurs:'compteurs',litiges:'litiges',faits:'faits'};
-const lireL=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},garderL=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const DEMO=!!window.COCKPIT_DEMO,sac=new Map(),lireL=(k,d)=>{if(DEMO)return sac.get(k)??d;try{return localStorage.getItem(k)??d}catch{return d}},garderL=(k,v)=>{if(DEMO)return void sac.set(k,v);try{localStorage.setItem(k,v)}catch{}};
 const S={vue:'accueil',mois:'',devise:lireL('devise','D'),reg:{taux:3.33,debut:''},pret:0,f:{type:'',bien:'',q:''},form:null,projet:'',bien:'',mvts:[],fr:[],frise:'',etape:'',qp:'',auto:'',ouvert:'',litige:'',anaB:'',anaM:'',anaT:''};
 for(const k of Object.values(COL))S[k]=[];
 let db=null,dl=null,as=null;

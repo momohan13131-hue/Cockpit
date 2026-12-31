@@ -7,7 +7,7 @@ const finTache=(t,j)=>t.freq?{...t,date:Vie.apres(t.date||j,t.freq,j),semaine:''
    Si la copie a été longue à préparer, le téléphone refuse le partage sans un nouveau toucher : on le redemande. */
 const donner=async x=>{const nom=`Mon cockpit ${auj()}`,f=tactile()&&[['json','application/json'],['txt','text/plain']].map(([e,m])=>new File([x],nom+'.'+e,{type:m})).find(f=>navigator.canShare?.({files:[f]}));
  if(f)await navigator.share({files:[f]});else await dl.save({filename:nom+'.json',data:x});toast('Copie faite.');reglage({copie:auj()})},rate=e=>{if(e?.name!=='AbortError')toast('La copie n’a pas été enregistrée. Recommence.')};
-const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,
+const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,...ACTG,
  vue:t=>{const v=t.dataset.v;if(v==='biens')S.mois=moisSuivi();aller(v)},
  pas:t=>{const [a,z]=bornes();let m=ajoutMois(S.mois,+t.dataset.n);S.mois=m<a?a:m>z?z:m;rendu()},
  allermois:t=>{S.mois=t.dataset.m;rendu()},
@@ -31,7 +31,7 @@ const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,
  soldes:()=>{const r=S.form?.genre==='point'?S.form:null;ouvrir({genre:'soldes',retour:r,v:Object.fromEntries(S.comptes.map(c=>[c.id,nf2.format(c.solde)]))})},
  boui:t=>{if(tropVite())return;const b=boiteDe(t);if(b&&dejaLa(b))return modifierCarte(b);if(b)ecrire([...opsDe(b),['boite',b.id,null]],'Rangé.')},
  bnon:t=>{if(tropVite())return;const b=boiteDe(t);if(b)ecrire([['boite',b.id,null]],'Écarté.')},bmod:t=>{const b=boiteDe(t);if(b)modifierCarte(b)},
- toutgarder:()=>{const l=S.boite.filter(b=>S.form.ids.includes(b.id)&&!dejaLa(b));fermer();const ops=[];for(const b of l){const k=(b.genre==='cadeau'||b.genre==='fete')&&ops.find(o=>o?.[0]==='fetes'&&Vie.plat(o[2].nom)===Vie.plat(b.pour||b.titre));if(!k)ops.push(...opsDe(b));else k[2]=b.genre==='cadeau'?avecIdee(k[2],b.titre):{...k[2],jour:b.jour||k[2].jour,annee:b.annee||k[2].annee};ops.push(['boite',b.id,null])}ecrire(ops,`${pl(l.length,'chose rangée','choses rangées')}.`)},
+ toutgarder:()=>{const l=S.boite.filter(b=>S.form.ids.includes(b.id)&&!dejaLa(b));fermer();const ops=[];for(const b of l){const k=(b.genre==='cadeau'||b.genre==='fete')&&ops.find(o=>o?.[0]==='fetes'&&Vie.plat(o[2].nom)===Vie.plat(b.pour||b.titre));if(!k)ops.push(...opsDe(b));else k[2]=b.genre==='cadeau'?avecIdee(k[2],b.titre):{...k[2],jour:b.jour||k[2].jour,annee:b.annee||k[2].annee};ops.push(['boite',b.id,null])}if(l.some(b=>b.genre==='projet')){CI.une=1;S.vue='accueil';$main.scrollTop=0}ecrire(ops,`${pl(l.length,'chose rangée','choses rangées')}.`)},
  point:()=>ouvrir({genre:'point',vu:[],v:{}}),psuite:()=>{const f=S.form;if(f.ou==='semaine'){f.fait=1;reglage({point:auj()})}else f.vu.push(f.ou);dessineForm()},
  choisir:t=>{const sem=lundi(jourDe(auj()).getDay()===0?plusJours(auj(),1):auj()),x=avant('taches',t.dataset.id),n=S.taches.filter(q=>!q.fait&&q.semaine===sem).length;if(x.semaine!==sem&&n>=3)return toast('Trois, pas plus. Retire-en une d’abord.');ecrire([['taches',t.dataset.id,{...x,semaine:x.semaine===sem?'':sem}]])},
  reporter:t=>{const c=t.dataset.c,x=avant(c,t.dataset.id),v=plusJours(lundi(auj()),jourDe(auj()).getDay()===0||jourDe(auj()).getDay()>4?11:4);ecrire([[c,t.dataset.id,{...x,date:v}]],`Reporté à ${nomJour(v)}.`)},laisser:t=>ecrire([[t.dataset.c,t.dataset.id,null]],'Abandonné.'),
@@ -57,7 +57,7 @@ $main.addEventListener('pointermove',e=>{const g=pousse;if(!g||g.id!==e.pointerI
  g.dx=dx;const p=g.el.parentElement.style;g.el.style.transition='none';g.el.style.transform=`translateX(${dx}px) rotate(${dx/45}deg)`;p.setProperty('--oui',Math.max(0,Math.min(1,dx/90)));p.setProperty('--non',Math.max(0,Math.min(1,-dx/90)))});
 const lacher=e=>{const g=pousse;if(!g||g.id!==e.pointerId)return;pousse=null;if(!g.vif)return;muet=performance.now();g.el.style.transition='';const p=g.el.parentElement.style;p.removeProperty('--oui');p.removeProperty('--non');if(e.type==='pointerup'&&Math.abs(g.dx)>90)ACT[g.dx>0?'jfait':'jdemain']({dataset:{cle:g.el.dataset.cle}});else g.el.style.transform=''};
 $main.addEventListener('pointerup',lacher);$main.addEventListener('pointercancel',lacher);
-document.addEventListener('click',e=>{if(performance.now()-muet<350)return;const t=e.target.closest('[data-act]');if(t)ACT[t.dataset.act](t);else if(e.target===feuille)fermer()});
+document.addEventListener('click',e=>{if(performance.now()-muet<350)return;const t=e.target.closest('[data-act]');if((!t||t.dataset.act==='etoile'&&e.detail)&&e.target.closest('#cc')){const i=procheE(e);if(i)ACTG.etoile({dataset:{et:i}});return}if(t)ACT[t.dataset.act](t);else if(e.target===feuille)fermer()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();ACT[e.target.dataset.act](e.target)}});
 feuille.addEventListener('mousedown',e=>{if(e.target.closest('.envoi'))e.preventDefault()}); // la flèche ne ferme pas le clavier, et ne bouge pas sous le doigt
 feuille.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pousse')){e.preventDefault();return $('f').requestSubmit()}if(e.key==='Enter'&&e.target.id==='letapeT'){e.preventDefault();ACT.letapeplus()}}); // la touche Entrée ajoute l'étape, elle ne crée pas le projet
@@ -103,7 +103,7 @@ $main.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.dataset.f==='valise'){const z=$('valise'),x=z.value.trim(),p=avant('projets',S.projet);if(!x)return z.focus();z.value='';p.valises=[...(p.valises||[]),{t:maj1(x),ok:0}];return void ecrire([['projets',S.projet,p]])}
  const t=S.etape.trim();if(!t)return $('etape').focus();S.etape='';$('etape').value='';ecrire([['taches',id(),tacheNeuve({titre:t,projet:S.projet})],toucher(S.projet)])});
 
-let vuMaj=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S.pret&&!feuille.open)rendu();if(Date.now()-vuMaj>36e5){vuMaj=Date.now();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}});
+let vuMaj=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;heure();if(S.pret&&!feuille.open)rendu();if(Date.now()-vuMaj>36e5){vuMaj=Date.now();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}});
 if(navigator.serviceWorker?.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>toast('L’appli a été améliorée.',[['Voir',()=>location.reload()]]));
 
 /* Quand le clavier du téléphone monte, la feuille se pose juste au-dessus : le bouton reste visible */
@@ -118,8 +118,11 @@ document.addEventListener('keydown',e=>{if(!S.pret||feuille.open)return;if((e.me
  if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const v={1:'accueil',2:'biens',3:'projets',4:'argent',5:'papiers'}[e.key];if(v)aller(v);else if(e.key==='n'){e.preventDefault();ACT.deposer()}else if(e.key==='/'){e.preventDefault();ACT.chercher()}});
 
 /* ---------- Démarrage ---------- */
+heure();poudre();setInterval(heure,3e5);
+$main.addEventListener('scroll',()=>{const b=$main.scrollTop>5;if(b!==('bas' in document.body.dataset))b?document.body.dataset.bas='':delete document.body.dataset.bas},{passive:true});
+let large=innerWidth;addEventListener('resize',()=>{if(innerWidth===large&&document.activeElement?.closest?.('dialog'))return;large=innerWidth;poudre();if(S.pret&&S.vue==='accueil'&&!feuille.open)rendu()}); // le clavier qui monte ne redessine rien
 async function demarrer(){
- if(navigator.standalone===false&&!/^file/.test(location.protocol)){$('bandeAccueil').innerHTML='<h1 style="padding-top:14px">Mon cockpit</h1><p class="sous" style="padding-bottom:26px">Trois gestes pour l’installer.</p>';$('suiteAccueil').innerHTML='<div class="corps"><ol class="pose"><li>Dans Safari, touche Partager : le carré avec une flèche vers le haut. S’il n’est pas là, il est derrière les trois points.</li><li>Choisis « Sur l’écran d’accueil ». Laisse « Ouvrir comme app web » activé, puis touche Ajouter.</li><li>Ferme Safari et ouvre Cockpit depuis sa nouvelle icône.</li></ol><p class="gris">Tes données vivront dans cette appli, sur ton téléphone. Elle marche ensuite sans internet.</p></div>';document.body.classList.add('pose');return}
+ if(navigator.standalone===false&&!DEMO&&!/^file/.test(location.protocol)){$('bandeAccueil').innerHTML='<h1 style="padding-top:14px">Mon cockpit</h1><p class="sous" style="padding-bottom:26px">Trois gestes pour l’installer.</p>';$('suiteAccueil').innerHTML='<div class="corps"><ol class="pose"><li>Dans Safari, touche Partager : le carré avec une flèche vers le haut. S’il n’est pas là, il est derrière les trois points.</li><li>Choisis « Sur l’écran d’accueil ». Laisse « Ouvrir comme app web » activé, puis touche Ajouter.</li><li>Ferme Safari et ouvre Cockpit depuis sa nouvelle icône.</li></ol><p class="gris">Tes données vivront dans cette appli, sur ton téléphone. Elle marche ensuite sans internet.</p></div>';document.body.classList.add('pose');return}
  const lent=setTimeout(()=>patience('Ton cockpit met du temps à s’ouvrir. Ferme l’appli et rouvre-la.'),10000);
  db=await (window.claude?.use?.('db')??null);
  if(!db){clearTimeout(lent);return patience('Ce navigateur refuse d’enregistrer. Ouvre l’appli depuis son icône, hors navigation privée.')}

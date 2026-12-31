@@ -6,6 +6,8 @@ L'appli publiée est vide. Ce qu'on y met reste dans l'appareil : pas de compte,
 
 **Ce dépôt est public. Aucun nom, aucun montant, aucun papier, aucun fichier de données n'y entre jamais.**
 
+Une seule exception, `demo.js` : une famille inventée de bout en bout, pour montrer l'appli sans montrer la sienne. Elle sert de démo dans `demo/`, tout en mémoire : la page ne lit et n'écrit rien sur l'appareil.
+
 ## L'accueil, en deux règles
 
 1. Trois choses par jour, les plus pressées d'abord (`Vie.presse`). Ce qui tombe aujourd'hui et le critique passent toujours. Le reste attend derrière « Tout voir » : rien ne disparaît.
@@ -42,6 +44,8 @@ Avant de publier, lister dans `noms.txt` (ignoré par git) les mots qui ne doive
 | `parts/` | les pages et les feuilles de saisie, assemblées dans l'ordre des noms |
 | `style.css`, `index.modele.html` | l'apparence, le squelette de la page |
 | `agenda.modele.html` | la page qui ajoute une date au Calendrier, ouverte dans Safari : une appli posée sur l'écran d'accueil n'en a pas le droit. La date voyage derrière le « # » de l'adresse, que le navigateur n'envoie jamais |
+| `parts/068-ciel.js` | le ciel : un projet est une constellation, une étape une étoile, une fenêtre allumée un loyer rentré. Les couleurs suivent le vrai soleil (`soleil`, `heure`). Aussi le texte à donner à son IA (`POUR_IA`) |
+| `demo.js` | la famille inventée de la démo |
 | `polices/` | Figtree pour l'écran, Barlow pour les PDF, licence SIL Open Font |
 | `essais/calculs.js` | essais des calculs, avec des biens inventés |
 
@@ -71,6 +75,10 @@ La clé d'une tuile dit de quoi elle parle : `t:` tâche, `e:` échéance, `i:` 
 Une nouvelle collection se déclare à deux endroits : `COL` dans `parts/01-base.js`, et `bon` dans `demarrer()` (`parts/09-boutons.js`), qui dit quel champ la rend valable.
 
 La copie de secours est un fichier JSON : `{cockpit: 3, date, lignes, fichiers}`. Un fichier de mise à jour ajoute `id`, `mot` et `bases` (les lignes des fichiers précédents) : l'appli compare et n'apporte que la différence, sans toucher à ce qui a été changé, validé ou supprimé à la main.
+
+## Remplir l'appli avec l'IA qu'on a déjà
+
+« Demander à ton IA » copie un texte (`POUR_IA`). L'IA répond par un tableau JSON, on le colle dans « + », `reponseIA` le lit, `propre` ne garde que les champs connus, et chaque ligne devient une carte à valider. C'est du texte, jamais une commande : rien n'entre sans un oui.
 
 ## La suite prévue
 
