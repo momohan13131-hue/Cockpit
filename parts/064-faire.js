@@ -8,7 +8,7 @@ function remplirDe(t){ // ce que la tâche demande, ou rien
  if(!t||t.fait)return null;const r=Vie.remplir(t.titre);if(!r)return null;const b=bienDe(t.bien)||bienCite(t.titre),simple=()=>({f:'reponse',choix:r.choix,l:r.l||[]});let q=r;
  if(r.f==='piece'){const p=b&&piecesDe(b).filter(x=>x.piece===r.p&&!x.non).sort((x,y)=>x.ok-y.ok)[0];q=p?{f:'piece',b,p}:r.p==='ass'?{f:'papier',papier:'Assurance habitation'}:simple()}
  else if(r.f==='bail')q=b?{f:'bail',b}:simple();else if(r.f==='somme')q=projetDe(t.projet)?r:simple();
- q.nom=q.f==='reponse'?(q.choix?'Noter mon choix':'Noter la réponse'):'Le faire maintenant';return q;
+ q.nom=q.f==='reponse'?(q.choix?'Noter mon choix':'Noter la réponse'):'Le faire maintenant';q.court=q.f==='reponse'?(q.choix?'Choisir':'Répondre'):'Le faire';return q;
 }
 /* À quelle voiture on pense : celle qui est nommée, sinon celle du pays, sinon la seule */
 function autoCitee(t,pays){const s=phraseDe(t.titre),n=S.voitures.find(v=>s.includes(phraseDe(v.nom)));if(n)return n.id;const p=pays||(domDe(projetDe(t.projet)||{})==='tunisie'?'TN':''),l=S.voitures.filter(v=>!p||(v.pays==='TN'?'TN':'FR')===p);return l.length===1?l[0].id:'_'}

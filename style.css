@@ -349,11 +349,11 @@ dialog input,dialog textarea{scroll-margin-block:22px}.envoi{flex:none;display:g
 .jour1{display:flex;flex-direction:column;gap:12px;padding-top:12px}.jour1>*{flex:none}.jour1 .sousciel{margin:4px 0 0 6px;min-height:40px}.jour1 .sousciel h2,.sousciel h2{font-size:21px}.jour1 .grille{margin-top:-2px}.jour1 .serre .tui{min-height:70px}.jour1 .serre .tui b{-webkit-line-clamp:3}.jour1 .serre>.tui:last-child:nth-child(odd){grid-column:1/-1}
 .sousciel .lien{display:inline-flex;align-items:center;min-height:42px;margin-left:auto}
 .glisse2{position:relative}.glisse2>span{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:700 20px/1 var(--titre);color:#fff}.glisse2>.g{left:20px;opacity:var(--oui,0)}.glisse2>.d{right:20px;opacity:var(--non,0)}
-.une{position:relative;display:block;padding:19px 20px 18px;border-radius:30px;color-scheme:light;background:#f7f9fd;color:#14223f;box-shadow:0 10px 28px rgb(10 18 42/.26);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .2s ease-in,opacity .2s}
+.une{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 13px;padding:15px 16px 14px;border-radius:26px;color-scheme:light;background:#f7f9fd;color:#14223f;box-shadow:0 10px 28px rgb(10 18 42/.26);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .2s ease-in,opacity .2s}
 .une.droite{transform:translateX(112%) rotate(6deg);opacity:0}.une.gauche{transform:translateX(-112%) rotate(-6deg);opacity:0}.une.entre{animation:arrive .24s ease-out}@keyframes arrive{from{transform:translateY(16px) scale(.95);opacity:0}}
-.ligne1{display:flex;align-items:center;gap:13px;font-weight:600;font-size:16px;color:#4f5f7c}.ligne1 .fort{color:#b3205f}.ligne1 .bulle{position:static;margin-left:auto}
-.une h2{margin:14px 0 0;font-size:27px;line-height:1.12}.une h2.long{font-size:22.5px;line-height:1.18}.une h2 button{font:inherit;letter-spacing:inherit;text-align:left;text-wrap:balance;overflow-wrap:anywhere}.une .mot1{margin-top:7px;font-size:16.5px;line-height:1.4;color:#4f5f7c;text-wrap:pretty}
-.gestes{display:flex;gap:8px;margin-top:17px}.gestes button{flex:1 1 auto;min-height:52px;padding:0 10px;border-radius:26px;background:#e6edf8;color:#14223f;font-weight:600;font-size:16.5px;white-space:nowrap;transition:transform .12s}.gestes .oui{flex-grow:2.2;background:#1f62b8;color:#fff}.gestes button:active,.puces1 button:active,.petits button:active,.bien1:active{transform:scale(.98)}
+.ligne1{display:contents;font-weight:600;font-size:15px;line-height:1.3;color:#4f5f7c}.ligne1>span{grid-area:1/2}.ligne1 .fort{color:#b3205f}.ligne1 .rond{grid-area:1/1/4;width:42px;height:42px;margin-top:1px}.ligne1 .rond svg{width:23px;height:23px}.ligne1 .bulle{top:12px;right:12px}
+.une h2{grid-area:2/2;margin:1px 0 0;font-size:20.5px;line-height:1.2}.une h2.long{font-size:19px;line-height:1.22}.une h2 button{font:inherit;letter-spacing:inherit;text-align:left;text-wrap:balance;overflow-wrap:anywhere}.une .mot1{grid-area:3/2;margin-top:3px;font-size:15px;line-height:1.38;color:#4f5f7c;text-wrap:pretty}
+.gestes{grid-area:4/1/5/3;display:flex;gap:7px;margin-top:13px}.gestes button{flex:1 1 auto;min-height:46px;padding:0 10px;border-radius:23px;background:#e6edf8;color:#14223f;font-weight:600;font-size:16.5px;white-space:nowrap;transition:transform .12s}.gestes .oui{flex-grow:1.7;background:#1f62b8;color:#fff}.gestes button:active,.puces1 button:active,.petits button:active,.bien1:active{transform:scale(.98)}
 .une.fin1{cursor:default;background:rgb(255 255 255/.11);color:#fff;box-shadow:none}.fin1 .rond{background:rgb(255 255 255/.18)}.une.fin1 .mot1{color:#dbe4f4}.fin1 .gestes button{background:rgb(255 255 255/.16);color:#fff}
 /* La question du jour */
 .quand{padding:14px;border-radius:26px;background:var(--verre);color:#fff}.quand .q{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.quand .rond{width:38px;height:38px;background:rgb(255 255 255/.18)}.quand .rond svg{width:21px;height:21px}.quand .q>span,.quand .q>p{flex:1}.quand b{display:block;font-weight:600;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}.quand small{display:block;margin-top:2px;font-size:14px;color:#d6dff0}.quand .lien{flex:none;color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -385,13 +385,13 @@ dialog input,dialog textarea{scroll-margin-block:22px}.envoi{flex:none;display:g
 .voirf .piece.grand{display:block;margin:0 -8px;border-radius:14px;overflow:hidden;background:#fff}.voirf .piece.grand img{display:block;border-radius:0;background:#fff;cursor:default}.voirf .piece.grand b{display:block;padding:34px 18px;text-align:center;color:#14223f}
 @media(min-width:760px){.biens1,.pjs,.idees{grid-template-columns:1fr 1fr}}
 @media(min-width:900px) and (min-height:520px){.jour1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:12px 26px;padding-top:16px}.jour1>*{grid-column:2}.jour1>.glisse2,.jour1>.une{grid-column:1;grid-row:1/9}.pjs{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
-@media(max-width:350px){.une{padding:16px 15px 15px}.une h2{font-size:24px}.gestes button{font-size:15px;padding:0 7px}.bien1{padding-left:15px}}
+@media(max-width:350px){.une{padding:14px 13px 13px}.une h2{font-size:19px}.gestes button{font-size:15px;padding:0 7px}.bien1{padding-left:15px}}
 @media(max-width:374px){.serre .tui{gap:8px;padding:10px}.serre .tui b{font-size:14px}.serre .rond{width:34px;height:34px}}
 @media(max-width:340px){.mz h1{font-size:25px}table{font-size:13px}th,td{padding-left:4px}}
 
 /* ---------- Version 7 ----------
    Le faire maintenant : le gros bouton prend sa ligne, les réponses courtes dessous */
-.tui.crit{white-space:normal}.gestes.deux{flex-wrap:wrap}.gestes.deux .oui{flex:1 0 100%}.detache{margin-top:-4px}.detache .lien{min-height:0;font-weight:600;padding:0}.repd{display:block;color:var(--encre)}
+.tui.crit{white-space:normal}.detache{margin-top:-4px}.detache .lien{min-height:0;font-weight:600;padding:0}.repd{display:block;color:var(--encre)}
 .encart.fact{display:grid;gap:12px}.encart.fact h3{font-size:18px}form .encart .champ input,form .encart .champ select{background-color:var(--sol)}
 .segm.clair button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 10px}.segm .plus{flex:none;width:52px;display:grid;place-items:center}.segm .plus svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
 /* L'analyse */
@@ -411,3 +411,9 @@ dialog input,dialog textarea{scroll-margin-block:22px}.envoi{flex:none;display:g
 .bloc .puces2{margin:10px 0 2px}
 /* La réponse à une question */
 #trouve{display:grid;gap:12px}.rep{padding:17px 18px 12px;border-radius:22px;background:var(--voile)}.rep .gros{white-space:normal;margin:5px 0 7px}.rep .gros.long{font-size:25px;line-height:1.16}.rep a{color:var(--bleu)}.rep .et{margin:0}.rep .gris{line-height:1.45}.aussi{font-size:16px;color:var(--gris);margin-top:4px}
+
+/* La fiche d'une tâche : un texte long se lit en entier, « C'est fait » est à portée de pouce */
+.champ textarea.pousse{display:block;min-height:46px;padding:10px 13px;font-size:inherit;line-height:1.4;resize:none;overflow:hidden;border:1px solid light-dark(#8fa1ba,#5a6e8e)}
+.crits #critdit{margin-top:10px}.actions .finir{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:50px;font-size:17px}.actions .finir svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.liensT .rose{color:var(--rose)}
+/* Les cartes fondent sous la barre du bas, comme elles fondent déjà sous l'heure */
+@media (max-width:899.980px),(max-height:519.980px){nav::before{content:"";position:fixed;inset:auto 0 0;height:calc(104px + var(--pied));z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);background:light-dark(rgb(20 52 108/.42),rgb(7 11 26/.5));-webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)}body:has(dialog[open]) nav::before{display:none}}
