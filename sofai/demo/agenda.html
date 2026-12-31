@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8PqH8yLqr8Gjz2GgvlcM94MSOIiIlvF+vbAb/dEZ9s0=' 'sha256-kt9OLPswpOzjHFL799M+Nu+4T6c1lYtafhwiT3ff7cg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dans ton Calendrier</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1c42">
+<link rel="icon" href="icone-512.png">
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:#fff;font:400 17px/1.45 Figtree,system-ui,sans-serif;background:#0f1c42 linear-gradient(#0f1c42,#24386f 36%,#5a5085 68%,#a9708a 92%) fixed}
+main{width:100%;max-width:420px;margin:0 auto}h1{margin:0 0 18px;font-weight:700;font-size:33px;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+ul{margin:0;padding:6px 20px;list-style:none;border-radius:30px;background:#f8fafd;color:#14223f;box-shadow:0 10px 28px rgb(10 18 42/.26);max-height:42vh;overflow:auto}li{padding:14px 0}li+li{border-top:1px solid #dbe3f0}b{display:block;font-weight:600;font-size:18px;line-height:1.25}small{font-size:15.5px;color:#4f5f7c}
+button,a{display:block;width:100%;font:600 18px/1.2 Figtree,system-ui,sans-serif;text-align:center;border:0;border-radius:29px;cursor:pointer}.oui{margin-top:16px;padding:19px 16px;background:#fff;color:#14223f}.lien{margin-top:10px;padding:14px;background:rgb(69 79 109/.5);color:#fff;font-size:16px}
+button:focus-visible{outline:3px solid #ffd28a;outline-offset:3px}p{margin:14px 0 0;padding:12px 16px;border-radius:20px;background:rgb(69 79 109/.5);color:#fff;text-wrap:pretty}
+</style>
+</head>
+<body>
+<main>
+<h1 id="t">Dans ton Calendrier</h1>
+<ul id="l" hidden></ul>
+<button type="button" class="oui" id="oui" hidden>Ajouter au Calendrier</button>
+<p id="m">Ouvre cette page depuis SofAI, avec « Dans mon Calendrier ».</p>
+<button type="button" class="lien" id="autre" hidden>Rien ne s’est ouvert ?</button>
+</main>
+<script>
+/* Tous les calculs, sans rien lire de la page. d = {biens, mvts}, mc = mois en cours 'AAAA-MM'.
+   Un bien avec retenue (15 % versés par le locataire) est réglé par cette retenue : il n'entre pas dans l'impôt à payer.
+   Les autres loyers : forfait de 25 % enlevé, barème, puis contribution sociale (0,5 % jusqu'en 2026, 1 % ensuite). */
+const Calc=(()=>{
+ const TRANCHES=[[5000,0],[10000,.15],[20000,.25],[30000,.30],[40000,.33],[50000,.36],[70000,.38],[Infinity,.40]], FORFAIT=.25;
+ const contribution=an=>an>=2027?.01:.005;
+ const p2=n=>String(n).padStart(2,'0');
+ const ajoutMois=(m,n)=>{const [a,b]=m.split('-').map(Number),t=a*12+b-1+n;return Math.floor(t/12)+'-'+p2(t%12+1)};
+ const ajoutDate=(j,n)=>{const m=ajoutMois(j.slice(0,7),n),[a,b]=m.split('-').map(Number);return m+'-'+p2(Math.min(+j.slice(8),new Date(a,b,0).getDate()))};
+ const douze=an=>Array.from({length:12},(_,i)=>an+'-'+p2(i+1));
+ function impot(loyers,an){ // impôt d'une personne sur des loyers qu'elle déclare
+  const net=loyers*(1-FORFAIT);let t=0,b=0;
+  for(const [h,x] of TRANCHES){t+=Math.max(0,Math.min(net,h)-b)*x;b=h}
+  const c=net>5000?net*contribution(an):0;
+  return {net,bareme:t,contribution:c,total:net>5000?t+c:0};
+ }
+ const loyer=(b,m)=>{let v=0;for(const p of [...(b.loyers||[])].sort((x,y)=>x.depuis<y.depuis?-1:1))if(p.depuis<=m)v=+p.montant||0;return v};
+ const brut=(b,m)=>loyer(b,m)*(b.part??100)/100;
+ const attendu=(b,m)=>Math.round(brut(b,m)*(1-(b.retenue||0)/100)); // ce qui doit arriver, au dinar
+ const estLoyer=x=>x.type==='entree'&&x.cat==='Loyer';
+ const moisDe=x=>estLoyer(x)&&x.mois?x.mois:x.date.slice(0,7);
+ /* Le rythme du loyer. b.rythme : 1 (absent), 3 ou 12 mois ; b.terme {debut:'2027-01', du:'2026-12-15'} : le premier mois d'une période et le jour où
+    elle est due. Toutes les autres périodes s'en déduisent. Un paiement qui couvre plusieurs mois reste une seule ligne : mois = le premier, nb = combien */
+ const ecartMois=(a,b)=>{const [x,y]=a.split('-').map(Number),[z,t]=b.split('-').map(Number);return (z-x)*12+t-y},arr=v=>Math.round(v*1000)/1000;
+ const rythme=b=>(b.rythme===3||b.rythme===12)&&b.terme?.debut?b.rythme:1;
+ const periode=(b,m)=>{const r=rythme(b);return r===1?m:ajoutMois(b.terme.debut,Math.floor(ecartMois(b.terme.debut,m)/r)*r)};
+ const moisP=(b,p)=>Array.from({length:rythme(b)},(_,i)=>ajoutMois(p,i)),attenduP=(b,p)=>moisP(b,p).reduce((s,m)=>s+attendu(b,m),0);
+ const duP=(b,p)=>{const r=rythme(b);if(r>1)return ajoutDate(b.terme.du||b.terme.debut+'-01',ecartMois(b.terme.debut,p));if(!b.jour)return '';const [x,y]=p.split('-').map(Number);return p+'-'+p2(Math.min(b.jour,new Date(x,y,0).getDate()))};
+ const plus5=j=>{const [x,y,z]=j.split('-').map(Number),d=new Date(x,y-1,z+5,12);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+ const deja=new WeakMap();
+ function lignes(d){ // chaque paiement de plusieurs mois est réparti sur ses mois, selon ce que chacun attend
+  const c=deja.get(d.mvts);if(c&&c.biens===d.biens)return c.l;
+  const l=d.mvts.flatMap(x=>{if(!estLoyer(x)||!(x.nb>1))return [x];
+   const b=d.biens.find(o=>o.id===x.bien),ms=Array.from({length:x.nb},(_,i)=>ajoutMois(x.mois,i)),w=ms.map(m=>b?attendu(b,m):1),t=w.reduce((s,v)=>s+v,0);let r=x.montant;
+   return ms.map((m,i)=>{const v=i===ms.length-1?r:arr(x.montant*(t?w[i]/t:1/x.nb));r=arr(r-v);return {...x,mois:m,montant:v,nb:1}})});
+  deja.set(d.mvts,{biens:d.biens,l});return l;
+ }
+ const recu=(d,id,m)=>{let s=0;for(const x of lignes(d))if(estLoyer(x)&&x.bien===id&&x.mois===m)s+=x.montant;return s};
+ const recuP=(d,b,p)=>arr(moisP(b,p).reduce((s,m)=>s+recu(d,b.id,m),0));
+ function annee(d,an,mc){ // loyers de l'année : reçus, plus ceux attendus à partir du mois en cours
+  let declare=0,verse=0,retenu=0,declareRecu=0;const ajoute=(net,t,r)=>{const b=net/(1-t/100);if(t){retenu+=b-net;verse+=net}else{declare+=b;if(r)declareRecu+=b}};
+  for(const x of lignes(d))if(estLoyer(x)&&+x.mois.slice(0,4)===an)ajoute(x.montant,x.retenue||0,true);
+  for(const m of douze(an))if(m>=mc)for(const b of d.biens){const r=attendu(b,m)-recu(d,b.id,m);if(r>0)ajoute(r,b.retenue||0,false)}
+  const i=impot(declare,an);
+  return {...i,declare,retenu,brut:declare+verse+retenu,taux:declare?i.total/declare:0,garde:declare?i.total/declare*declareRecu:0};
+ }
+ function mois(d,m,mc){
+  const a=annee(d,+m.slice(0,4),mc);let loyers=0,decl=0,autres=0,dep=0,pot=0,att=0,manque=0,manqueD=0;
+  for(const x of lignes(d)){if(moisDe(x)!==m)continue;
+   if(x.type==='entree'){if(estLoyer(x)){loyers+=x.montant;if(!x.retenue)decl+=x.montant}else autres+=x.montant}
+   else if(x.pot)pot+=x.montant;else dep+=x.montant}
+  for(const b of d.biens){const e=attendu(b,m),r=Math.max(0,e-recu(d,b.id,m));att+=e;manque+=r;if(!b.retenue)manqueD+=r}
+  return {loyers,autres,entrees:loyers+autres,dep,pot,garde:decl*a.taux,attendu:att,manque,gardePrevu:(decl+manqueD)*a.taux};
+ }
+ /* En retard : cinq jours après le jour dit, ou le mois fini quand aucun jour n'est noté */
+ const enRetard=(d,b,m,jour)=>{const p=periode(b,m),r=arr(attenduP(b,p)-recuP(d,b,p));if(r<1)return 0;if(rythme(b)>1)return jour>plus5(duP(b,p))?r:0;const mc=jour.slice(0,7);return p<mc||p===mc&&!!b.jour&&+jour.slice(8)>b.jour+5?r:0};
+ /* Les loyers dus et pas encore notés, du plus vieux au plus récent */
+ function echus(d,debut,jour){
+  const l=[],mc=jour.slice(0,7);
+  for(const b of d.biens)for(let p=periode(b,debut),n=0;n<400&&(rythme(b)>1?duP(b,p)<=jour:p<=mc);p=ajoutMois(p,rythme(b)),n++){
+   const r=arr(attenduP(b,p)-recuP(d,b,p));if(r<1)continue;const du=duP(b,p),tard=enRetard(d,b,p,jour)>0;
+   if(tard||(du?du<=jour:p<mc||+jour.slice(8)>=5))l.push({b,m:p,r,du,tard})}
+  return l.sort((x,y)=>x.m<y.m?-1:x.m>y.m?1:0);
+ }
+ const retards=(d,debut,jour)=>echus(d,debut,jour).filter(x=>x.tard);
+ /* ----- L'analyse. o.bien : un seul bien ; o.tout : le bien entier au lieu de sa part -----
+    Deux regards : les loyers d'une année, quel que soit le jour où ils sont payés ; et l'argent, le mois où il tombe */
+ const entier=(b,o)=>o.tout&&b?100/(b.part??100):1,horsBiens=x=>!!x.voiture||!!x.projet||x.cat==='Voiture'&&!x.bien;
+ /* L'impôt sur les loyers se paie l'année d'après : dans les mois, il compte ; dans le résultat d'une année, seul compte celui de cette année-là */
+ const impotRevenu=x=>!!x.pot||x.cat==='Impôts'&&!x.bien&&!x.taxe&&!x.loi;
+ function tresor(d,an,jour,o={}){
+  const mc=jour.slice(0,7),M=douze(an).map(m=>({m,e:0,s:0,ep:0,sp:0,l:[]})),deb=d.debut||mc;
+  const met=(m,x)=>{const z=M.find(q=>q.m===m);if(!z||!(x.v>0))return;z[x.sens]+=x.v;if(x.prevu)z[x.sens+'p']+=x.v;z.l.push(x)};
+  for(const x of d.mvts){if(o.bien&&x.bien!==o.bien||horsBiens(x))continue;const b=d.biens.find(q=>q.id===x.bien);met(x.date.slice(0,7),{sens:x.type==='entree'?'e':'s',v:x.montant*(estLoyer(x)?entier(b,o):1),d:x.date,x,b,cat:x.cat})}
+  for(const b of d.biens){if(o.bien&&b.id!==o.bien)continue;
+   for(let p=periode(b,deb),n=0;n++<400&&p<=ajoutMois(an+'-12',rythme(b)>1?rythme(b)+1:0);p=ajoutMois(p,rythme(b))){const r=arr(attenduP(b,p)-recuP(d,b,p)),du=duP(b,p),q=du?du.slice(0,7):p;if(r>=1&&q>=mc)met(q,{sens:'e',v:r*entier(b,o),d:du,b,p,cat:'Loyer',prevu:1})}}
+  for(const e of d.ech||[]){if(o.bien&&e.bien!==o.bien||e.pays==='FR'||!(e.montant>0)||horsBiens(e))continue;const b=d.biens.find(q=>q.id===e.bien);
+   for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=String(an);q=e.freq>0?ajoutDate(q,e.freq):'')met(q.slice(0,7)<mc?mc:q.slice(0,7),{sens:e.type==='entree'?'e':'s',v:e.montant,d:q,e,b,cat:e.cat,prevu:1})}
+  if(!o.bien&&an-1>=+mc.slice(0,4)){const t=Math.round(annee(d,an-1,mc).total);if(t>0)met(an+'-02',{sens:'s',v:t,d:an+'-02-25',cat:'Impôts',prevu:1,pot:an-1})}
+  for(const z of M)z.l.sort((a,b)=>(a.d||z.m)<(b.d||z.m)?-1:1);
+  return M;
+ }
+ function analyse(d,an,jour,o={}){
+  const mc=jour.slice(0,7),mr=(d.debut||'')>mc?d.debut:mc,A=annee(d,an,mr),y=String(an),dans=x=>x.date.slice(0,4)===y,som=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+  const sort=(a,avec)=>[...d.mvts.filter(x=>x.type==='depense'&&x.date.slice(0,4)===a),...(avec?(d.ech||[]).filter(e=>e.type!=='entree'&&e.pays!=='FR'&&e.montant>0).flatMap(e=>{const l=[];for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=a;q=e.freq>0?ajoutDate(q,e.freq):'')if(q.slice(0,4)===a||q.slice(0,4)<a&&!e.freq&&a===mc.slice(0,4))l.push({...e,date:q,prevu:1});return l}):[])].filter(x=>!horsBiens(x)&&!impotRevenu(x)&&(!o.bien||x.bien===o.bien));
+  const D=sort(y,1),DA=sort(String(an-1)),E=d.mvts.filter(x=>x.type==='entree'&&!estLoyer(x)&&dans(x)&&!horsBiens(x));
+  const biens=d.biens.filter(b=>!o.bien||b.id===o.bien).map(b=>{const a=annee({biens:[b],mvts:d.mvts.filter(x=>x.bien===b.id)},an,mr),k=entier(b,o),loyers=a.brut*k,retenu=a.retenu*k,impot=(b.retenue||!A.declare?0:A.total*a.declare/A.declare)*k,dep=som(D.filter(x=>x.bien===b.id),x=>x.montant),autres=som(E.filter(x=>x.bien===b.id),x=>x.montant);return {b,loyers,retenu,impot,dep,autres,net:loyers-retenu-impot-dep+autres}}).filter(x=>x.loyers||x.dep||x.autres);
+  const gen=o.bien?0:som(D.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),genE=o.bien?0:som(E.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),t=k=>som(biens,x=>x[k]);
+  const cats=[...new Set(D.map(x=>x.cat))].map(c=>{const l=D.filter(x=>x.cat===c);return {cat:c,v:som(l,x=>x.montant),n:l.length,avant:som(DA.filter(x=>x.cat===c),x=>x.montant)}}).sort((a,b)=>b.v-a.v);
+  const r={biens:biens.sort((a,b)=>b.net-a.net),loyers:t('loyers'),retenu:t('retenu'),impot:t('impot'),dep:t('dep')+gen,autres:t('autres')+genE,cats,prevu:som(D.filter(x=>x.prevu),x=>x.montant),attendu:0};
+  r.net=r.loyers-r.retenu-r.impot-r.dep+r.autres;
+  for(const m of douze(an))if(m>=mr)for(const b of d.biens)if(!o.bien||b.id===o.bien)r.attendu+=Math.max(0,attendu(b,m)-recu(d,b.id,m))*entier(b,o);
+  return r;
+ }
+ return {impot,loyer,brut,attendu,recu,annee,mois,enRetard,retards,echus,estLoyer,moisDe,ajoutMois,ajoutDate,ecartMois,douze,p2,rythme,periode,moisP,attenduP,recuP,duP,lignes,tresor,analyse,impotRevenu};
+})();
+
+/* Le reste de la vie : dates, choses à faire, projets, et la lecture d'une phrase quand Claude n'est pas joignable. Aucune lecture de la page. */
+const Vie=(()=>{
+ const {p2,ajoutDate,echus}=Calc;
+ const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+ const lit=j=>{const [a,b,c]=j.split('-').map(Number);return new Date(a,b-1,c,12)};
+ const plusJours=(j,n)=>{const d=lit(j);d.setDate(d.getDate()+n);return iso(d)};
+ const ecart=(a,b)=>Math.round((lit(b)-lit(a))/864e5);
+ const lundi=j=>plusJours(j,-((lit(j).getDay()+6)%7));
+ const avance=(j,f)=>f<0?plusJours(j,-f):ajoutDate(j,f);          // f négatif : en jours, positif : en mois
+ const apres=(j,f,jour)=>{let d=avance(j,f),n=0;while(d<=jour&&n++<600)d=avance(d,f);return d}; // prochaine fois, jamais dans le passé
+
+ /* La criticité : 2 critique (amende, argent perdu), 1 important (autre chose attend), 0 normal.
+    Un bail à enregistrer ou une taxe municipale n'est qu'« important » (la pénalité est petite), mais remonte trois semaines avant : de loin, une démarche prend du temps.
+    Elle dit combien de jours avant sa date une chose remonte. Sans choix de l'utilisateur, les mots du titre la proposent */
+ const AVANT=[0,7,21];
+ const critTexte=s=>{const t=plat(s||'');return /\b(urgente?s?|critiques?|imperati\w*|amendes?|penalites?|huissier|impots?|fisc\w*|declarer|declaration|attestation|passeport|titre de sejour|controle technique)\b/.test(t)?2:/\b(importante?s?|taxes?|enregistrer|assurances?|bail|banque|rib|resilier|renouveler|contrat|notaire|medecin|rdv|rendez-vous|payer|factures?|relancer)\b/.test(t)?1:0};
+ const critDe=t=>t.crit===undefined||t.crit===null||t.crit===''?critTexte(t.titre):+t.crit,critDu=e=>e.crit??(e.loi?1:e.pot||e.cat==='Impôts'?2:1);
+ /* La clé d'une chose : elle ne change pas tant que la chose n'est pas réglée. C'est à elle que s'accrochent les commentaires et les « plus tard » */
+ const cleDe=(k,x,p)=>k==='tache'?'t:'+x.id:k==='piece'?`p:${x.bien}|${x.piece}|${x.pour}`:k==='loyer'?`l:${x.id}|${p}`:k==='loyers'?'l:tous|'+p:k==='fete'?`f:${x.id}|${p}`:k==='auto'?`v:${x.id}|${p}|${x[p]}`:k==='compteur'?`c:${x.id}|${p}`:k==='revision'?`n:${x.id}|${p}`:k==='litige'?`g:${x.id}|${p}`:x.pot?'i:'+x.pot:x.loi?`x:${x.bien}|${x.loi}`:'e:'+x.id;
+
+ /* L'âge d'une chose. cree : le jour où elle a été notée ; avant la version 6, c'est rang qui portait l'heure de création */
+ const neLe=(t,sinon='')=>t.cree||(t.rang>1e12?iso(new Date(t.rang)):sinon);
+ const duree=n=>n<14?n+(n>1?' jours':' jour'):n<61?Math.floor(n/7)+' semaines':n<365?Math.floor(n/30.4)+' mois':n<730?'un an':Math.floor(n/365)+' ans';
+
+ /* La prochaine fois qu'un jour « MM-JJ » tombe, ce jour-là compris. Un 29 février se fête le 28 les autres années */
+ const prochaine=(mj,jour)=>{const [m,d]=mj.split('-').map(Number),le=y=>y+'-'+p2(m)+'-'+p2(Math.min(d,new Date(y,m,0).getDate())),y=+jour.slice(0,4);return le(y)>=jour?le(y):le(y+1)};
+ /* Un anniversaire se rappelle trois semaines avant, le temps de trouver quoi offrir, puis le jour même, et encore trois jours si on l'a raté */
+ const AVANT_FETE=21,fete=(f,jour)=>{if(!/^\d\d-\d\d$/.test(f.jour||''))return null;const q=prochaine(f.jour,jour);return {q,ans:f.annee?+q.slice(0,4)-f.annee:null}};
+ /* Les dates d'une voiture : combien de jours avant elles remontent, et leur criticité */
+ const AUTO={ct:[60,2],assurance:[30,1],revision:[30,1]};
+ /* Un compteur : ce qu'on consomme, d'après les relevés. Un index qui recule, c'est un compteur changé : ce morceau-là ne compte pas.
+    Avec une année de relevés, on regarde les 365 derniers jours ; avant, ce n'est qu'un rythme, qui dépend de la saison */
+ const releves=c=>[...(c.releves||[])].filter(r=>r.d&&r.v>=0).sort((a,b)=>a.d<b.d?-1:1);
+ const releverLe=(c,jour)=>{if(!(c.tous>0))return '';const l=releves(c);return l.length?ajoutDate(l.at(-1).d,c.tous):jour};
+ function conso(c){
+  const l=releves(c),T=[[0,0]];let q=0,n=0;
+  for(let i=1;i<l.length;i++){const j=ecart(l[i-1].d,l[i].d),v=l[i].v-l[i-1].v;if(j<=0||v<0)continue;q+=v;n+=j;T.push([n,q])}
+  if(!n)return {n:0,l,dernier:l.at(-1)||null};
+  const a=Math.max(0,n-365);let i=1;while(T[i][0]<a)i++;const [n0,q0]=T[i-1],[n1,q1]=T[i],qa=q0+(q1-q0)*(a-n0)/(n1-n0),an=(q-qa)/(n-a)*365;
+  return {n,l,dernier:l.at(-1),parJour:q/n,an,plein:n>=350,cout:c.prix>0?an*c.prix+(c.abo||0)*12:null};
+ }
+ /* L'anniversaire d'un bail, de 45 jours avant à 30 jours après : le moment de revoir le loyer, si le bail le prévoit.
+    Rien si le loyer vient de changer, si le bail finit au même moment, ou si on a déjà répondu */
+ function revision(b,jour){
+  if(!b.bailDebut||!(Calc.loyer(b,jour.slice(0,7))>0))return null;
+  const q=prochaine(b.bailDebut.slice(5),plusJours(jour,-30)),ans=+q.slice(0,4)-+b.bailDebut.slice(0,4),m=q.slice(0,7);
+  if(ans<1||ecart(jour,q)>45||b.revu===q||b.bailFin&&Math.abs(ecart(b.bailFin,q))<=45)return null;
+  if((b.loyers||[]).some(p=>p.montant>0&&p.depuis>b.bailDebut.slice(0,7)&&p.depuis>=Calc.ajoutMois(m,-2)&&p.depuis<=Calc.ajoutMois(m,2)))return null;
+  return {q,ans};
+ }
+
+ const SILENCE=15,dernierFait=(x,faits)=>[x.depuis,x.cree,...faits.filter(f=>f.litige===x.id).map(f=>f.jour)].filter(Boolean).sort().at(-1);
+ /* Les loyers d'un bien arrivés trop tard, ou pas du tout : le jour dit, ce qui est venu, et combien de jours après. Cinq jours de tolérance, comme partout ;
+    sans jour noté, un loyer est attendu dans son mois */
+ function loyersTard(d,b,debut,jour){
+  const l=[],L=Calc.lignes(d).filter(x=>Calc.estLoyer(x)&&x.bien===b.id).sort((x,y)=>x.date<y.date?-1:1);
+  for(let p=Calc.periode(b,debut),n=0;n++<400;p=Calc.ajoutMois(p,Calc.rythme(b))){
+   const dit=Calc.duP(b,p),[y,m]=p.split('-').map(Number),du=dit||p+'-'+p2(new Date(y,m,0).getDate());if(du>jour)break;
+   const a=Calc.attenduP(b,p);if(!(a>0))continue;const ms=Calc.moisP(b,p);let r=0,le='';
+   for(const x of L)if(ms.includes(x.mois)&&x.date<=jour){r+=x.montant;if(!le&&r>=a-1)le=x.date}
+   const jours=ecart(du,le||jour);if(jours>(dit?5:0))l.push({p,du,dit:!!dit,a,r:Math.round(r*1000)/1000,reste:le?0:Math.round((a-r)*1000)/1000,le,jours})}
+  return l;
+ }
+ /* Dans quel ordre les prendre : le critique qui presse, l'argent en retard, ce qui tombe aujourd'hui, l'important en retard, ce qu'on a choisi
+    pour la semaine, les autres retards, puis ce qui approche. Un relevé de compteur ne presse jamais */
+ const presse=(i,jour)=>{if(i.k==='compteur')return 9;if(i.k==='litige')return 3;if(i.q==='a')return i.c===2?0:4;const n=ecart(jour,i.q);
+  return i.c===2&&n<=3?0:n<=0&&['loyer','loyers','du'].includes(i.k)?1:n===0?2:n<0?(i.c?3:5):n<=2?6:i.c===2?7:8};
+ /* Les choses du jour : les critiques d'abord, puis ce qui est en retard, ce qui tombe, et ce qu'on a choisi pour la semaine */
+ function focus(d,jour){
+  const l=[],sem=lundi(jour),tot=(j,c)=>plusJours(j,-AVANT[c])<=jour;
+  for(const t of d.taches){if(t.fait)continue;const c=critDe(t);
+   if(t.date&&tot(t.date,c))l.push({k:'tache',x:t,q:t.date,tard:t.date<jour,c});
+   else if(t.semaine===sem||!t.date&&t.crit===2)l.push({k:'tache',x:t,q:'a',c})}
+  for(const e of d.ech){const c=critDu(e);if(tot(e.date,e.loi?2:c))l.push({k:'du',x:e,q:e.date,tard:e.date<jour,c})}
+  for(const p of d.pieces||[])if(tot(p.date,2))l.push({k:'piece',x:p,q:p.date,tard:p.date<jour,c:2});
+  /* Un loyer en retard a sa ligne à lui ; ceux du mois qu'il reste à noter vont ensemble */
+  const L=echus(d,d.debut,jour),seul=x=>l.push({k:'loyer',x:x.b,p:x.m,r:x.r,q:x.du||x.m+'-05',tard:x.tard,c:1}),A=L.filter(x=>!x.tard);
+  L.filter(x=>x.tard).forEach(seul);if(A.length===1)seul(A[0]);else if(A.length)l.push({k:'loyers',l:A,p:jour.slice(0,7),n:A.length,noms:A.map(x=>x.b.nom),q:A.map(x=>x.du||x.m+'-05').sort()[0],c:1});
+  for(const f of d.fetes||[]){const r=fete(f,plusJours(jour,-3)),n=r&&ecart(jour,r.q);if(r&&(n>0?n<=(f.avant??AVANT_FETE)&&f.pret!==r.q:f.vu!==r.q))l.push({k:'fete',x:f,p:r.q,q:r.q,ans:r.ans,tard:n<0,c:n>0?0:1})}
+  for(const v of d.voitures||[])for(const [o,[a,c]] of Object.entries(AUTO))if(v[o]&&plusJours(v[o],-a)<=jour)l.push({k:'auto',x:v,p:o,q:v[o],tard:v[o]<jour,c});
+  for(const c of d.compteurs||[]){const q=releverLe(c,jour);if(q&&q<=jour)l.push({k:'compteur',x:c,p:releves(c).at(-1)?.d||'neuf',q,tard:ecart(q,jour)>14,c:0})}
+  for(const b of d.biens){const r=revision(b,jour);if(r)l.push({k:'revision',x:b,p:r.q,q:r.q,ans:r.ans,tard:r.q<jour,c:1})}
+  /* Un litige ouvert se rappelle : quinze jours sans rien de neuf, et on demande où ça en est */
+  for(const x of d.litiges||[])if(x.etat!=='fini'){const p=dernierFait(x,d.faits||[]),q=plusJours(p,SILENCE);if(q<=jour)l.push({k:'litige',x,p,q,tard:false,c:1})}
+  for(const i of l){i.cle=cleDe(i.k,i.x,i.p);const s=(d.suivis||[]).find(s=>s.cle===i.cle);if(s){if(s.qui)i.qui=s.qui;if(s.fois)i.fois=s.fois;if(s.jusque>jour)i.dort=s.jusque}}
+  return l.sort((a,b)=>presse(a,jour)-presse(b,jour)||b.c-a.c||(a.q<b.q?-1:a.q>b.q?1:0));
+ }
+ /* Les dates qui viennent, après aujourd'hui */
+ function avenir(d,jour){
+  const l=[];
+  for(const t of d.taches)if(!t.fait&&t.date>jour)l.push({k:'tache',x:t,date:t.date});
+  for(const e of d.ech)if(e.date>jour)l.push({k:'du',x:e,date:e.date});
+  for(const p of d.papiers)if(p.fin&&p.fin>jour)l.push({k:'papier',x:p,date:p.fin});
+  for(const p of d.pieces||[])if(p.date>jour)l.push({k:'piece',x:p,date:p.date});
+  for(const b of d.biens||[])if(b.bailFin&&b.bailFin>jour&&!d.papiers.some(p=>p.bien===b.id&&p.fin===b.bailFin))l.push({k:'bail',x:b,date:b.bailFin});
+  for(const f of d.fetes||[]){const r=fete(f,plusJours(jour,1));if(r)l.push({k:'fete',x:f,p:r.q,date:r.q,ans:r.ans,c:0})}
+  for(const v of d.voitures||[])for(const [o,[,c]] of Object.entries(AUTO))if(v[o]>jour)l.push({k:'auto',x:v,p:o,date:v[o],c});
+  for(const c of d.compteurs||[]){const q=releverLe(c,jour);if(q>jour)l.push({k:'compteur',x:c,p:releves(c).at(-1).d,date:q,c:0})}
+  for(const b of d.biens||[]){const r=revision(b,jour);if(r&&r.q>jour)l.push({k:'revision',x:b,p:r.q,date:r.q,ans:r.ans,c:1})}
+  for(const i of l)i.cle=i.k==='papier'?'a:'+i.x.id:i.k==='bail'?'b:'+i.x.id:cleDe(i.k,i.x,i.p);
+  return l.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+ }
+ /* Une somme à réunir : où on en est, et quand on y sera */
+ function objectif(cible,mis,parMois,jour){
+  if(!(cible>0))return null;
+  const p=Math.max(0,Math.min(1,(mis||0)/cible)),reste=Math.max(0,cible-(mis||0)),n=reste<=0?0:parMois>0?Math.ceil(reste/parMois):null;
+  return {p,reste,mois:n,quand:n===null?null:Calc.ajoutMois(jour.slice(0,7),n)};
+ }
+
+ /* Lire une phrase sans Claude */
+ const MOIS=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'],JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'");
+ function dateDe(s,jour){ // {date, trouve}
+  const t=plat(s),an=+jour.slice(0,4);let m;
+  const futur=(j,mo,a)=>{let y=a?(a<100?2000+a:a):an;if(mo<1||mo>12||j<1||j>new Date(y,mo,0).getDate())return '';let d=y+'-'+p2(mo)+'-'+p2(j);if(!a&&d<jour)d=(y+1)+d.slice(4);return d};
+  if(m=t.match(/\b(\d{4})-(\d\d)-(\d\d)\b/))return {date:m[0],trouve:m[0]};
+  if(m=t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/)){const d=futur(+m[1],+m[2],m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
+  if(m=t.match(new RegExp('\\b(\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'))){const d=futur(+m[1],MOIS.indexOf(m[2])+1,m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
+  if(m=t.match(/\bapres-demain\b/))return {date:plusJours(jour,2),trouve:m[0]};
+  if(m=t.match(/\bdemain\b/))return {date:plusJours(jour,1),trouve:m[0]};
+  if(m=t.match(/\bhier\b/))return {date:plusJours(jour,-1),trouve:m[0]};
+  if(m=t.match(/\baujourd'?hui\b|\bce soir\b|\bce matin\b/))return {date:jour,trouve:m[0]};
+  if(m=t.match(/\bdans (\d+|une?|deux|trois|quatre|cinq|six) (jours?|semaines?|mois|ans?)\b/)){const n=+m[1]||{un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6}[m[1]],u=m[2];return {date:u[0]==='j'?plusJours(jour,n):u[0]==='s'?plusJours(jour,7*n):ajoutDate(jour,u[0]==='m'?n:12*n),trouve:m[0]}}
+  if(m=t.match(new RegExp('\\bfin (?:de )?('+MOIS.join('|')+')\\b'))){const mo=MOIS.indexOf(m[1])+1,y=mo<+jour.slice(5,7)?an+1:an;return {date:y+'-'+p2(mo)+'-'+p2(new Date(y,mo,0).getDate()),trouve:m[0]}}
+  if(m=t.match(/\bfin du mois\b/)){return {date:jour.slice(0,8)+p2(new Date(an,+jour.slice(5,7),0).getDate()),trouve:m[0]}}
+  if(m=t.match(/\b(la )?semaine prochaine\b/))return {date:plusJours(lundi(jour),7),trouve:m[0]};
+  if(m=t.match(new RegExp('\\b('+JOURS.join('|')+')\\b(?: prochain)?'))){let n=(JOURS.indexOf(m[1])-lit(jour).getDay()+7)%7||7;return {date:plusJours(jour,n),trouve:m[0]}}
+  return {date:'',trouve:''};
+ }
+ const nombre=s=>parseFloat(String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+
+ /* Une tâche qui demande une information : la fiche où cette information se range, ou une simple réponse à noter.
+    « Noter l'assurance de la voiture » ouvre l'assurance de la voiture ; « Vérifier s'il y a un robinet » attend un oui ou un non */
+ const PIECES=[['cpt',/(steg|sonede|compteurs?)\b.*\b(au nom|nom d)/],['titre',/titre (de propriete|foncier)|certificat de propriete/],['cin',/piece d'identite|\bcin\b|patente/],['cau',/recu de (la )?caution/],['enr',/(preuve|recu) d'enregistrement/],['ret',/attestation de retenue/],['bail',/bail signe|(copie|photo) du bail/],['ass',/assurance/]];
+ function remplir(titre){
+  const t0=plat(titre||'').trim(),pays=/^(tn|tunisie)\b/.test(t0)?'TN':/^(fr|france)\b/.test(t0)?'FR':'',t=t0.replace(/^(tn|fr|tunisie|france)\s*[-–:,]\s*/,''),v=/(?:^|: *)(noter|renseigner|retrouver|trouver|remplir|relever|saisir|completer|fixer|definir|recuperer|verifier|demander|choisir|decider|savoir)\b/.exec(t);
+  if(!v||/\b(moins cher|devis|rendez-vous|rdv)\b/.test(t))return null;
+  const note=/^(noter|renseigner|retrouver|trouver|remplir|relever|saisir|completer|fixer|definir|recuperer)$/.test(v[1]),auto=/\b(voitures?|auto|vehicule|garage)\b/.test(t);
+  if(note){
+   if(/controle technique/.test(t))return {f:'auto',o:'ct',pays};
+   if(/assurance/.test(t)&&auto)return {f:'auto',o:'assurance',pays};
+   if(/\b(revision|vidange)\b/.test(t)&&auto)return {f:'auto',o:'revision',pays};
+   if(/\bbail\b/.test(t)&&/\b(fin|debut|dates?|duree|locataire|caution)\b/.test(t)||/\b(nom|telephone|numero|coordonnees)\b.*\blocataire\b/.test(t))return {f:'bail'};
+   if(/\b(factures?|abonnements?|charges)\b/.test(t)&&!/\b(photo|copie)\b/.test(t)){const q=titre.split(/:/).slice(1).join(':').split(/,| et /).map(x=>x.trim().replace(/[.\s]+$/,'')).filter(x=>x&&x.length<30).map(maj);return {f:'factures',l:q.length?q:['STEG','SONEDE','Internet']}}
+   if(/\bcompteur|\breleve\b/.test(t)&&!/au nom/.test(t))return {f:'compteur',g:/gaz/.test(t)?'gaz':/\beau\b|sonede/.test(t)?'eau':'elec'};
+   if(/\banniversaires?\b/.test(t))return {f:'fete'};
+   if(/\b(somme|objectif|montant)\b.*\b(reunir|epargner|mettre de cote)\b|\bobjectif d'epargne\b/.test(t))return {f:'somme'};
+  }
+  const p=PIECES.find(x=>x[1].test(t));if(p&&(note||p[0]==='cpt'||/^demander/.test(v[1])&&p[0]==='ret'))return {f:'piece',p:p[0]};
+  /* Une réponse : oui ou non, l'un des choix écrits dans le titre, ou ce qu'on veut */
+  const apres=t.slice(v.index).replace(/^: */,''),choix=/^(choisir|decider|fixer)/.test(v[1]);let l=[];
+  if(/^(verifier|savoir) (s'|si |qu'|que )/.test(apres))l=['Oui','Non'];
+  else if(choix&&/:/.test(titre)){l=titre.split(/:/).slice(1).join(':').split(/,\s*(?:ou\s+)?|\s+ou\s+/).map(x=>x.trim().replace(/[.?\s]+$/,'')).filter(x=>x&&x.length<40).map(maj);if(l.length<2)l=[]}
+  return {f:'reponse',choix,l};
+ }
+
+ /* Les projets qui reviennent dans toutes les vies : leurs étapes, avec le nombre de jours avant la date où chacune se fait.
+    Rien n'est imposé : on enlève ce qui ne sert pas */
+ const MODELES=[
+  {id:'voyage',mots:/\b(vacances|voyages?|sejours?|week-?ends?)\b/,icone:'valise',domaine:'famille',date:'Départ',retour:1,etapes:[['Choisir les dates',null],['Poser les congés',60],['Réserver le trajet',50],['Réserver le logement',45],['Vérifier les papiers d’identité',40],['Faire les valises',1]],valises:['Papiers d’identité','Billets','Carnet de santé','Doudou','Couches','Lit pliant','Médicaments','Chargeurs']},
+  {id:'demenagement',mots:/\bdemenage/,icone:'maison',domaine:'maison',date:'Le jour du déménagement',etapes:[['Donner le préavis',95],['Comparer trois déménageurs',60],['Prévenir la banque et les impôts',30],['Transférer l’électricité et internet',20],['Faire les cartons',14]]},
+  {id:'fete',mots:/\b(anniversaire|fete|bapteme|mariage|fiancailles)\b/,icone:'gateau',domaine:'famille',date:'Le jour',etapes:[['Choisir la date',null],['Faire la liste des invités',40],['Réserver le lieu',35],['Envoyer les invitations',25],['Commander le gâteau',7]]},
+  {id:'travaux',mots:/\b(travaux|renover|renovation|refaire|cuisine|salles? de bains?)\b/,icone:'outils',domaine:'maison',date:'Début des travaux',etapes:[['Prendre les mesures',75],['Demander trois devis',70],['Choisir l’artisan',45],['Commander les matériaux',30],['Bloquer les dates',20]]}
+ ];
+ const modeleDe=s=>MODELES.find(m=>m.mots.test(plat(s||'')))||null;
+ /* Les dates des étapes, comptées à rebours. S'il est déjà trop tard pour l'une d'elles, elle tombe tout de suite, une par jour */
+ const datees=(etapes,le,jour)=>{let k=0;return etapes.map(([t,n])=>{if(!le||n===null||n===undefined)return [t,''];const d=plusJours(le,-n);if(d>jour)return [t,d];const e=plusJours(jour,k++);return [t,e<le?e:jour<le?plusJours(le,-1):jour]})};
+ /* « du 13 au 20 février » : le départ et le retour */
+ function dates2(s,jour){
+  const m=plat(s).match(new RegExp('\\bdu (\\d{1,2})(?:er)?(?: ('+MOIS.join('|')+'))? au (\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'));if(!m)return null;
+  const fin=dateDe(`${m[3]} ${m[4]}${m[5]?' '+m[5]:''}`,jour).date;if(!fin)return null;let mo=m[2]?MOIS.indexOf(m[2])+1:+fin.slice(5,7),y=+fin.slice(0,4);if(!m[2]&&+m[1]>+m[3]){mo--;if(!mo){mo=12;y--}}else if(mo>+fin.slice(5,7))y--;
+  const d=y+'-'+p2(mo)+'-'+p2(+m[1]);return d<=fin?{jour:d,retour:fin,trouve:m[0]}:null;
+ }
+ function lire(texte,jour,biens,projets=[]){
+  const out=[];
+  for(const brut of texte.split(/\n+|\s*;\s*/)){
+   const s0=brut.replace(/^[\s\-•*]+/,'').trim();if(!s0)continue;
+   const dit=plat(s0).match(/\b(urgente?|critique|importante?)\b/)?.[1],cr=dit?{crit:dit[0]==='i'?1:2}:{},s=dit?s0.replace(/[\s,:!]*\b(tr[eè]s )?(urgente?|critique|importante?)\b[\s,:!]*/i,' ').trim()||s0:s0;
+   const t=plat(s),{date,trouve}=dateDe(s,jour);
+   /* « Anniversaire de Karim le 12 mars 1990 », puis « Cadeau pour Karim : un carnet » */
+   const an=t.match(/^(?:noter |ajouter )?(?:l')?anniv(?:ersaire)?s?\b\s*(?:de la |de l'|des |du |de |d'|:)?\s*/);
+   if(an&&!/\b(organiser|preparer|fete)\b/.test(t)){let q=s.slice(an[0].length);if(trouve){const i=plat(q).indexOf(trouve);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+trouve.length)}
+    q=q.replace(/[\s,:]*\b(le|c['’]est|est|:)\s*$/i,' ').replace(/\b(née?|naissance)\b/gi,' ').replace(/\s+(le|c['’]est|est)(?=\s|$)/gi,' ').replace(/[(),:]/g,' ').replace(/\s+/g,' ').trim();
+    if(q){out.push({genre:'fete',titre:maj(q),jour:date?date.slice(5):'',annee:date&&date<jour?+date.slice(0,4):null});continue}}
+   const ca=s.match(/^(?:id[ée]es?\s+)?(?:de\s+)?cadeaux?\s+(?:pour\s+|de\s+|d['’])?(.+?)\s*:\s*(.+)$/i);
+   if(ca){out.push({genre:'cadeau',titre:maj(ca[2].trim()),pour:maj(ca[1].trim())});continue}
+   /* « Préparer les vacances de février » : un projet, avec ses étapes. « Préparer le dîner » reste une chose à faire */
+   const mo=modeleDe(s),pj=/^projet\b/.test(t),lance=/^(preparer|organiser|planifier|lancer) /.test(t)||/^((les|nos|mes) )?(vacances|voyage|week-?end|demenagement|travaux)\b/.test(t)&&!/[:,;]/.test(s.replace(/,?\s*budget.*$/i,''))&&!/\b(appeler|reserver|acheter|payer|demander|voir|prendre|envoyer|relancer|chercher|trouver|verifier|choisir|recu|paye|regle)\b/.test(t);
+   if(pj||lance&&mo){const b=t.match(/\bbudget (?:de )?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(?:€|euros?)?/),d2=dates2(s,jour);let q=s;for(const x of [d2?d2.trouve:trouve,b&&b[0]])if(x){const i=plat(q).indexOf(x);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+x.length)}
+    q=q.replace(/^projet\s*:?\s*/i,'').replace(/^(préparer|preparer|organiser|planifier|lancer)\s+/i,'').replace(/^(les |nos |mes |le |la |l['’]|un |une |mon |ma |notre )/i,'').replace(/[\s,]*\b(le|du|au|avec un|avec|pour le|avant le|dès le)\s*$/i,'').replace(/\s+/g,' ').replace(/[\s,.:]+$/,'').trim();
+    out.push({genre:'projet',titre:maj(q)||maj(s),jour:d2?d2.jour:date&&date>jour?date:'',retour:d2?d2.retour:'',budget:b?nombre(b[1]):null,modele:mo?mo.id:''});continue}
+   const bien=biens.filter(b=>new RegExp('(^|[^a-z0-9])'+plat(b.nom).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(t)).sort((a,b)=>b.nom.length-a.nom.length)[0];
+   const mt=(bien?t.replace(plat(bien.nom),' ; '):t).match(/(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(€|euros?|eur\b|dt\b|dinars?|d\b)/)||null,nu=mt?null:(bien?t.replace(plat(bien.nom),' ; '):t).match(/\b(?:paye|regle|achete|depense|recu|encaisse|touche)e?s?\b\D{0,14}?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)(?!\s*(?:mois|jours?|ans?|h\b|\/|%))/),montant=mt?nombre(mt[1]):nu?nombre(nu[1]):NaN,devise=nu?(bien?'D':'€'):mt?(/^(€|e)/.test(mt[2])?'€':'D'):'';
+   const rythme=/\b(par mois|chaque mois|tous les mois|mensuel|mensuelle|le mois)\b|\/ ?mois\b/.test(t)?1:/\b(par an|chaque annee|tous les ans|annuel|annuelle)\b|\/ ?an\b/.test(t)?12:0,sem=t.match(new RegExp('\\b(?:chaque|tous les) ('+JOURS.join('|')+')s?\\b'));
+   const passe=/\b(paye|payee|payes|regle|reglee|achete|achetee|depense|debourse|donne)\b/.test(t),recu=/\b(recu|recue|encaisse|touche|vire|virement recu)\b/.test(t),duu=/\b(payer|regler|facture|echeance|a payer|renouveler)\b/.test(t);
+   if(montant>0&&rythme&&!passe&&!recu){const ti=titreDe(s.replace(/\b(par mois|chaque mois|tous les mois|par an|chaque année|tous les ans)\b|\/ ?(mois|an)\b/gi,' '),[mt[0],trouve,devise==='D'&&bien&&bien.nom]);
+    out.push(devise==='D'?{genre:'avenir',titre:ti,montant,devise,date:date>jour?date:ajoutDate(jour.slice(0,8)+'01',1),bien:bien?bien.id:'',cat:catDe(t),freq:rythme}:{genre:'mensuel',titre:ti,montant,devise,sens:/\b(salaire|paie|prime|revenu|pension|allocation|caf)\b/.test(t)?'entree':'depense',freq:rythme});continue}
+   if(date&&/\b(expire|valable|valide|jusqu'au|jusqu'a|se termine|validite)\b/.test(t)&&!(montant>0)){out.push({genre:'papier',titre:titreDe(s.replace(/\b(qui )?(expire|valable|valide|se termine|fin de validité)\b|\bjusqu['’]au?\b/gi,' '),[trouve]),fin:date,bien:bien?bien.id:''});continue}
+   if(montant>0&&(passe||recu)&&!(duu&&!passe&&!recu)){
+    if(recu&&/\bloyers?\b/.test(t)&&bien){out.push({genre:'loyer',bien:bien.id,montant:devise==='€'?null:montant,date:date&&date<=jour?date:jour,mois:(date||jour).slice(0,7),titre:'Loyer '+bien.nom});continue}
+    out.push({genre:recu&&!passe?'entree':'depense',titre:titreDe(s,[mt?mt[0]:nu[1],trouve,bien&&bien.nom]),montant,devise,date:date||jour,bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t)});continue}
+   if(montant>0&&(duu||date>jour)){out.push({genre:'avenir',titre:titreDe(s,[mt?mt[0]:'',trouve]),montant,devise,date:date||plusJours(jour,30),bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t)});continue}
+   if(/^(idee|id)\b\s*:?/.test(t)){out.push({genre:'idee',titre:maj(s.replace(/^\S+\s*:?\s*/,''))});continue}
+   const pr=projets.find(p=>plat(p.nom).length>3&&t.includes(plat(p.nom)));
+   const fq=sem||/\b(chaque semaine|toutes les semaines)\b/.test(t)?-7:rythme;let q=date;if(sem){const n=(JOURS.indexOf(sem[1])-lit(jour).getDay()+7)%7||7;q=plusJours(jour,n)}
+   out.push({genre:'tache',titre:titreDe(fq?s.replace(/\b(chaque|tous les|toutes les) [a-zéû]+\b/i,' '):s,[sem?'':trouve]),date:q||(fq?jour:''),projet:pr?pr.id:'',...(fq?{freq:fq}:{}),...cr});
+  }
+  return out;
+ }
+ const maj=s=>s?s[0].toUpperCase()+s.slice(1):s;
+ function titreDe(s,enleve){ // retire le montant et la date de la phrase
+  let r=s;for(const e of enleve)if(e){const i=plat(r).indexOf(plat(e));if(i>=0)r=r.slice(0,i)+' '+r.slice(i+e.length)}
+  r=r.replace(/\s+/g,' ').replace(/^(j'ai|j’ai|on a)\s+/i,'').replace(/^(payé|payée|réglé|réglée|reçu|acheté|dépensé)\s+/i,'').replace(/^(penser à|pense à|il faut|faut|je dois|rappelle-moi de|rappelle moi de|ne pas oublier de|ne pas oublier d')\s+/i,'')
+   .replace(/\s+(avant|pour|le|la|du|de|d'|d’|au|à|en|sur|dès|chez)(\s+(le|la|l'|l’|les))?\s*$/i,'').replace(/^(de|d'|d’|du|pour|le|la)\s+/i,'').replace(/[\s,.:]+$/,'').trim();
+  return maj(r)||maj(s);
+ }
+ const CATS=[['Travaux',/plomb|peint|elec|travaux|macon|serrur|toit|repar|artisan|carrel/],['Syndic',/syndic/],['STEG',/\bsteg\b|electricite|\bgaz\b/],['SONEDE',/sonede|\beau\b/],['Internet',/internet|fibre|\bbox\b|forfait|telephone|mobile/],['Assurance',/assur/],['Impôts',/impot|taxe|fisc|amende/],['Banque',/banque|frais de compte|agios/],['Voiture',/voiture|garage|essence|gasoil|vidange|pneu|peage|parking/]];
+ const catDe=t=>(CATS.find(c=>c[1].test(t))||['Autre'])[0];
+ /* Des rendez-vous au format des calendriers : { t: titre, d: jour }, à 9 h, avec une sonnerie. an : toute la journée et chaque année, avec un second rappel « avant » jours plus tôt.
+    L'identifiant dépend du titre et du jour : ajouter deux fois la même chose ne la double pas dans les calendriers qui savent faire */
+ function ics(l,jour){
+  const tx=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n'),n=j=>j.replace(/-/g,''),poids=c=>{const x=c.codePointAt(0);return x<128?1:x<2048?2:x<65536?3:4},cle=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  const pli=s=>{let o='',k=0;for(const c of s){const w=poids(c);if(k+w>74){o+='\r\n ';k=1}o+=c;k+=w}return o},L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mon cockpit//FR','CALSCALE:GREGORIAN'];
+  for(const e of l){const sonne=q=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(e.t),'TRIGGER:'+q,'END:VALARM'];
+   L.push('BEGIN:VEVENT',`UID:${n(e.d)}-${cle(e.t+(e.an?'|an':''))}@mon-cockpit`,`DTSTAMP:${n(jour)}T000000Z`,...(e.an?['DTSTART;VALUE=DATE:'+n(e.d),'DTEND;VALUE=DATE:'+n(plusJours(e.d,1)),'RRULE:FREQ=YEARLY','TRANSP:TRANSPARENT']:[`DTSTART:${n(e.d)}T090000`,`DTEND:${n(e.d)}T091500`]),
+    'SUMMARY:'+tx(e.t),...(e.an?[...sonne('PT9H'),...(e.avant>0?sonne(`-P${e.avant-1}DT15H`):[])]:sonne('PT0S')),'END:VEVENT')}
+  return [...L,'END:VCALENDAR'].map(pli).join('\r\n')+'\r\n';
+ }
+ /* Un montant écrit en lettres, pour une quittance */
+ const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+ function lettres(n,avantMille){
+  if(n<20)return U[n];
+  if(n<100){const d=Math.floor(n/10),u=n%10;if(d===7||d===9)return D[d]+(d===7&&u===1?' et ':'-')+U[10+u];if(!u)return D[d]+(d===8&&!avantMille?'s':'');return D[d]+(u===1&&d!==8?' et ':'-')+U[u]}
+  if(n<1000){const c=Math.floor(n/100),r=n%100;return (c>1?U[c]+' ':'')+'cent'+(c>1&&!r&&!avantMille?'s':'')+(r?' '+lettres(r,avantMille):'')}
+  const m=Math.floor(n/1000),r=n%1000;return (m>1?lettres(m,1)+' ':'')+'mille'+(r?' '+lettres(r):'');
+ }
+ const enLettres=v=>{const e=Math.floor(v+1e-9),m=Math.round((v-e)*1000);return lettres(e)+(e>1?' dinars':' dinar')+(m?' et '+lettres(m)+(m>1?' millimes':' millime'):'')};
+ return {iso,plusJours,ecart,lundi,avance,apres,focus,avenir,cleDe,objectif,lire,dateDe,plat,maj,catDe,AVANT,critTexte,critDe,critDu,lettres,enLettres,neLe,duree,prochaine,fete,AVANT_FETE,AUTO,releves,releverLe,conso,revision,presse,MODELES,modeleDe,datees,ics,remplir,dernierFait,SILENCE,loyersTard};
+})();
+if(typeof module!=='undefined')module.exports={Calc,Vie};
+</script>
+<script>
+/* Les dates arrivent derrière le « # » de l'adresse, que le navigateur garde pour lui. On l'efface aussitôt lue. */
+{
+ const $=i=>document.getElementById(i),jour=Vie.iso(new Date()),dit=j=>{const [a,b,c]=j.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(a,b-1,c))};
+ let h=location.hash.slice(1),l=[];try{if(h){sessionStorage.setItem('sofai-dates',h);history.replaceState(null,'',location.pathname)}else h=sessionStorage.getItem('sofai-dates')||''}catch{}
+ try{l=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))).filter(e=>e&&e.t&&/^\d{4}-\d\d-\d\d$/.test(e.d)).slice(0,200)}catch{}
+ if(l.length){
+  $('t').textContent=l.length>1?`${l.length} dates dans ton Calendrier`:'Dans ton Calendrier';
+  for(const e of l){const x=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small');b.textContent=e.t.replace(/ (?=[:;?!»])/g,'\u00a0');s.textContent=e.an?`Chaque année, le ${dit(e.d).replace(/^\S+ /,'').replace(/ \d{4}$/,'')}${e.avant>0?`, avec un rappel ${e.avant%7?e.avant+'\u00a0jours':e.avant/7+(e.avant>7?'\u00a0semaines':'\u00a0semaine')} avant`:''}`:`${dit(e.d)}, à 9 h`;s.textContent=s.textContent[0].toUpperCase()+s.textContent.slice(1);x.append(b,s);$('l').append(x)}
+  $('l').hidden=$('oui').hidden=false;$('m').textContent='Ton iPhone te demande de confirmer, puis il sonnera ce jour-là. Rien n’est parti sur internet : tout est resté sur ton téléphone.';
+  const f=()=>URL.createObjectURL(new Blob([Vie.ics(l,jour)],{type:'text/calendar'}));
+  $('oui').onclick=()=>{location.href=f();setTimeout(()=>{$('autre').hidden=false;$('m').textContent='C’est ajouté ? Tu peux fermer cette page et revenir dans SofAI.'},1200)};
+  $('autre').onclick=()=>{const a=document.createElement('a');a.href=f();a.download='SofAI.ics';document.body.append(a);a.click();a.remove();$('m').textContent='Le fichier est dans tes téléchargements. Ouvre-le, puis touche « Tout ajouter ».'};
+ }
+}
+</script>
+</body>
+</html>
