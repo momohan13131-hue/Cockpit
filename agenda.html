@@ -92,7 +92,36 @@ const Calc=(()=>{
   return l.sort((x,y)=>x.m<y.m?-1:x.m>y.m?1:0);
  }
  const retards=(d,debut,jour)=>echus(d,debut,jour).filter(x=>x.tard);
- return {impot,loyer,brut,attendu,recu,annee,mois,enRetard,retards,echus,estLoyer,moisDe,ajoutMois,ajoutDate,ecartMois,douze,p2,rythme,periode,moisP,attenduP,recuP,duP,lignes};
+ /* ----- L'analyse. o.bien : un seul bien ; o.tout : le bien entier au lieu de sa part -----
+    Deux regards : les loyers d'une année, quel que soit le jour où ils sont payés ; et l'argent, le mois où il tombe */
+ const entier=(b,o)=>o.tout&&b?100/(b.part??100):1,horsBiens=x=>!!x.voiture||!!x.projet||x.cat==='Voiture'&&!x.bien;
+ /* L'impôt sur les loyers se paie l'année d'après : dans les mois, il compte ; dans le résultat d'une année, seul compte celui de cette année-là */
+ const impotRevenu=x=>!!x.pot||x.cat==='Impôts'&&!x.bien&&!x.taxe&&!x.loi;
+ function tresor(d,an,jour,o={}){
+  const mc=jour.slice(0,7),M=douze(an).map(m=>({m,e:0,s:0,ep:0,sp:0,l:[]})),deb=d.debut||mc;
+  const met=(m,x)=>{const z=M.find(q=>q.m===m);if(!z||!(x.v>0))return;z[x.sens]+=x.v;if(x.prevu)z[x.sens+'p']+=x.v;z.l.push(x)};
+  for(const x of d.mvts){if(o.bien&&x.bien!==o.bien||horsBiens(x))continue;const b=d.biens.find(q=>q.id===x.bien);met(x.date.slice(0,7),{sens:x.type==='entree'?'e':'s',v:x.montant*(estLoyer(x)?entier(b,o):1),d:x.date,x,b,cat:x.cat})}
+  for(const b of d.biens){if(o.bien&&b.id!==o.bien)continue;
+   for(let p=periode(b,deb),n=0;n++<400&&p<=ajoutMois(an+'-12',rythme(b)>1?rythme(b)+1:0);p=ajoutMois(p,rythme(b))){const r=arr(attenduP(b,p)-recuP(d,b,p)),du=duP(b,p),q=du?du.slice(0,7):p;if(r>=1&&q>=mc)met(q,{sens:'e',v:r*entier(b,o),d:du,b,p,cat:'Loyer',prevu:1})}}
+  for(const e of d.ech||[]){if(o.bien&&e.bien!==o.bien||e.pays==='FR'||!(e.montant>0)||horsBiens(e))continue;const b=d.biens.find(q=>q.id===e.bien);
+   for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=String(an);q=e.freq>0?ajoutDate(q,e.freq):'')met(q.slice(0,7)<mc?mc:q.slice(0,7),{sens:e.type==='entree'?'e':'s',v:e.montant,d:q,e,b,cat:e.cat,prevu:1})}
+  if(!o.bien&&an-1>=+mc.slice(0,4)){const t=Math.round(annee(d,an-1,mc).total);if(t>0)met(an+'-02',{sens:'s',v:t,d:an+'-02-25',cat:'Impôts',prevu:1,pot:an-1})}
+  for(const z of M)z.l.sort((a,b)=>(a.d||z.m)<(b.d||z.m)?-1:1);
+  return M;
+ }
+ function analyse(d,an,jour,o={}){
+  const mc=jour.slice(0,7),mr=(d.debut||'')>mc?d.debut:mc,A=annee(d,an,mr),y=String(an),dans=x=>x.date.slice(0,4)===y,som=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+  const sort=(a,avec)=>[...d.mvts.filter(x=>x.type==='depense'&&x.date.slice(0,4)===a),...(avec?(d.ech||[]).filter(e=>e.type!=='entree'&&e.pays!=='FR'&&e.montant>0).flatMap(e=>{const l=[];for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=a;q=e.freq>0?ajoutDate(q,e.freq):'')if(q.slice(0,4)===a||q.slice(0,4)<a&&!e.freq&&a===mc.slice(0,4))l.push({...e,date:q,prevu:1});return l}):[])].filter(x=>!horsBiens(x)&&!impotRevenu(x)&&(!o.bien||x.bien===o.bien));
+  const D=sort(y,1),DA=sort(String(an-1)),E=d.mvts.filter(x=>x.type==='entree'&&!estLoyer(x)&&dans(x)&&!horsBiens(x));
+  const biens=d.biens.filter(b=>!o.bien||b.id===o.bien).map(b=>{const a=annee({biens:[b],mvts:d.mvts.filter(x=>x.bien===b.id)},an,mr),k=entier(b,o),loyers=a.brut*k,retenu=a.retenu*k,impot=(b.retenue||!A.declare?0:A.total*a.declare/A.declare)*k,dep=som(D.filter(x=>x.bien===b.id),x=>x.montant),autres=som(E.filter(x=>x.bien===b.id),x=>x.montant);return {b,loyers,retenu,impot,dep,autres,net:loyers-retenu-impot-dep+autres}}).filter(x=>x.loyers||x.dep||x.autres);
+  const gen=o.bien?0:som(D.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),genE=o.bien?0:som(E.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),t=k=>som(biens,x=>x[k]);
+  const cats=[...new Set(D.map(x=>x.cat))].map(c=>{const l=D.filter(x=>x.cat===c);return {cat:c,v:som(l,x=>x.montant),n:l.length,avant:som(DA.filter(x=>x.cat===c),x=>x.montant)}}).sort((a,b)=>b.v-a.v);
+  const r={biens:biens.sort((a,b)=>b.net-a.net),loyers:t('loyers'),retenu:t('retenu'),impot:t('impot'),dep:t('dep')+gen,autres:t('autres')+genE,cats,prevu:som(D.filter(x=>x.prevu),x=>x.montant),attendu:0};
+  r.net=r.loyers-r.retenu-r.impot-r.dep+r.autres;
+  for(const m of douze(an))if(m>=mr)for(const b of d.biens)if(!o.bien||b.id===o.bien)r.attendu+=Math.max(0,attendu(b,m)-recu(d,b.id,m))*entier(b,o);
+  return r;
+ }
+ return {impot,loyer,brut,attendu,recu,annee,mois,enRetard,retards,echus,estLoyer,moisDe,ajoutMois,ajoutDate,ecartMois,douze,p2,rythme,periode,moisP,attenduP,recuP,duP,lignes,tresor,analyse,impotRevenu};
 })();
 
 /* Le reste de la vie : dates, choses à faire, projets, et la lecture d'une phrase quand Claude n'est pas joignable. Aucune lecture de la page. */
@@ -113,7 +142,7 @@ const Vie=(()=>{
  const critTexte=s=>{const t=plat(s||'');return /\b(urgente?s?|critiques?|imperati\w*|amendes?|penalites?|huissier|impots?|fisc\w*|declarer|declaration|attestation|passeport|titre de sejour|controle technique)\b/.test(t)?2:/\b(importante?s?|taxes?|enregistrer|assurances?|bail|banque|rib|resilier|renouveler|contrat|notaire|medecin|rdv|rendez-vous|payer|factures?|relancer)\b/.test(t)?1:0};
  const critDe=t=>t.crit===undefined||t.crit===null||t.crit===''?critTexte(t.titre):+t.crit,critDu=e=>e.crit??(e.loi?1:e.pot||e.cat==='Impôts'?2:1);
  /* La clé d'une chose : elle ne change pas tant que la chose n'est pas réglée. C'est à elle que s'accrochent les commentaires et les « plus tard » */
- const cleDe=(k,x,p)=>k==='tache'?'t:'+x.id:k==='piece'?`p:${x.bien}|${x.piece}|${x.pour}`:k==='loyer'?`l:${x.id}|${p}`:k==='loyers'?'l:tous|'+p:k==='fete'?`f:${x.id}|${p}`:k==='auto'?`v:${x.id}|${p}|${x[p]}`:k==='compteur'?`c:${x.id}|${p}`:k==='revision'?`n:${x.id}|${p}`:x.pot?'i:'+x.pot:x.loi?`x:${x.bien}|${x.loi}`:'e:'+x.id;
+ const cleDe=(k,x,p)=>k==='tache'?'t:'+x.id:k==='piece'?`p:${x.bien}|${x.piece}|${x.pour}`:k==='loyer'?`l:${x.id}|${p}`:k==='loyers'?'l:tous|'+p:k==='fete'?`f:${x.id}|${p}`:k==='auto'?`v:${x.id}|${p}|${x[p]}`:k==='compteur'?`c:${x.id}|${p}`:k==='revision'?`n:${x.id}|${p}`:k==='litige'?`g:${x.id}|${p}`:x.pot?'i:'+x.pot:x.loi?`x:${x.bien}|${x.loi}`:'e:'+x.id;
 
  /* L'âge d'une chose. cree : le jour où elle a été notée ; avant la version 6, c'est rang qui portait l'heure de création */
  const neLe=(t,sinon='')=>t.cree||(t.rang>1e12?iso(new Date(t.rang)):sinon);
@@ -146,9 +175,21 @@ const Vie=(()=>{
   return {q,ans};
  }
 
+ const SILENCE=15,dernierFait=(x,faits)=>[x.depuis,x.cree,...faits.filter(f=>f.litige===x.id).map(f=>f.jour)].filter(Boolean).sort().at(-1);
+ /* Les loyers d'un bien arrivés trop tard, ou pas du tout : le jour dit, ce qui est venu, et combien de jours après. Cinq jours de tolérance, comme partout ;
+    sans jour noté, un loyer est attendu dans son mois */
+ function loyersTard(d,b,debut,jour){
+  const l=[],L=Calc.lignes(d).filter(x=>Calc.estLoyer(x)&&x.bien===b.id).sort((x,y)=>x.date<y.date?-1:1);
+  for(let p=Calc.periode(b,debut),n=0;n++<400;p=Calc.ajoutMois(p,Calc.rythme(b))){
+   const dit=Calc.duP(b,p),[y,m]=p.split('-').map(Number),du=dit||p+'-'+p2(new Date(y,m,0).getDate());if(du>jour)break;
+   const a=Calc.attenduP(b,p);if(!(a>0))continue;const ms=Calc.moisP(b,p);let r=0,le='';
+   for(const x of L)if(ms.includes(x.mois)&&x.date<=jour){r+=x.montant;if(!le&&r>=a-1)le=x.date}
+   const jours=ecart(du,le||jour);if(jours>(dit?5:0))l.push({p,du,dit:!!dit,a,r:Math.round(r*1000)/1000,reste:le?0:Math.round((a-r)*1000)/1000,le,jours})}
+  return l;
+ }
  /* Dans quel ordre les prendre : le critique qui presse, l'argent en retard, ce qui tombe aujourd'hui, l'important en retard, ce qu'on a choisi
     pour la semaine, les autres retards, puis ce qui approche. Un relevé de compteur ne presse jamais */
- const presse=(i,jour)=>{if(i.k==='compteur')return 9;if(i.q==='a')return i.c===2?0:4;const n=ecart(jour,i.q);
+ const presse=(i,jour)=>{if(i.k==='compteur')return 9;if(i.k==='litige')return 3;if(i.q==='a')return i.c===2?0:4;const n=ecart(jour,i.q);
   return i.c===2&&n<=3?0:n<=0&&['loyer','loyers','du'].includes(i.k)?1:n===0?2:n<0?(i.c?3:5):n<=2?6:i.c===2?7:8};
  /* Les choses du jour : les critiques d'abord, puis ce qui est en retard, ce qui tombe, et ce qu'on a choisi pour la semaine */
  function focus(d,jour){
@@ -165,6 +206,8 @@ const Vie=(()=>{
   for(const v of d.voitures||[])for(const [o,[a,c]] of Object.entries(AUTO))if(v[o]&&plusJours(v[o],-a)<=jour)l.push({k:'auto',x:v,p:o,q:v[o],tard:v[o]<jour,c});
   for(const c of d.compteurs||[]){const q=releverLe(c,jour);if(q&&q<=jour)l.push({k:'compteur',x:c,p:releves(c).at(-1)?.d||'neuf',q,tard:ecart(q,jour)>14,c:0})}
   for(const b of d.biens){const r=revision(b,jour);if(r)l.push({k:'revision',x:b,p:r.q,q:r.q,ans:r.ans,tard:r.q<jour,c:1})}
+  /* Un litige ouvert se rappelle : quinze jours sans rien de neuf, et on demande où ça en est */
+  for(const x of d.litiges||[])if(x.etat!=='fini'){const p=dernierFait(x,d.faits||[]),q=plusJours(p,SILENCE);if(q<=jour)l.push({k:'litige',x,p,q,tard:false,c:1})}
   for(const i of l){i.cle=cleDe(i.k,i.x,i.p);const s=(d.suivis||[]).find(s=>s.cle===i.cle);if(s){if(s.qui)i.qui=s.qui;if(s.fois)i.fois=s.fois;if(s.jusque>jour)i.dort=s.jusque}}
   return l.sort((a,b)=>presse(a,jour)-presse(b,jour)||b.c-a.c||(a.q<b.q?-1:a.q>b.q?1:0));
  }
@@ -211,6 +254,31 @@ const Vie=(()=>{
   return {date:'',trouve:''};
  }
  const nombre=s=>parseFloat(String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+
+ /* Une tâche qui demande une information : la fiche où cette information se range, ou une simple réponse à noter.
+    « Noter l'assurance de la voiture » ouvre l'assurance de la voiture ; « Vérifier s'il y a un robinet » attend un oui ou un non */
+ const PIECES=[['cpt',/(steg|sonede|compteurs?)\b.*\b(au nom|nom d)/],['titre',/titre (de propriete|foncier)|certificat de propriete/],['cin',/piece d'identite|\bcin\b|patente/],['cau',/recu de (la )?caution/],['enr',/(preuve|recu) d'enregistrement/],['ret',/attestation de retenue/],['bail',/bail signe|(copie|photo) du bail/],['ass',/assurance/]];
+ function remplir(titre){
+  const t0=plat(titre||'').trim(),pays=/^(tn|tunisie)\b/.test(t0)?'TN':/^(fr|france)\b/.test(t0)?'FR':'',t=t0.replace(/^(tn|fr|tunisie|france)\s*[-–:,]\s*/,''),v=/(?:^|: *)(noter|renseigner|retrouver|trouver|remplir|relever|saisir|completer|fixer|definir|recuperer|verifier|demander|choisir|decider|savoir)\b/.exec(t);
+  if(!v||/\b(moins cher|devis|rendez-vous|rdv)\b/.test(t))return null;
+  const note=/^(noter|renseigner|retrouver|trouver|remplir|relever|saisir|completer|fixer|definir|recuperer)$/.test(v[1]),auto=/\b(voitures?|auto|vehicule|garage)\b/.test(t);
+  if(note){
+   if(/controle technique/.test(t))return {f:'auto',o:'ct',pays};
+   if(/assurance/.test(t)&&auto)return {f:'auto',o:'assurance',pays};
+   if(/\b(revision|vidange)\b/.test(t)&&auto)return {f:'auto',o:'revision',pays};
+   if(/\bbail\b/.test(t)&&/\b(fin|debut|dates?|duree|locataire|caution)\b/.test(t)||/\b(nom|telephone|numero|coordonnees)\b.*\blocataire\b/.test(t))return {f:'bail'};
+   if(/\b(factures?|abonnements?|charges)\b/.test(t)&&!/\b(photo|copie)\b/.test(t)){const q=titre.split(/:/).slice(1).join(':').split(/,| et /).map(x=>x.trim().replace(/[.\s]+$/,'')).filter(x=>x&&x.length<30).map(maj);return {f:'factures',l:q.length?q:['STEG','SONEDE','Internet']}}
+   if(/\bcompteur|\breleve\b/.test(t)&&!/au nom/.test(t))return {f:'compteur',g:/gaz/.test(t)?'gaz':/\beau\b|sonede/.test(t)?'eau':'elec'};
+   if(/\banniversaires?\b/.test(t))return {f:'fete'};
+   if(/\b(somme|objectif|montant)\b.*\b(reunir|epargner|mettre de cote)\b|\bobjectif d'epargne\b/.test(t))return {f:'somme'};
+  }
+  const p=PIECES.find(x=>x[1].test(t));if(p&&(note||p[0]==='cpt'||/^demander/.test(v[1])&&p[0]==='ret'))return {f:'piece',p:p[0]};
+  /* Une réponse : oui ou non, l'un des choix écrits dans le titre, ou ce qu'on veut */
+  const apres=t.slice(v.index).replace(/^: */,''),choix=/^(choisir|decider|fixer)/.test(v[1]);let l=[];
+  if(/^(verifier|savoir) (s'|si |qu'|que )/.test(apres))l=['Oui','Non'];
+  else if(choix&&/:/.test(titre)){l=titre.split(/:/).slice(1).join(':').split(/,\s*(?:ou\s+)?|\s+ou\s+/).map(x=>x.trim().replace(/[.?\s]+$/,'')).filter(x=>x&&x.length<40).map(maj);if(l.length<2)l=[]}
+  return {f:'reponse',choix,l};
+ }
 
  /* Les projets qui reviennent dans toutes les vies : leurs étapes, avec le nombre de jours avant la date où chacune se fait.
     Rien n'est imposé : on enlève ce qui ne sert pas */
@@ -293,7 +361,7 @@ const Vie=(()=>{
   const m=Math.floor(n/1000),r=n%1000;return (m>1?lettres(m,1)+' ':'')+'mille'+(r?' '+lettres(r):'');
  }
  const enLettres=v=>{const e=Math.floor(v+1e-9),m=Math.round((v-e)*1000);return lettres(e)+(e>1?' dinars':' dinar')+(m?' et '+lettres(m)+(m>1?' millimes':' millime'):'')};
- return {iso,plusJours,ecart,lundi,avance,apres,focus,avenir,cleDe,objectif,lire,dateDe,plat,maj,catDe,AVANT,critTexte,critDe,critDu,lettres,enLettres,neLe,duree,prochaine,fete,AVANT_FETE,AUTO,releves,releverLe,conso,revision,presse,MODELES,modeleDe,datees,ics};
+ return {iso,plusJours,ecart,lundi,avance,apres,focus,avenir,cleDe,objectif,lire,dateDe,plat,maj,catDe,AVANT,critTexte,critDe,critDu,lettres,enLettres,neLe,duree,prochaine,fete,AVANT_FETE,AUTO,releves,releverLe,conso,revision,presse,MODELES,modeleDe,datees,ics,remplir,dernierFait,SILENCE,loyersTard};
 })();
 if(typeof module!=='undefined')module.exports={Calc,Vie};
 </script>
