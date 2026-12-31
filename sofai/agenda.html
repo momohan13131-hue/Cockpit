@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8PqH8yLqr8Gjz2GgvlcM94MSOIiIlvF+vbAb/dEZ9s0=' 'sha256-kt9OLPswpOzjHFL799M+Nu+4T6c1lYtafhwiT3ff7cg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kt9OLPswpOzjHFL799M+Nu+4T6c1lYtafhwiT3ff7cg=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dans ton Calendrier</title>
 <meta name="robots" content="noindex">
@@ -286,7 +286,7 @@ const Vie=(()=>{
   {id:'voyage',mots:/\b(vacances|voyages?|sejours?|week-?ends?)\b/,icone:'valise',domaine:'famille',date:'Départ',retour:1,etapes:[['Choisir les dates',null],['Poser les congés',60],['Réserver le trajet',50],['Réserver le logement',45],['Vérifier les papiers d’identité',40],['Faire les valises',1]],valises:['Papiers d’identité','Billets','Carnet de santé','Doudou','Couches','Lit pliant','Médicaments','Chargeurs']},
   {id:'demenagement',mots:/\bdemenage/,icone:'maison',domaine:'maison',date:'Le jour du déménagement',etapes:[['Donner le préavis',95],['Comparer trois déménageurs',60],['Prévenir la banque et les impôts',30],['Transférer l’électricité et internet',20],['Faire les cartons',14]]},
   {id:'fete',mots:/\b(anniversaire|fete|bapteme|mariage|fiancailles)\b/,icone:'gateau',domaine:'famille',date:'Le jour',etapes:[['Choisir la date',null],['Faire la liste des invités',40],['Réserver le lieu',35],['Envoyer les invitations',25],['Commander le gâteau',7]]},
-  {id:'travaux',mots:/\b(travaux|renover|renovation|refaire|cuisine|salles? de bains?)\b/,icone:'outils',domaine:'maison',date:'Début des travaux',etapes:[['Prendre les mesures',75],['Demander trois devis',70],['Choisir l’artisan',45],['Commander les matériaux',30],['Bloquer les dates',20]]}
+  {id:'travaux',mots:/\b(travaux|renover|renovation|refaire|repeindre|peinture|cuisine|salles? de bains?)\b/,icone:'outils',domaine:'maison',date:'Début des travaux',etapes:[['Prendre les mesures',75],['Demander trois devis',70],['Choisir l’artisan',45],['Commander les matériaux',30],['Bloquer les dates',20]]}
  ];
  const modeleDe=s=>MODELES.find(m=>m.mots.test(plat(s||'')))||null;
  /* Les dates des étapes, comptées à rebours. S'il est déjà trop tard pour l'une d'elles, elle tombe tout de suite, une par jour */
