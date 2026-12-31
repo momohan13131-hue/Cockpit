@@ -25,7 +25,7 @@ function piecesDe(b){
  for(const y of annees()){const c=taxesDe(b).find(t=>t.cle==='tib:'+y);if(c?.fait)add('tib',`Reçu de la taxe municipale ${y}`,1,String(y))}
  if(b.retenue&&lo)for(const y of annees())add('ret',`Attestation de retenue ${y}`,1,String(y),(y+1)+'-02-10',`Les ${nf2.format(b.retenue)} % que le locataire a versés pour toi. Il en faut une pour ta déclaration`,`Demander l’attestation de retenue ${y} de ${b.nom}`);
  add('titre','Titre de propriété',0);
- if(lo){add('bail','Bail signé',0,p);add('cin',b.usage==='local'?'Pièce d’identité ou patente du locataire':'Pièce d’identité du locataire',0,p);if(b.caution)add('cau','Reçu de caution',0,p);add('edl','État des lieux',0,p);add('cpt','STEG et SONEDE au nom du locataire',0,p)}
+ if(lo){add('bail','Bail signé',0,p);add('cin',b.usage==='local'?'Pièce d’identité ou patente du locataire':'Pièce d’identité du locataire',0,p);if(b.caution)add('cau','Reçu de caution',0,p);add('edl','État des lieux',0,p,'','En photos, pièce par pièce : c’est ce qui protège la caution');add('cpt','STEG et SONEDE au nom du locataire',0,p)}
  add('ass','Assurance du bien',0);
  return l;
 }
@@ -45,8 +45,8 @@ function blocTaxes(b){
  <li><button type="button" class="corpsl" data-act="vue" data-v="impot"><b>Impôt sur les loyers de ${an}</b><small>${b.retenue?`Réglé par les ${nf2.format(b.retenue)} % que retient le locataire`:v?`Environ ${arg(v)} pour ce bien, avant le 25 février ${an+1}`:`Rien à prévoir en ${an}`}</small></button></li></ul>${b.usage&&tibMoi(b)?`<button type="button" class="lien" data-act="tib" data-id="${esc(b.id)}" data-v="locataire">La taxe municipale est payée par le locataire</button>`:''}</div>`;
 }
 function blocPapiers(b){
- const P=piecesDe(b),vus=new Set(P.map(p=>p.papier?.id)),autres=S.papiers.filter(x=>x.bien===b.id&&!vus.has(x.id)),j=auj();
- const lig=p=>{const x=p.papier,s=p.non?'Pas concerné':p.ok?[x.fichier?'Rangé ici':'',x.ou?'original : '+esc(x.ou):'',x.fin?'jusqu’au '+date(x.fin,1):''].filter(Boolean).join(', '):p.per?`<span class="rose">Périmé depuis le ${date(x.fin,1)}</span>`:[p.date&&!p.muet?`<span class="${p.date<j?'rose':''}">${p.date<j?'Attendu depuis le ':'Avant le '}${date(p.date)}</span>`:'',p.aide].filter(Boolean).join('. ');
+ const P=piecesDe(b),vus=new Set(P.map(p=>p.papier?.id)),autres=papiersVus().filter(x=>x.bien===b.id&&!vus.has(x.id)),j=auj();
+ const lig=p=>{const x=p.papier,ph=p.piece==='edl'?photosEdl(b,p.pour).length:0,s=p.non?'Pas concerné':ph?pl(ph,'photo','photos')+(x.prise?` du ${date(x.prise.slice(0,10),1)}`:''):p.ok?[x.fichier?'Rangé ici':'',x.ou?'original : '+esc(x.ou):'',x.fin?'jusqu’au '+date(x.fin,1):''].filter(Boolean).join(', '):p.per?`<span class="rose">Périmé depuis le ${date(x.fin,1)}</span>`:[p.date&&!p.muet?`<span class="${p.date<j?'rose':''}">${p.date<j?'Attendu depuis le ':'Avant le '}${date(p.date)}</span>`:'',p.aide].filter(Boolean).join('. ');
   return `<li><button type="button" class="pcl${p.ok?' ok':p.non?' non':''}" data-act="piece" ${clePiece({...p,bien:b.id})} aria-label="${esc(p.nom)} : ${p.ok?'rangé':p.non?'pas concerné':'il manque'}"><i>${coche}</i><span><b>${p.nom}</b>${s?`<small>${maj1(s)}</small>`:''}</span>${x?.fichier?trombone:''}</button></li>`},g=(t,l)=>l.length?`<h3>${t}</h3><ul class="liste">${l.map(lig).join('')}</ul>`:'';
  return `<div class="bloc dossier" data-s="papiers"><div class="titre2"><h2>Papiers</h2><span class="gris">${P.filter(p=>p.ok).length} sur ${P.filter(p=>!p.non).length}</span></div>${g('La loi les demande',P.filter(p=>p.loi))}${g('Ils te protègent',P.filter(p=>!p.loi))}${autres.length?`<h3>Les autres</h3><ul class="liste">${autres.map(lignePapier).join('')}</ul>`:''}<button type="button" class="lien" data-act="papbien" data-id="${esc(b.id)}">Ranger un autre papier</button></div>`;
 }
@@ -197,7 +197,7 @@ const ACTC={
  usage:t=>{const b=bienDe(t.dataset.id),u=t.dataset.u;ecrire([['biens',b.id,{...avant('biens',b.id),usage:u}]],`${b.nom} : ${u==='local'?'un local':'un logement'}.`)},
  tib:t=>{const b=bienDe(t.dataset.id),v=t.dataset.v;ecrire([['biens',b.id,{...avant('biens',b.id),tib:v}]],`${b.nom} : taxe municipale ${v==='moi'?'pour toi':'pour le locataire'}.`)},
  taxe:t=>{const b=bienDe(t.dataset.id),x=b&&taxesDe(b).find(q=>q.cle===t.dataset.c);if(!x)return;if(x.fait){const i={dataset:{id:x.fait.id}};return x.fait.taxe?ACT.mvt(i):x.fait.titre?ACT.tache(i):ACT.papier(i)}ouvrir({genre:'taxe',bien:b.id,cle:x.cle,v:{montant:x.montant?nf2.format(x.montant):'',date:auj()}})},
- piece:t=>{const b=bienDe(t.dataset.id),p=b&&piecesDe(b).find(x=>x.piece===t.dataset.p&&x.pour===t.dataset.y);if(!p)return;if(p.ok)return ACT.papier({dataset:{id:p.papier.id}});ouvrir({genre:'piece',bien:b.id,piece:p.piece,pour:p.pour,v:{ou:p.papier?.ou||'',fin:''}})},
+ piece:t=>{const b=bienDe(t.dataset.id),p=b&&piecesDe(b).find(x=>x.piece===t.dataset.p&&x.pour===t.dataset.y);if(!p)return;if(p.piece==='edl'&&!p.non&&(!p.ok||photosEdl(b,p.pour).length))return ACT.edl(t);if(p.ok)return ACT.papier({dataset:{id:p.papier.id}});ouvrir({genre:'piece',bien:b.id,piece:p.piece,pour:p.pour,v:{ou:p.papier?.ou||'',fin:''}})},
  sans:t=>{const b=bienDe(t.dataset.id),k=t.dataset.p+':'+t.dataset.y,l=b.sans||[],a=l.includes(k);fermer();ecrire([['biens',b.id,{...avant('biens',b.id),sans:a?l.filter(x=>x!==k):[...l,k]}]],a?`${b.nom} : il revient dans la liste.`:`${b.nom} : pas concerné, c’est noté.`)},
  otephoto:()=>{releve();const f=S.form;f.blob=null;f.url='';dessineForm()},
  quittance:t=>{const b=bienDe(t.dataset.id),f={genre:'quittance',bien:b.id,mois:periode(b,t.dataset.m),v:{nom:S.reg.nom||'',locataire:b.locataire||'',adresse:b.adresse||''}};f.attend=!manqueQ(b,f.v)&&(S.reg.signature||S.reg.quitt)?1:0;ouvrir(f);if(f.attend)preparerQuittance(f)},

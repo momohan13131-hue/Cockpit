@@ -1,5 +1,5 @@
 /* ---------- Affichage ---------- */
-const VUES={accueil:vueAccueil,dates:vueDates,argent:vueArgent,projets:vueProjets,projet:vueProjet,papiers:vuePapiers,biens:vueBiens,bien:vueBien,annee:vueAnnee,mvts:vueMvts,impot:vueImpot},ONGLET={dates:'accueil',papiers:'accueil',bien:'biens',annee:'biens',mvts:'biens',impot:'biens',projet:'projets'};
+const VUES={accueil:vueAccueil,dates:vueDates,argent:vueArgent,projets:vueProjets,projet:vueProjet,papiers:vuePapiers,biens:vueBiens,bien:vueBien,annee:vueAnnee,mvts:vueMvts,impot:vueImpot,fetes:vueFetes,voiture:vueVoiture,compteurs:vueCompteurs},ONGLET={dates:'accueil',papiers:'accueil',fetes:'accueil',voiture:'accueil',compteurs:'accueil',bien:'biens',annee:'biens',mvts:'biens',impot:'biens',projet:'projets'};
 function rendu(){
  if(!S.pret)return;
  const [a,z]=bornes();if(!S.mois)S.mois=mc()<debut()?debut():mc();if(S.mois<a)S.mois=a;if(S.mois>z)S.mois=z;

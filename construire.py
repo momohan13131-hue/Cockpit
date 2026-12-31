@@ -4,8 +4,9 @@ import base64,glob,hashlib,json,os,re,shutil,sys
 ICI=os.path.dirname(os.path.abspath(__file__))+'/'
 L=lambda f:open(ICI+f,encoding='utf-8').read()
 O=ICI+'appli/'; os.makedirs(O,exist_ok=True)
-VERSION='5, du 27 décembre 2026'
-pol=''
+VERSION='6, du 31 décembre 2026'
+fig="@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(data:font/woff2;base64,"+base64.b64encode(open(ICI+'polices/figtree-latin-wght-normal.woff2','rb').read()).decode()+") format('woff2')}\n"
+pol=fig  # Figtree pour l'écran ; Barlow reste pour les quittances et les dossiers en PDF
 for fam,d,ws in (('Barlow','barlow',(400,500,600)),('Barlow Semi Condensed','barlow-semi-condensed',(500,600))):
     for w in ws:
         b=base64.b64encode(open(f'{ICI}polices/{d}-latin-{w}-normal.woff2','rb').read()).decode()
@@ -23,17 +24,18 @@ TETE='''<meta name="description" content="Un cockpit personnel : ce qu'il y a à
 INSEC=lambda s:re.sub(r"(?<=[^\s(\[{,=?:&|]) (?=[?!:;](?:[\s<'`]|$))",'\u00a0',s,flags=re.M)  # une ligne ne commence jamais par « ? » ou « : »
 app='{\n'+INSEC(''.join(L('parts/'+os.path.basename(x)) for x in sorted(glob.glob(ICI+'parts/*.js')))).replace('{{VERSION}}',VERSION)
 js='\n'.join(f'<script>\n{x}</script>' for x in (L('facades.js'),L('calculs.js'),L('local.js'),app))+"\n<script>if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>"
-h=L('index.modele.html').replace('{{CSP}}',CSP).replace('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"').replace('{{TETE}}',TETE+f'<style>\n{pol}{L("style.css")}</style>').replace('{{SCRIPTS}}',js)
-open(O+'index.html','w').write(h); v=hashlib.sha256(h.encode()).hexdigest()[:10]
+agenda=L('agenda.modele.html');h=L('index.modele.html').replace('{{CSP}}',CSP).replace('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"').replace('{{TETE}}',TETE+f'<style>\n{pol}{L("style.css")}</style>').replace('{{SCRIPTS}}',js)
+open(O+'index.html','w').write(h); v=hashlib.sha256((h+agenda).encode()).hexdigest()[:10]
+open(O+'agenda.html','w').write(L('agenda.modele.html').replace('{{CSP}}',CSP).replace('{{POLICE}}',fig).replace('{{CALCULS}}',L('calculs.js')))
 json.dump({'name':'Mon cockpit','short_name':'Cockpit','lang':'fr','start_url':'./','scope':'./','display':'standalone','background_color':'#17305c','theme_color':'#17305c','icons':[{'src':'icone-180.png','sizes':'180x180','type':'image/png'},{'src':'icone-512.png','sizes':'512x512','type':'image/png'}]},open(O+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open(O+'sw.js','w').write(f'''// Garde l'appli sur l'appareil pour qu'elle s'ouvre sans internet. Aucune donnée personnelle ne passe ici.
-const V='cockpit-{v}',F=['./','index.html','manifest.webmanifest','icone-180.png','icone-512.png'];
+const V='cockpit-{v}',F=['./','index.html','agenda.html','manifest.webmanifest','icone-180.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{{cache:'reload'}})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request)))}});
 ''')
 for i in ('icone-180.png','icone-512.png'): shutil.copy(ICI+'icone/'+i,O+i)
 # noms.txt : la liste, gardée chez soi et jamais publiée, des mots qui ne doivent pas apparaître dans l'appli
-noms=[x for x in (L('noms.txt').split('\n') if os.path.exists(ICI+'noms.txt') else []) if x.strip() and re.search(r'(?<![A-Za-z])'+re.escape(x.strip())+r'(?![A-Za-z])',h)]
+noms=[x for x in (L('noms.txt').split('\n') if os.path.exists(ICI+'noms.txt') else []) if x.strip() and re.search(r'(?<![A-Za-z])'+re.escape(x.strip())+r'(?![A-Za-z])',h+agenda)]
 if noms: sys.exit('Traces personnelles dans l’appli, à enlever avant de publier : '+', '.join(noms))
 print(len(h)//1024,'Ko dans appli/')
