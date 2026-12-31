@@ -191,7 +191,9 @@ function tableauAn(an){const t=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s
 
 /* ---------- Un message prêt à partir ---------- */
 const saisieMessage=f=>`<form id="f" novalidate>${tetef(esc(f.titre))}<textarea id="mtexte" name="texte" rows="12" aria-label="Le message">${esc(f.v.texte)}</textarea>${erreurP}<div class="actions"><button class="btn plein">Envoyer</button></div></form>`;
-const texteTache=t=>{const b=bienDe(t.bien),x=t.titre+(b&&!t.titre.includes(b.nom)?`, pour ${b.nom}`:'')+(t.date?`, avant ${quand(t.date).replace(/^le /,'le ')}`:'')+'.';return x+(t.note?' '+t.note.replace(/\.?$/,'.'):'')};
+/* Le délai, dans un message : jamais une date déjà passée */
+const avantLe=q=>{if(!q||q==='a')return '';const n=ecart(auj(),q);return n<0?', dès que possible':n===0?', aujourd’hui si possible':n===1?', pour demain':`, avant ${quand(q)}`};
+const texteTache=t=>{const b=bienDe(t.bien),x=t.titre+(b&&!t.titre.includes(b.nom)?`, pour ${b.nom}`:'')+avantLe(t.date)+'.';return x+(t.note?' '+t.note.replace(/\.?$/,'.'):'')};
 const DESSINC={taxe:saisieTaxe,piece:saisiePiece,quittance:saisieQuittance,dossier:saisieDossier,message:saisieMessage};
 const ACTC={
  usage:t=>{const b=bienDe(t.dataset.id),u=t.dataset.u;ecrire([['biens',b.id,{...avant('biens',b.id),usage:u}]],`${b.nom} : ${u==='local'?'un local':'un logement'}.`)},
@@ -206,7 +208,7 @@ const ACTC={
  dossier:t=>ouvrir({genre:'dossier',an:+t.dataset.an,v:{nom:S.reg.nom||''}}),denvoie:()=>partager({files:S.form.files}),
  relance:t=>{const b=bienDe(t.dataset.id),m=periode(b,t.dataset.m),e=etatP(b,m);ouvrir({genre:'message',titre:'Relancer',v:{texte:`Bonjour,\nLe loyer ${de(nomP(b,m))}${b.adresse?` pour ${b.adresse}`:''} n’est pas encore arrivé\u00a0: il manque ${brut(e.reste,'D')}. Pouvez-vous me dire quand il sera réglé\u00a0? Merci.\n\nالسلام عليكم، لم يصلني بعد معين كراء ${rythme(b)===1?'شهر '+MOISAR[+m.slice(5)-1]:nomPAR(b,m)}، والمبلغ الباقي ${esp(nf2.format(e.reste))} دينار. متى يكون الخلاص من فضلكم؟ شكرا.`}})},
  envoiedem:t=>{const b=bienDe(t.dataset.id);ouvrir({genre:'message',titre:b.nom,v:{texte:texteDemarche(b,t.dataset.k)}})},
- envoieliste:t=>{const g=confies()[t.dataset.q]||{t:[],a:[]},l=[...g.a.map(i=>nomV(i)+(i.q?`, avant ${quand(i.q)}`:'')+'.'),...parPresse(g.t).map(texteTache)];ouvrir({genre:'message',titre:'Pour '+t.dataset.q,v:{texte:`Bonjour ${t.dataset.q},\n${l.length>1?'Voilà ce qu’il reste à faire\u00a0:':'Il reste ceci à faire\u00a0:'}\n${l.map(x=>'• '+x).join('\n')}\nMerci\u00a0!`}})},
+ envoieliste:t=>{const g=confies()[t.dataset.q]||{t:[],a:[]},l=[...g.a.map(i=>nomV(i)+avantLe(i.q)+'.'),...parPresse(g.t).map(texteTache)];ouvrir({genre:'message',titre:'Pour '+t.dataset.q,v:{texte:`Bonjour ${t.dataset.q},\n${l.length>1?'Voilà ce qu’il reste à faire\u00a0:':'Il reste ceci à faire\u00a0:'}\n${l.map(x=>'• '+x).join('\n')}\nMerci\u00a0!`}})},
  envoietache:()=>{releve();const v=S.form.v;ouvrir({genre:'message',titre:v.qui?'Pour '+v.qui.trim():'Envoyer',v:{texte:`Bonjour${v.qui?.trim()?' '+v.qui.trim():''},\nTu peux t’occuper de ça\u00a0?\n• ${texteTache({titre:v.titre||'',date:v.date||'',bien:v.bien||'',note:v.note||''})}\nMerci\u00a0!`}})},
  pastille:async()=>{if(S.reg.pastille){await reglage({pastille:false});navigator.clearAppBadge?.().catch(()=>{});toast('Pastille enlevée.')}else{let p='denied';try{p=await Notification.requestPermission()}catch{}if(p!=='granted')return toast('L’iPhone l’a refusée. Ça se change dans Réglages, Notifications, Cockpit.');await reglage({pastille:true});majPastille();toast('Pastille activée.')}if(S.form?.genre==='reg'){releve();dessineForm()}}
 };

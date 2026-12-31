@@ -37,7 +37,7 @@ function saisieTuile(f){
  ${lieu||t&&(t.freq||Vie.critDe(t))||qui1&&!dort?`<p class="lieut">${t&&!i.ok?critT(t):''}${qui1&&!dort?quiEt({qui:qui1}):''}${lieu}${t?.freq?`<span class="gris">${freqDit(t.freq)}</span>`:''}</p>`:''}
  ${t?.note?`<p>${joli(t.note)}</p>`:autres&&!i.ok?`<p>${motDe(i)}</p>`:i.k==='piece'&&!D&&i.x.aide?`<p class="gris">${i.x.aide}.</p>`:''}
  ${D?`<div class="encart"><h3>Où aller</h3><p>${D.ou}.</p></div><div class="encart"><h3>À apporter</h3><ul class="et">${D.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="gris petit">${D.fin}</p></div>`:''}
- ${t&&!i.ok&&age(t)>1?`<p class="gris petit">Ça attend ${ageDit(t)}${i.fois>1?`, remis ${i.fois} fois`:''}.</p>`:''}
+ ${t&&!i.ok&&(!t.date&&age(t)>1||i.fois>1)?`<p class="gris petit">${[t.date?'':`Ça attend ${ageDit(t)}`,i.fois>1?`${t.date?'Déjà ':''}remis ${i.fois} fois`:''].filter(Boolean).join(', ')}.</p>`:''}
  ${i.k==='loyer'&&!i.ok?`<label class="champ"><span>Reçu le</span><input id="tdate" name="date" type="date" max="${auj()}" value="${esc(f.v.date||auj())}"></label>`:''}
  ${blocMots(f)}${erreurP}
  <div class="liensT">${t?`<button type="button" class="lien" data-act="tache" data-id="${esc(t.id)}">Modifier</button>`:i.k==='loyer'?(i.ok?'':`<button type="button" class="lien" data-act="recu" data-id="${esc(b.id)}" data-m="${i.p}">Autre montant</button>`)+`<button type="button" class="lien" data-act="bien" data-id="${esc(b.id)}">Page de ${esc(b.nom)}</button>`:i.k==='du'&&i.x.id?`<button type="button" class="lien" data-act="ech" data-id="${esc(i.x.id)}">Modifier</button>`:i.k==='fete'?`<button type="button" class="lien" data-act="fete" data-id="${esc(i.x.id)}">Sa fiche</button>`:i.k==='auto'?`<button type="button" class="lien" data-act="pageauto" data-id="${esc(i.x.id)}">Page de la voiture</button>`:i.k==='compteur'?'<button type="button" class="lien" data-act="vue" data-v="compteurs">Tous les relevés</button>':b?`<button type="button" class="lien" data-act="bien" data-id="${esc(b.id)}">Page de ${esc(b.nom)}</button>`:''}${D?`<button type="button" class="lien" data-act="envoiedem" data-id="${esc(b.id)}" data-k="${k}">Envoyer la liste</button>`:''}${cal&&cal>=auj()&&!i.ok?`<button type="button" class="lien" data-act="agenda1" ${attr(i.cle)}>Dans mon Calendrier</button>`:''}</div>
@@ -68,7 +68,7 @@ const VALIDED={
   if(f.etape==='tard')return /^\d{4}-\d\d-\d\d$/.test(v.jour||'')&&v.jour>auj()?ACT.tardle({dataset:{j:v.jour}}):erreur('Choisis un jour à venir.','tjour');
   if(f.etape!=='confier'||!i)return;
   const q=(v.qui||'').trim(),b=bienDi(i),k=demarcheDi(i);if(!q)return erreur('Écris à qui tu confies ça.','tqui');if(!/^\d{4}-\d\d-\d\d$/.test(v.rap||'')||v.rap<=auj())return erreur('Choisis un jour à venir.','trap');
-  const t=i.k==='tache'&&avant('taches',i.x.id),texte=k?texteDemarche(b,k):`Bonjour ${q},\nTu peux t’occuper de ça\u00a0?\n• ${t?texteTache(t):nomV(i)+(i.q&&i.q!=='a'?`, avant ${quand(i.q)}`:'')+'.'}\nMerci\u00a0!`;
+  const t=i.k==='tache'&&avant('taches',i.x.id),texte=k?texteDemarche(b,k):`Bonjour ${q},\nTu peux t’occuper de ça\u00a0?\n• ${t?texteTache(t):nomV(i)+avantLe(i.q)+'.'}\nMerci\u00a0!`;
   ecrire([suivre(f.cle,{jusque:v.rap,...(t?{}:{qui:q})}),t&&['taches',i.x.id,{...t,qui:q}]],`Confié à ${q}.`);ouvrir({genre:'message',titre:`Prévenir ${q}`,v:{texte:texte.replace(/^Bonjour,/,`Bonjour ${q},`)}})}
 };
 const repondreQ=dit=>garderL('question',JSON.stringify({...lireQ(),dit}));

@@ -39,7 +39,7 @@ const enBas=s=>/^[A-ZÀ-Ý][a-zà-ÿ’]/.test(s)?s[0].toLowerCase()+s.slice(1):
 /* Ce qu'il faut savoir avant de s'y mettre, en une ou deux phrases */
 function motDe(i){
  const b=bienDi(i),t=i.k==='tache'&&i.x,p=t&&projetDe(t.projet),L=[];
- if(t){if(t.note)L.push(point1(t.note));else if(p)L.push(`Pour « ${p.nom} ».`);else if(b)L.push(`Pour ${b.nom}.`);else if(i.c===2)L.push('Une amende ou de l’argent perdu si ça traîne.');if(!i.fois&&age(t)>6)L.push(`Ça attend ${ageDit(t)}.`)}
+ if(t){if(t.note)L.push(point1(t.note));else if(p)L.push(`Pour « ${p.nom} ».`);else if(b)L.push(`Pour ${b.nom}.`);else if(i.c===2)L.push('Une amende ou de l’argent perdu si ça traîne.');if(!t.date&&!i.fois&&age(t)>6)L.push(`Ça attend ${ageDit(t)}.`)}
  else if(i.k==='loyer')L.push(`${brut(i.r,'D')} pour ${nomP(b,i.p)}.`,b.locataire?`Locataire : ${b.locataire}.`:'');
  else if(i.k==='loyers')L.push(point1(i.noms.join(', ')));
  else if(i.k==='du'){if(i.x.montant)L.push(`${i.x.pays==='FR'?brut(i.x.montant,'€'):brut(i.x.montant,'D')} ${i.x.type==='entree'?'à recevoir':'à payer'}.`);if(i.x.loi){const x=b&&taxesDe(b).find(x=>x.cle===i.x.loi);if(x)L.push(point1(x.note))}}
@@ -48,7 +48,7 @@ function motDe(i){
  else if(i.k==='auto')L.push(motsAnn(i.p));
  else if(i.k==='compteur'){const r=Vie.releves(i.x).at(-1);L.push(r?`Dernier relevé ${quand(r.d)} : ${esp(nf.format(r.v))} ${UNITES[i.x.genre]?.[0]||''}.`:'Le premier relevé, pour commencer.')}
  else if(i.k==='revision')L.push(`Le bail a ${i.ans>1?i.ans+' ans':'un an'} ${quand(i.q)}.`,'S’il prévoit une hausse, c’est maintenant.');
- if(i.fois>1)L.push(`Déjà remis ${i.fois} fois.`);
+ if(i.qui||t?.qui)L.unshift(`Confié à ${i.qui||t.qui} : demande où ça en est.`);if(i.fois>1)L.push(`Déjà remis ${i.fois} fois.`);
  return joli(L.filter(Boolean).join(' '));
 }
 /* La réponse qui convient à chaque chose, et la troisième, quand il y en a une */

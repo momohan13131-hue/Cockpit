@@ -2,7 +2,7 @@
 /* Un second toucher trop rapide ne compte pas : la liste vient de bouger sous le doigt */
 let dernier=-1e4;const tropVite=()=>{const t=performance.now(),v=t-dernier<600;if(!v)dernier=t;return v};
 const boiteDe=t=>S.boite.find(b=>b.id===t.dataset.id),dejaLa=b=>b.genre==='loyer'&&bienDe(b.bien)&&etatP(bienDe(b.bien),periode(bienDe(b.bien),b.mois)).ok; // un loyer déjà noté ne se note pas deux fois sans le dire
-const finTache=(t,j)=>t.freq?{...t,date:Vie.apres(t.date||j,t.freq,j),semaine:'',dernier:j}:{...t,fait:j};
+const finTache=(t,j)=>t.freq?{...t,date:Vie.apres(t.date||j,t.freq,j),semaine:'',dernier:j,cree:j}:{...t,fait:j};
 /* La copie de secours : feuille de partage sur téléphone (Fichiers, AirDrop), téléchargement sur ordinateur.
    Si la copie a été longue à préparer, le téléphone refuse le partage sans un nouveau toucher : on le redemande. */
 const donner=async x=>{const nom=`Mon cockpit ${auj()}`,f=tactile()&&[['json','application/json'],['txt','text/plain']].map(([e,m])=>new File([x],nom+'.'+e,{type:m})).find(f=>navigator.canShare?.({files:[f]}));
@@ -59,6 +59,7 @@ $main.addEventListener('pointerup',lacher);$main.addEventListener('pointercancel
 document.addEventListener('click',e=>{if(performance.now()-muet<350)return;const t=e.target.closest('[data-act]');if(t)ACT[t.dataset.act](t);else if(e.target===feuille)fermer()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();ACT[e.target.dataset.act](e.target)}});
 feuille.addEventListener('mousedown',e=>{if(e.target.closest('.envoi'))e.preventDefault()}); // la flèche ne ferme pas le clavier, et ne bouge pas sous le doigt
+feuille.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='letapeT'){e.preventDefault();ACT.letapeplus()}}); // la touche Entrée ajoute l'étape, elle ne crée pas le projet
 feuille.addEventListener('submit',e=>{e.preventDefault();valider()});
 feuille.addEventListener('close',()=>{document.body.append(zt);if(S.form?.genre==='tuile')sauveMot(S.form);S.form=null});
 feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.target.id==='q')$('trouve').innerHTML=trouver(f.v.q);if(e.target.id==='tmot')return hausse();futur();
