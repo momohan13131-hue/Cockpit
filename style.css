@@ -172,7 +172,7 @@ body.glisse::after{content:"Lâche-le, je le range";position:fixed;inset:12px;z-
 :root{--haut:env(safe-area-inset-top,0px);--pied:env(safe-area-inset-bottom,0px);--gauche:env(safe-area-inset-left,0px);--droite:env(safe-area-inset-right,0px)}*{-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
 @media(display-mode:standalone){html,body{height:100vh}}
 body{padding:0 var(--droite) 0 var(--gauche)}button,nav,.bande{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-body::before{content:"";position:fixed;inset:0 0 auto;height:var(--haut);background:var(--ciel);z-index:4}main{padding-top:var(--haut)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--haut);background:var(--ciel);z-index:4}main{padding-top:calc(var(--haut) + min(var(--haut),26px))}
 .etat2{margin:0 20px 28px;padding-top:14px;border-top:1px solid var(--trait);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;font-size:14.5px;color:var(--gris)}.etat2 b{color:var(--encre);font-weight:600}.etat2 button{grid-area:1/2/3/3;color:var(--bleu);font-weight:600;min-height:44px}.etat2.vieux span{color:var(--rose)}
 @media(min-width:900px) and (min-height:520px){.etat2{display:none}}
 .piece.grand{flex-wrap:wrap}.piece.grand img{width:100%;height:auto;object-fit:contain}
@@ -452,7 +452,7 @@ body[data-d=perso]{--f1:color-mix(in oklab,var(--n1) 56%,#2f1660);--f2:color-mix
 .cons1{position:relative;flex:none;align-self:center;margin:0 -4px 14px 0}.cons1 .et{width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:auto}.cons1 .et::before{inset:calc(18px - var(--d)*1.15)}
 @media (max-width:899.980px),(max-height:519.980px){nav [aria-current] svg{color:var(--or)}}
 /* Derrière l'heure : rien tant qu'on est en haut de la page, le ciel continue ; dès qu'on descend, une bande cache ce qui passe */
-@media (max-width:899.980px),(max-height:519.980px){body::before{opacity:0;transition:opacity .18s;box-shadow:0 5px 9px var(--f1)}body[data-bas]::before{opacity:1}}
+@media (max-width:899.980px),(max-height:519.980px){body::before{height:calc(var(--haut)*1.32);opacity:0;transition:opacity .18s;pointer-events:none;box-shadow:none;background:color-mix(in srgb,var(--f1) 58%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}body[data-bas]::before{opacity:1}}
 /* Sur l'accueil, la carte est sous le pouce : le mot de l'appli passe en haut, il ne couvre pas ses boutons */
 @media (max-width:899.980px),(max-height:519.980px){body[data-v=accueil]>#toast{top:calc(var(--haut) + 6px);bottom:auto;background:#f7f9fd;color:#14223f;box-shadow:0 8px 24px rgb(4 8 24/.4)}}
 .demo1{display:inline-block;margin-left:9px;padding:4px 9px 5px;border-radius:11px;background:var(--or);color:#2a1b00;font:700 12.5px/1 var(--texte);vertical-align:1px}
