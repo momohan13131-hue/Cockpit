@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Jg7fylDjlvtpfbeOf+oCsYsPkvydo54AWy8f1mFncQ=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-Q7TP22oQj7VvpIRQCP8HwRExnFwmF9SMM2saV5z6YN0=' 'sha256-dTzmrq2Gckdgt0/abPcoiUyV4Z4hT8Jtt4xFtAxjBgU=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s=' 'sha256-oKwQ9k1LAAt2pm5Swnojimf/tmo2jOcvqqLWvF4sHms=' 'sha256-qlaqMInB8XdmD8p9MGVoo0x+/AyxbWoR+sRyXUc2HMQ=' 'sha256-tkXqv7KlLLIMN5TsDcTTwbhx656gfgl7CLsapoWTPE8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Jg7fylDjlvtpfbeOf+oCsYsPkvydo54AWy8f1mFncQ=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-P++F4DP//yRojDIZyDYfePV08eb7DKlXDPcM2Fg25kQ=' 'sha256-dTzmrq2Gckdgt0/abPcoiUyV4Z4hT8Jtt4xFtAxjBgU=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s=' 'sha256-oKwQ9k1LAAt2pm5Swnojimf/tmo2jOcvqqLWvF4sHms=' 'sha256-qlaqMInB8XdmD8p9MGVoo0x+/AyxbWoR+sRyXUc2HMQ=' 'sha256-tkXqv7KlLLIMN5TsDcTTwbhx656gfgl7CLsapoWTPE8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SofAI</title>
 <meta name="description" content="SofAI, la démo : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
@@ -565,6 +565,8 @@ dialog:is([data-g=point],[data-g=mois],[data-g=propose]){width:100%;max-width:no
 .bien1 .past{position:absolute;z-index:1;right:12px;top:12px;width:auto;min-width:28px;height:28px;padding:0 7px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15.5px;background:#ffc65c;color:#2e1d00;box-shadow:0 0 0 3px rgb(20 28 60/.55)}.bien1 .past.r{background:#b3123f;color:#fff}
 @media(min-width:760px){dialog:is([data-g=point],[data-g=mois],[data-g=propose]){max-width:430px;height:min(880px,94%);margin:auto;border-radius:34px}.hist .gros{font-size:42px}.enorme{font-size:180px}}
 @media(max-height:640px){.enorme{font-size:112px;margin-top:8px}.hist .gros{font-size:31px}.rond.gd{width:54px;height:54px;margin:8px 0 12px}.hciel{max-height:170px}}
+/* Du tunnel à l'appli : seul le ciel reste, puis les projets proposés montent doucement. Quatre secondes au plus, même si la base tarde */
+.arrive :is(main,nav){visibility:hidden}@keyframes hvient{from{opacity:0;transform:translateY(18px)}}@media(prefers-reduced-motion:no-preference){.vient :is(.ht,.hc,.hbas){animation:hvient .55s cubic-bezier(.2,.8,.2,1) both}.vient .hc{animation-delay:.08s}.vient .hbas{animation-delay:.2s}}
 </style>
 </head>
 <body>
@@ -2914,7 +2916,9 @@ function opsCartes(C){
 const etatPetite=()=>{if(DEMO)return null;try{const b=localStorage.getItem('sofai'),d=b&&JSON.parse(b);return d&&Array.isArray(d.cartes)&&Array.isArray(d.sujets)?{...d,brut:b}:null}catch{return null}};
 /* À l'ouverture : le tunnel vient-il de rendre ses cartes ? La petite SofAI en gardait-elle ? On range, on retient les sujets choisis, et on montre les gestes.
    Rien n'est effacé tant que tout n'est pas écrit dans la base */
-async function arriveDepart(){
+/* Pendant ce temps, la page ne montre que le ciel (classe « arrive », posée tout en haut de la page) : l'accueil ne clignote pas entre le tunnel et la suite */
+async function arriveDepart(){try{return await rangeDepart()}finally{document.documentElement.classList.remove('arrive')}}
+async function rangeDepart(){
  let d=null;try{d=JSON.parse(lireL('depart','')||'null')}catch{}
  const petite=d?null:etatPetite();
  if(!d&&!petite){if(!DEMO&&!rienDedans())garderL('vu','1');return}
@@ -2925,9 +2929,9 @@ async function arriveDepart(){
  if(!(await ecrire(ops))||!(await reglage({sujets,depart:auj()})))return;
  if(d)oterL('depart');else try{localStorage.setItem('sofai-avant',petite.brut);localStorage.removeItem('sofai')}catch{}
  garderL('vu','1');
- toast(src.copie&&!n.range&&!n.valider?'Ta copie est chargée. Tout est là.':[n.range?`${pl(n.range,'chose rangée','choses rangées')}.`:'',n.valider?`${pl(n.valider,'attend','attendent')} ton oui, dans « à valider ».`:''].filter(Boolean).join(' ')||'Bienvenue.');
+ const dit=src.copie&&!n.range&&!n.valider?'Ta copie est chargée. Tout est là.':[n.range?`${pl(n.range,'chose rangée','choses rangées')}.`:'',n.valider?`${pl(n.valider,'attend','attendent')} ton oui, dans « à valider ».`:''].filter(Boolean).join(' ')||'Bienvenue.';
  const montre=()=>{if(!lireL('gestes')&&!feuille.open&&S.vue==='accueil')gestes(0)};
- if(!S.projets.some(p=>p.etat==='cours')&&projetsProposes().length)setTimeout(()=>{if(feuille.open)return;feuille.addEventListener('close',()=>setTimeout(montre,CALME_?250:900),{once:true});ACT.proposer()},CALME_?200:900);else setTimeout(montre,CALME_?300:1700);
+ if(!S.projets.some(p=>p.etat==='cours')&&projetsProposes().length&&!feuille.open){feuille.addEventListener('close',()=>{toast(dit);setTimeout(montre,CALME_?250:1100)},{once:true});ACT.proposer()}else{toast(dit);setTimeout(montre,CALME_?300:1700)}
 }
 const CALME_=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Montrer les gestes, une fois, au bon endroit : un trou de lumière sur le bouton, et deux lignes à côté */
@@ -3142,9 +3146,9 @@ function projetsProposes(){
  return L.slice(0,3);
 }
 function saisiePropose(f){
- const P=f.P??=projetsProposes(),n=(f.oui??=P.filter(x=>x.ecrit).map(x=>x.k)).length;
- return histoire({fond:'nuit',nom:'Tes projets',corps:`<p class="gros">${P.length?`J’ai cru voir ${['','un projet','deux projets','trois projets'][P.length]}.`:'Ton premier projet'}</p><p class="pet">Un projet rassemble ses étapes, ses papiers, son argent et ses dates.</p><ul class="hch">${P.map(x=>`<li><button type="button" data-act="cocheprop" data-k="${esc(x.k)}" aria-pressed="${f.oui.includes(x.k)}"><i>${coche}</i><span><b>${joli(x.titre)}</b><small>${esc(x.dit)} ${x.etapes.length?`${pl(x.etapes.length,'étape proposée','étapes proposées')}${x.jour?', datées à rebours':''}.`:'Il lui faudra une première étape.'}</small></span></button></li>`).join('')}</ul><p class="pet">Un autre ?</p><div class="hpuces">${Object.entries(LANCES).map(([k,t])=>`<button type="button" data-act="lancem" data-m="${k}">${t}</button>`).join('')}</div>`,
-  bas:`${P.length?`<button type="button" class="btn plein" data-act="creeprops"${n?'':' disabled'}>${n>1?`Créer ces ${n} projets`:n?'Créer ce projet':'Coche ceux que tu veux'}</button>`:''}<button type="button" class="btn v" data-act="fermer">Pas maintenant</button>`});
+ const vient=f.vu?'':' vient',P=f.P??=projetsProposes(),n=(f.oui??=P.filter(x=>x.ecrit).map(x=>x.k)).length;
+ f.vu=1;return histoire({fond:'nuit',nom:'Tes projets',corps:`<p class="gros">${P.length?`J’ai cru voir ${['','un projet','deux projets','trois projets'][P.length]}.`:'Ton premier projet'}</p><p class="pet">Un projet rassemble ses étapes, ses papiers, son argent et ses dates.</p><ul class="hch">${P.map(x=>`<li><button type="button" data-act="cocheprop" data-k="${esc(x.k)}" aria-pressed="${f.oui.includes(x.k)}"><i>${coche}</i><span><b>${joli(x.titre)}</b><small>${esc(x.dit)} ${x.etapes.length?`${pl(x.etapes.length,'étape proposée','étapes proposées')}${x.jour?', datées à rebours':''}.`:'Il lui faudra une première étape.'}</small></span></button></li>`).join('')}</ul><p class="pet">Un autre ?</p><div class="hpuces">${Object.entries(LANCES).map(([k,t])=>`<button type="button" data-act="lancem" data-m="${k}">${t}</button>`).join('')}</div>`,
+  bas:`${P.length?`<button type="button" class="btn plein" data-act="creeprops"${n?'':' disabled'}>${n>1?`Créer ces ${n} projets`:n?'Créer ce projet':'Coche ceux que tu veux'}</button>`:''}<button type="button" class="btn v" data-act="fermer">Pas maintenant</button>`}).replace('class="hist','class="hist'+vient);
 }
 /* L'accueil sans projet : la place du premier, bien en vue */
 const blocPremier=()=>{const n=projetsProposes().length;return `<div class="sousciel"><h2>Mes projets</h2></div><div class="bloc prem1"><i class="rond dore">${dessinIco('drapeau')}</i><h2>Ton premier projet</h2><p class="gris">Il rassemble tout : ses étapes, ses papiers, son argent, ses dates.</p><div class="hpuces">${Object.entries(LANCES).map(([k,t])=>`<button type="button" data-act="lancem" data-m="${k}">${t}</button>`).join('')}</div><button type="button" class="btn plein large" data-act="${n?'proposer':'nprojet'}">${n>1?`Voir les ${n} que je te propose`:n?'Voir celui que je te propose':'Lancer un projet'}</button></div>`};
@@ -3218,7 +3222,7 @@ const saisieReg=f=>`<form id="f" novalidate>${tetef('Réglages')}
  ${pastillePossible()?`<div class="bloc petitb"><ul class="menu" style="margin:0"><li><button type="button" data-act="pastille" aria-pressed="${!!S.reg.pastille}"><span><b>Pastille rouge sur l’icône</b><small>${S.reg.pastille?'Activée : elle compte tes choses critiques':'Le nombre de choses critiques, à jour chaque fois que tu ouvres l’appli'}</small></span><em>${S.reg.pastille?'Enlever':'Activer'}</em></button></li></ul></div>`:''}
  <div class="bloc petitb"><h3>Tes données</h3><p class="gris">Elles sont dans cette appli, sur cet appareil. Si tu supprimes l’appli, elles partent avec elle : garde une copie.</p><p class="gris">La sauvegarde iCloud de l’iPhone emporte aussi cette appli. Pour qu’Apple n’en ait pas la clé : Réglages de l’iPhone, ton nom, iCloud, Protection avancée des données.</p>
  <ul class="menu"><li><button type="button" data-act="sauver"><span><b>Faire une copie de secours</b></span>${fleche}</button></li><li><label class="fich"><span><b>Charger un fichier</b><small>Une mise à jour ou une copie</small></span>${fleche}<input type="file" id="frecharge" accept=".json,.txt,application/json,text/plain"></label></li><li><button type="button" data-act="histoire"><span><b>Revenir sur un changement</b><small>Les quinze derniers</small></span>${fleche}</button></li><li><button type="button" data-act="gestes"><span><b>Revoir les gestes</b><small>Le bouton +, la carte du jour, la question</small></span>${fleche}</button></li>${DEMO?'':`<li><button type="button" data-act="revoir"><span><b>Revoir le tunnel</b><small>Une visite : rien n’est enregistré, rien n’est effacé</small></span>${fleche}</button></li>`}${DEMO?'':`<li><button type="button" data-act="toutoter"><span><b class="rose">Tout effacer</b><small>Repartir de zéro sur ce téléphone</small></span>${fleche}</button></li>`}</ul></div>
- <p class="gris petit">Version 9.1, du 31 décembre 2026</p></form>`;
+ <p class="gris petit">Version 9.2, du 31 décembre 2026</p></form>`;
 const saisieRecharge=f=>`<form id="f" novalidate>${tetef('Reprendre une copie')}<p>Copie du ${date(f.data.date.slice(0,10),1)} : ${pl(Object.keys(f.data.lignes).length,'ligne','lignes')}, ${pl(Object.keys(f.data.fichiers||{}).length,'fichier','fichiers')}.</p><p class="gris">Elle remplace tout ce qui est dans SofAI aujourd’hui.</p>${erreurP}<div class="actions"><button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="recharger">Tout remplacer</button></div></form>`;
 
 /* Un fichier préparé pour toi : il ajoute et complète, sans toucher à ce que tu as changé, validé ou supprimé.
