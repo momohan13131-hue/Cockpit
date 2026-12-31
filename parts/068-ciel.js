@@ -101,7 +101,7 @@ function allume(ou,n,i){
 /* Le doigt est plus gros qu'une étoile : la plus proche répond */
 const procheE=e=>{const r=$('cc').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=30;for(const [i,[a,c]] of CI.P){const q=Math.hypot(a-x,c-y);if(q<d){d=q;b=i}}return b};
 /* Le texte à coller dans l'IA qu'on a déjà. Elle rend un tableau, l'appli en fait des cartes, et c'est toi qui gardes ou non */
-const POUR_IA=()=>`Tu me connais déjà. Sers-toi de ce que tu sais de moi, de ta mémoire et de nos conversations, pour remplir mon appli, SophAI, qui range ma vie : mes projets, ce que j'ai à faire, les anniversaires, les papiers, ce qui revient chaque mois.
+const POUR_IA=()=>`Tu me connais déjà. Sers-toi de ce que tu sais de moi, de ta mémoire et de nos conversations, pour remplir mon appli, SofAI, qui range ma vie : mes projets, ce que j'ai à faire, les anniversaires, les papiers, ce qui revient chaque mois.
 
 Réponds uniquement avec un tableau JSON dans un bloc de code. Rien avant, rien après. Nous sommes le ${auj()}.
 

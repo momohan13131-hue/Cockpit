@@ -40,8 +40,8 @@ self.addEventListener('fetch',e=>{{if(e.request.method==='GET'&&new URL(e.reques
     for i in ('icone-180.png','icone-512.png'): shutil.copy(ICI+'icone/'+i,d+i)
 h=page(TETE,js);pose(O,'cockpit',h,'Mon cockpit','Cockpit')
 # La démo : la même appli, une famille inventée, tout en mémoire. Elle vit dans son dossier et s'installe à part, sous son nom
-hd=page(TETE.replace('content="Cockpit"','content="SophAI"').replace('Un cockpit personnel : ce','SophAI, la démo : ce'),'<script>\n'+L('demo.js')+'</script>\n'+js).replace('<title>Mon cockpit</title>','<title>SophAI</title>').replace('<p class="marque">Mon cockpit</p>','<p class="marque">SophAI</p>').replace('>Mon cockpit</h1>','>SophAI</h1>')
-pose(O+'demo/','demo',hd,'SophAI, la démo','SophAI')
+hd=page(TETE.replace('content="Cockpit"','content="SofAI"').replace('Un cockpit personnel : ce','SofAI, la démo : ce'),'<script>\n'+L('demo.js')+'</script>\n'+js).replace('<title>Mon cockpit</title>','<title>SofAI</title>').replace('<p class="marque">Mon cockpit</p>','<p class="marque">SofAI</p>').replace('>Mon cockpit</h1>','>SofAI</h1>')
+pose(O+'demo/','demo',hd,'SofAI, la démo','SofAI')
 # noms.txt : la liste, gardée chez soi et jamais publiée, des mots qui ne doivent pas apparaître dans l'appli
 noms=[x for x in (L('noms.txt').split('\n') if os.path.exists(ICI+'noms.txt') else []) if x.strip() and re.search(r'(?<![A-Za-z])'+re.escape(x.strip())+r'(?![A-Za-z])',hd+h+agenda)]
 if noms: sys.exit('Traces personnelles dans l’appli, à enlever avant de publier : '+', '.join(noms))
