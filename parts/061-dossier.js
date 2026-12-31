@@ -50,10 +50,6 @@ function blocPapiers(b){
   return `<li><button type="button" class="pcl${p.ok?' ok':p.non?' non':''}" data-act="piece" ${clePiece({...p,bien:b.id})} aria-label="${esc(p.nom)} : ${p.ok?'rangé':p.non?'pas concerné':'il manque'}"><i>${coche}</i><span><b>${p.nom}</b>${s?`<small>${maj1(s)}</small>`:''}</span>${x?.fichier?trombone:''}</button></li>`},g=(t,l)=>l.length?`<h3>${t}</h3><ul class="liste">${l.map(lig).join('')}</ul>`:'';
  return `<div class="bloc dossier" data-s="papiers"><div class="titre2"><h2>Papiers</h2><span class="gris">${P.filter(p=>p.ok).length} sur ${P.filter(p=>!p.non).length}</span></div>${g('La loi les demande',P.filter(p=>p.loi))}${g('Ils te protègent',P.filter(p=>!p.loi))}${autres.length?`<h3>Les autres</h3><ul class="liste">${autres.map(lignePapier).join('')}</ul>`:''}<button type="button" class="lien" data-act="papbien" data-id="${esc(b.id)}">Ranger un autre papier</button></div>`;
 }
-function blocBilan(b){ // ce que ce bien rapporte sur l'année, tout compris
- const an=+S.mois.slice(0,4),recu=Calc.lignes(S).filter(x=>estLoyer(x)&&x.bien===b.id&&+x.mois.slice(0,4)===an).reduce((s,x)=>s+x.montant,0),att=douze(an).filter(m=>m>=mc()).reduce((s,m)=>s+Math.max(0,attendu(b,m)-Calc.recu(S,b.id,m)),0),dep=S.mvts.filter(x=>x.type==='depense'&&x.bien===b.id&&+x.date.slice(0,4)===an).reduce((s,x)=>s+x.montant,0),imp=partImpot(b,an),tot=recu+att-dep-imp;
- return recu+att||dep?`<div class="bloc"><h2>${att?`En ${an}, il devrait te rapporter`:`En ${an}, il t’a rapporté`}</h2><p class="gros moyen${tot<0?' rose':''}">${arg(tot)}</p><p class="gris">${!dep&&!imp?(b.retenue?'Pour ta part, une fois la retenue du locataire enlevée.':'Rien à enlever pour l’instant.'):`${arg(recu+att)} de loyers${b.retenue||(b.part??100)<100?' pour ta part':''}, moins ${[dep?`${arg(dep)} de dépenses et de taxes`:'',imp?`${arg(imp)} d’impôt`:''].filter(Boolean).join(' et ')}.`}</p></div>`:'';
-}
 
 /* Où aller et quoi apporter, pour ne pas se déplacer deux fois. Le même texte part par message à celui qui y va */
 const DEMARCHES={
@@ -80,10 +76,10 @@ const VALIDEB={
   if(!vide&&!(n>=0))return erreur('Écris le montant, ou laisse vide.','xmontant');if(!/^\d{4}-\d\d-\d\d$/.test(v.date)||v.date>auj())return erreur('Choisis une date déjà passée, ou aujourd’hui.','xdate');
   if(t.montant&&n>t.montant*2.500&&alerte(f,'gros'+n,`${brut(n,'D')}, alors que je comptais ${brut(t.montant,'D')} ?`))return;const p=await garderPhoto(f);if(!p)return;fermer();
   ecrire([n>0&&['mouvements',id(),{type:'depense',cat:'Impôts',bien:b.id,montant:n,date:v.date,note:t.nom,taxe:t.cle}],(p.fichier||!(n>0))&&['papiers',id(),{nom:`${NOMS_PIECE[t.quoi]||t.nom}, ${b.nom}`,fin:'',ou:'',bien:b.id,note:'',fichier:p.fichier||'',type:p.type||'',piece:t.quoi,pour:t.pour}]],`${b.nom}, ${t.nom.toLowerCase()} : réglé.`)},
- piece:async f=>{const v=f.v,b=bienDe(f.bien),q=piecesDe(b).find(x=>x.piece===f.piece&&x.pour===f.pour),p=await garderPhoto(f);if(!p)return;
+ piece:async f=>{const v=f.v,b=bienDe(f.bien),q=piecesDe(b).find(x=>x.piece===f.piece&&x.pour===f.pour);if(q.piece==='ass'&&!v.fin&&alerte(f,'fin','Sans la date de fin, impossible de te prévenir. Enregistrer quand même ?'))return;const p=await garderPhoto(f);if(!p)return;
   const x={nom:`${NOMS_PIECE[q.piece]||q.nom}, ${b.nom}`,fin:v.fin||'',ou:(v.ou||'').trim(),bien:b.id,note:'',fichier:p.fichier||'',type:p.type||'',piece:q.piece,pour:q.pour},i=q.papier?.id||id();fermer();ecrire(opsPapier(i,q.papier?{...avant('papiers',i),...x,fichier:x.fichier||q.papier.fichier||'',type:x.type||q.papier.type||''}:x,60),`${b.nom} : ${q.nom.toLowerCase()}, c’est noté.`)},
  quittance:f=>preparerQuittance(f),dossier:f=>preparerDossier(f),
- message:f=>envoyerTexte(f.v.texte)
+ message:f=>partager({text:f.v.texte}).then(ok=>{if(!ok)return;fermer();if(f.relance)noterRelance(f.relance)})
 };
 
 /* ---------- Dessiner un PDF sur place ----------
@@ -111,7 +107,6 @@ const enPage=async g=>{const b=await enJpeg(g.c),p={w:g.w,h:g.h,b,iw:g.c.width,i
 const nomFichier=s=>s.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim();
 /* Donner à la feuille de partage du téléphone ; sur un ordinateur, enregistrer ou copier */
 async function partager(o){try{if(tactile()&&navigator.share&&(!o.files||navigator.canShare?.({files:o.files})))await navigator.share(o);else if(o.files)for(const f of o.files)await dl.save({filename:f.name,data:f});else{await navigator.clipboard.writeText(o.text);toast('Copié. Colle-le dans ton message.')}return true}catch(e){if(e?.name!=='AbortError')toast('Ça n’est pas parti. Recommence.');return false}}
-const envoyerTexte=t=>partager({text:t}).then(ok=>ok&&fermer());
 
 /* ---------- La quittance ---------- */
 const MOISAR=['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],PAYEAR={virement:'تحويل بنكي',especes:'نقدا',cheque:'صك بنكي'};
@@ -206,7 +201,7 @@ const ACTC={
  qretouche:()=>{const f=S.form;f.img='';dessineForm()},resigne:()=>{releve();S.form.resigne=1;dessineForm()},effacepad:()=>posePad(),
  qenvoie:async()=>{const f=S.form,b=bienDe(f.bien),e=etatP(b,f.mois),n=nomFichier(`${e.ok?'Quittance':'Reçu'} ${nomP(b,f.mois,1)} ${b.nom}`);if(await partager({files:[new File([f.pdf],n+'.pdf',{type:'application/pdf'})]})){fermer();ecrire(e.v.map(x=>['mouvements',x.id,{...avant('mouvements',x.id),quittance:auj()}]),'Quittance envoyée.')}},
  dossier:t=>ouvrir({genre:'dossier',an:+t.dataset.an,v:{nom:S.reg.nom||''}}),denvoie:()=>partager({files:S.form.files}),
- relance:t=>{const b=bienDe(t.dataset.id),m=periode(b,t.dataset.m),e=etatP(b,m);ouvrir({genre:'message',titre:'Relancer',v:{texte:`Bonjour,\nLe loyer ${de(nomP(b,m))}${b.adresse?` pour ${b.adresse}`:''} n’est pas encore arrivé\u00a0: il manque ${brut(e.reste,'D')}. Pouvez-vous me dire quand il sera réglé\u00a0? Merci.\n\nالسلام عليكم، لم يصلني بعد معين كراء ${rythme(b)===1?'شهر '+MOISAR[+m.slice(5)-1]:nomPAR(b,m)}، والمبلغ الباقي ${esp(nf2.format(e.reste))} دينار. متى يكون الخلاص من فضلكم؟ شكرا.`}})},
+ relance:t=>{const b=bienDe(t.dataset.id),m=periode(b,t.dataset.m),e=etatP(b,m);ouvrir({genre:'message',titre:'Relancer',relance:{bien:b.id,m},v:{texte:`Bonjour,\nLe loyer ${de(nomP(b,m))}${b.adresse?` pour ${b.adresse}`:''} n’est pas encore arrivé\u00a0: il manque ${brut(e.reste,'D')}. Pouvez-vous me dire quand il sera réglé\u00a0? Merci.\n\nالسلام عليكم، لم يصلني بعد معين كراء ${rythme(b)===1?'شهر '+MOISAR[+m.slice(5)-1]:nomPAR(b,m)}، والمبلغ الباقي ${esp(nf2.format(e.reste))} دينار. متى يكون الخلاص من فضلكم؟ شكرا.`}})},
  envoiedem:t=>{const b=bienDe(t.dataset.id);ouvrir({genre:'message',titre:b.nom,v:{texte:texteDemarche(b,t.dataset.k)}})},
  envoieliste:t=>{const g=confies()[t.dataset.q]||{t:[],a:[]},l=[...g.a.map(i=>nomV(i)+avantLe(i.q)+'.'),...parPresse(g.t).map(texteTache)];ouvrir({genre:'message',titre:'Pour '+t.dataset.q,v:{texte:`Bonjour ${t.dataset.q},\n${l.length>1?'Voilà ce qu’il reste à faire\u00a0:':'Il reste ceci à faire\u00a0:'}\n${l.map(x=>'• '+x).join('\n')}\nMerci\u00a0!`}})},
  envoietache:()=>{releve();const v=S.form.v;ouvrir({genre:'message',titre:v.qui?'Pour '+v.qui.trim():'Envoyer',v:{texte:`Bonjour${v.qui?.trim()?' '+v.qui.trim():''},\nTu peux t’occuper de ça\u00a0?\n• ${texteTache({titre:v.titre||'',date:v.date||'',bien:v.bien||'',note:v.note||''})}\nMerci\u00a0!`}})},

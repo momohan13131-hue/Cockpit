@@ -7,7 +7,7 @@ const finTache=(t,j)=>t.freq?{...t,date:Vie.apres(t.date||j,t.freq,j),semaine:''
    Si la copie a été longue à préparer, le téléphone refuse le partage sans un nouveau toucher : on le redemande. */
 const donner=async x=>{const nom=`Mon cockpit ${auj()}`,f=tactile()&&[['json','application/json'],['txt','text/plain']].map(([e,m])=>new File([x],nom+'.'+e,{type:m})).find(f=>navigator.canShare?.({files:[f]}));
  if(f)await navigator.share({files:[f]});else await dl.save({filename:nom+'.json',data:x});toast('Copie faite.');reglage({copie:auj()})},rate=e=>{if(e?.name!=='AbortError')toast('La copie n’a pas été enregistrée. Recommence.')};
-const ACT={...ACTB,...ACTC,...ACTD,...ACTE,
+const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,
  vue:t=>{const v=t.dataset.v;if(v==='biens')S.mois=moisSuivi();aller(v)},
  pas:t=>{const [a,z]=bornes();let m=ajoutMois(S.mois,+t.dataset.n);S.mois=m<a?a:m>z?z:m;rendu()},
  allermois:t=>{S.mois=t.dataset.m;rendu()},
@@ -41,9 +41,9 @@ const ACT={...ACTB,...ACTC,...ACTD,...ACTE,
  ftype:t=>{S.f.type=t.dataset.t;vueMvts()},ftout:()=>{S.f={type:'',bien:'',q:''};$('fbien').value='';$('fq').value='';vueMvts()},
  fermer,sens:t=>{releve();const v=S.form.v;v.type=t.dataset.t;v.cat=v.type==='entree'?'Autre':'Travaux';dessineForm()},
  fdev:()=>{releve();const v=S.form.v;v.devise=v.devise==='D'?'€':'D';S.form.dev=1;dessineForm()},
- supprimer:()=>{const f=S.form,g=f.genre,c={bien:'biens',fete:'fetes',auto:'voitures',compteur:'compteurs'}[g]||(FICHES[g]?g:f.mode==='ech'?'echeances':'mouvements'),ops=[[c,f.id,null]];
-  if(['biens','projets','comptes','voitures','compteurs'].includes(c)&&!f.oui){releve();f.oui=1;dessineForm();return erreur(c==='biens'?'Le bien disparaît, ses loyers et ses dépenses restent dans l’année. Touche encore une fois pour confirmer.':c==='projets'?'Le projet disparaît, ses étapes restent à faire. Touche encore une fois pour confirmer.':c==='voitures'?'La voiture disparaît, ses dépenses et ses papiers restent. Touche encore une fois pour confirmer.':c==='compteurs'?'Ses relevés partent avec lui. Touche encore une fois pour confirmer.':'Touche encore une fois pour supprimer ce compte.')}
-  if(c==='taches'||c==='echeances'){const k=(c==='taches'?'t:':'e:')+f.id;oublierJour(k);ops.push(finSuivi(k),...motsDe(k).map(m=>['mots',m.id,null]))}if(c==='comptes')ops.push(releveAvec({[f.id]:null}));if(c==='papiers'&&S.taches.some(t=>t.id==='fin-'+f.id))ops.push(['taches','fin-'+f.id,null]);if(c==='projets'){for(const t of S.taches.filter(t=>t.projet===f.id)){const {id:i,...o}=t;ops.push(['taches',i,t.fait?null:{...o,projet:''}])}S.vue='projets'}if(c==='biens')S.vue='biens';
+ supprimer:()=>{const f=S.form,g=f.genre,c={bien:'biens',fete:'fetes',auto:'voitures',compteur:'compteurs',litige:'litiges',fait:'faits'}[g]||(FICHES[g]?g:f.mode==='ech'?'echeances':'mouvements'),ops=[[c,f.id,null]];
+  if(['biens','projets','comptes','voitures','compteurs','litiges'].includes(c)&&!f.oui){releve();f.oui=1;dessineForm();return erreur(c==='biens'?'Le bien disparaît, ses loyers et ses dépenses restent dans l’année. Touche encore une fois pour confirmer.':c==='projets'?'Le projet disparaît, ses étapes restent à faire. Touche encore une fois pour confirmer.':c==='voitures'?'La voiture disparaît, ses dépenses et ses papiers restent. Touche encore une fois pour confirmer.':c==='compteurs'?'Ses relevés partent avec lui. Touche encore une fois pour confirmer.':c==='litiges'?'Le dossier disparaît avec ses notes et ses photos. Ses dépenses restent. Touche encore une fois pour confirmer.':'Touche encore une fois pour supprimer ce compte.')}
+  if(c==='taches'||c==='echeances'){const k=(c==='taches'?'t:':'e:')+f.id;oublierJour(k);ops.push(finSuivi(k),...motsDe(k).map(m=>['mots',m.id,null]))}if(c==='comptes')ops.push(releveAvec({[f.id]:null}));if(c==='papiers'&&S.taches.some(t=>t.id==='fin-'+f.id))ops.push(['taches','fin-'+f.id,null]);if(c==='projets'){for(const t of S.taches.filter(t=>t.projet===f.id)){const {id:i,...o}=t;ops.push(['taches',i,t.fait?null:{...o,projet:''}])}S.vue='projets'}if(c==='biens')S.vue='biens';if(c==='litiges'){for(const x of S.faits.filter(x=>x.litige===f.id))ops.push(['faits',x.id,null]);S.bien=litigeDe(f.id)?.bien||'';S.vue=bienDe(S.bien)?'bien':'biens'}if(c==='faits')for(const x of photosF({id:f.id}))ops.push(['faits',x.id,null]);
   fermer();ecrire(ops,c==='biens'?'Bien supprimé, ses mouvements restent.':c==='projets'?'Projet supprimé, ses étapes sont dans À faire.':g==='loyer'?'Loyer effacé.':'Supprimé.')},
  exporter:()=>{const an=S.mois.slice(0,4);dl.save({filename:`Mes biens en Tunisie ${an}.csv`,data:tableauAn(an)}).then(()=>toast('Fichier prêt.'),()=>toast('Le fichier n’a pas été enregistré.'))},
  sauver:async()=>{let x;try{x=await claude.copie();await donner(x)}catch(e){if(e?.name==='NotAllowedError'&&x)toast('Ta copie est prête.',[['Enregistrer',()=>donner(x).catch(rate)]]);else rate(e)}},
@@ -61,8 +61,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 feuille.addEventListener('mousedown',e=>{if(e.target.closest('.envoi'))e.preventDefault()}); // la flèche ne ferme pas le clavier, et ne bouge pas sous le doigt
 feuille.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='letapeT'){e.preventDefault();ACT.letapeplus()}}); // la touche Entrée ajoute l'étape, elle ne crée pas le projet
 feuille.addEventListener('submit',e=>{e.preventDefault();valider()});
-feuille.addEventListener('close',()=>{document.body.append(zt);if(S.form?.genre==='tuile')sauveMot(S.form);S.form=null});
-feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.target.id==='q')$('trouve').innerHTML=trouver(f.v.q);if(e.target.id==='tmot')return hausse();futur();
+feuille.addEventListener('close',()=>{document.body.append(zt);if(S.form?.genre==='tuile')sauveMot(S.form);S.form=null;S.avec=null}); // fermée à la main pendant qu'une photo s'enregistre : la tâche ne se coche pas toute seule
+feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.target.id==='q')$('trouve').innerHTML=resultats(f.v.q);if(f.genre==='somme')$('dit').textContent=ditSomme(f);if(e.target.id==='tmot')return hausse();futur();
  if(f.sur&&e.target.name){f.sur='';const z=$('err'),b=$('f').querySelector('.actions .plein');if(z)z.hidden=true;if(b&&f.surT)b.textContent=f.surT}
  if(f.genre==='releve')$('dit').textContent=ditReleve(f);if(f.genre==='lance'&&e.target.id==='lnom')reconnaitre(f);if(f.genre==='lance'&&e.target.id==='ljour'){const d=etapesLance(f);feuille.querySelectorAll('.etapes1 small').forEach((z,i)=>{z.textContent=d[i]?jourC(d[i]):''})}
  if(f.genre==='loyer'&&e.target.id!=='lmois'){f.v.surplus=$('lsurplus')?.checked?'1':'0';$('dit').innerHTML=ditLoyer(f);$('surp').hidden=!!f.id||!(compteLoyer(f).trop>1)}
@@ -71,6 +71,9 @@ feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.t
 feuille.addEventListener('change',e=>{const f=S.form,n=e.target.name;if(!f)return;
  if(e.target.id==='fdepot'){prendre(e.target.files);return}
  if(e.target.id==='fedl'){if(e.target.files.length)prendreEdl(e.target.files);return}
+ if(e.target.id==='ffait'){if(e.target.files.length)prendreFait(e.target.files);return}
+ if(f.genre==='autofaire'&&n==='qui'){releve();const x=S.voitures.find(o=>o.id===f.v.qui);f.v.date=x?.[f.o]||'';f.v.assureur=x?.assureur||'';dessineForm();feuille.querySelector('[name=qui]:checked')?.focus();return}
+ if(f.genre==='litige'&&n==='avec'||f.genre==='factures'&&n==='bien'){releve();dessineForm();feuille.querySelector(`input[name=${n}]:checked,select[name=${n}]`)?.focus();return}
  if(e.target.id==='lliste'){f.v.liste=e.target.checked?'1':'0';return}
  if(f.genre==='compteur'&&(n==='genre'||n==='lieu')){releve();dessineForm();return}
  if(e.target.id==='fphoto'){const x=e.target.files[0];if(!x)return;releve();const suite=(b,u)=>{f.blob=b;f.nomF=x.name||'Photo';f.url=u;if(S.form===f)dessineForm()};if(x.type==='application/pdf')suite(x,'');else image(x,1800).then(b=>suite(b,URL.createObjectURL(b)),()=>erreur('Je n’arrive pas à ouvrir cette image.'));return}
@@ -122,7 +125,7 @@ async function demarrer(){
  const vus=new Set(),noms=Object.keys(COL),panne=()=>{clearTimeout(lent);if(!S.pret)patience('Ton cockpit ne répond plus. Ferme l’appli et rouvre-la.');else toast('Quelque chose s’est arrêté. Ferme l’appli et rouvre-la.')};
  let prevu=0;const planifie=()=>{if(!prevu){prevu=1;requestAnimationFrame(()=>{prevu=0;rendu()})}};
  const arrive=(k,sur)=>{if(sur)vus.add(k);if(vus.size===noms.length+2){clearTimeout(lent);if(!S.pret){S.pret=1;rendu();return}}if(S.pret)planifie()};
- const bon={biens:'nom',mouvements:'date',echeances:'date',taches:'titre',projets:'nom',papiers:'nom',comptes:'nom',releves:'total',mensuel:'nom',boite:'genre',mots:'texte',suivis:'cle',fetes:'nom',voitures:'nom',compteurs:'nom'},tri=x=>x.ordre??x.rang??x.date??x.nom??x.id;
+ const bon={biens:'nom',mouvements:'date',echeances:'date',taches:'titre',projets:'nom',papiers:'nom',comptes:'nom',releves:'total',mensuel:'nom',boite:'genre',mots:'texte',suivis:'cle',fetes:'nom',voitures:'nom',compteurs:'nom',litiges:'nom',faits:'texte'},tri=x=>x.ordre??x.rang??x.date??x.nom??x.id;
  for(const c of noms)db.collection(c).onSnapshot(s=>{S[COL[c]]=s.docs.map(x=>({...x.data(),id:x.id})).filter(x=>x[bon[c]]!==undefined&&x[bon[c]]!=='').sort((a,b)=>tri(a)<tri(b)?-1:tri(a)>tri(b)?1:0);
   if(c==='mouvements'){S.tous=S.tous.filter(x=>x.montant>0);S.mvts=S.tous.filter(x=>x.pays!=='FR');S.fr=S.tous.filter(x=>x.pays==='FR')}arrive(c,!s.metadata.fromCache||s.docs.length>0)},panne);
  db.doc('reglages/app').onSnapshot(s=>{if(s.exists)S.reg={taux:3.33,debut:'',...s.data()};arrive('reg',!s.metadata.fromCache||s.exists)},panne);

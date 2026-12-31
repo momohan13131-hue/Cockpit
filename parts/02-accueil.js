@@ -5,12 +5,12 @@ const PLUS_BLOC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.500h1
 const motsDe=c=>S.mots.filter(x=>x.cle===c),bienDi=i=>['loyer','bail','revision'].includes(i.k)?i.x:i.k==='compteur'?bienDe(i.x.lieu):bienDe(i.x?.bien);
 /* Le nom court d'une chose, pour une tuile ; le nom entier est dans la fiche */
 const nomC=i=>{const b=bienDi(i)?.nom||'';return i.k==='piece'&&i.x.piece==='com'?`Déclarer ${b} à la mairie`:i.k==='piece'&&i.x.piece==='ret'?`Attestation de retenue, ${b}`:i.k==='du'&&/^tib:/.test(i.x.loi||'')?`Taxe municipale, ${b}`:i.k==='loyers'?`Loyers ${de(nomMois(i.p))}`:nomV(i)};
-const icoDi=i=>i.k==='fete'?(i.c?'gateau':'cadeau'):i.k==='auto'?'voiture':i.k==='compteur'?UNITES[i.x.genre]?.[2]||'jauge':i.k==='revision'?'cle':i.k==='piece'?(i.x.piece==='com'?'mairie':'papiers'):i.k==='loyer'||i.k==='loyers'?'monnaie':i.k==='papier'||i.k==='bail'?'papiers':i.k==='tache'?icoTache(i.x):i.x.loi?(/^enr:/.test(i.x.loi)?'papiers':'mairie'):i.x.pot||i.x.cat==='Impôts'?'mairie':{Assurance:'papiers',Voiture:'voiture',Travaux:'outils',Banque:'monnaie'}[i.x.cat]||'facture';
+const icoDi=i=>i.k==='litige'?'balance':i.k==='fete'?(i.c?'gateau':'cadeau'):i.k==='auto'?'voiture':i.k==='compteur'?UNITES[i.x.genre]?.[2]||'jauge':i.k==='revision'?'cle':i.k==='piece'?(i.x.piece==='com'?'mairie':'papiers'):i.k==='loyer'||i.k==='loyers'?'monnaie':i.k==='papier'||i.k==='bail'?'papiers':i.k==='tache'?icoTache(i.x):i.x.loi?(/^enr:/.test(i.x.loi)?'papiers':'mairie'):i.x.pot||i.x.cat==='Impôts'?'mairie':{Assurance:'papiers',Voiture:'voiture',Travaux:'outils',Banque:'monnaie'}[i.x.cat]||'facture';
 const domDi=i=>i.k==='fete'?'famille':i.k==='auto'?(i.x.pays==='TN'?'tunisie':'perso'):i.k==='compteur'?(bienDi(i)?'tunisie':'maison'):i.k==='tache'&&projetDe(i.x.projet)?domDe(projetDe(i.x.projet)):bienDi(i)||i.k==='loyers'?'tunisie':i.x?.pays==='FR'?'perso':i.k==='du'?'tunisie':i.k==='papier'?(i.x.bien&&i.x.bien!=='FR'?'tunisie':'perso'):'perso';
 const jourC=j=>maj1(quand(j).replace(/^le /,'')); // « Jeudi », « 25 février »
 const dansN=n=>n===0?'aujourd’hui':n===1?'demain':n===-1?'hier':n>0?'dans '+Vie.duree(n):'il y a '+Vie.duree(-n);
 const combien=i=>i.k==='du'&&i.x.montant?montantDe(i.x):i.k==='loyer'?arg(i.r):'';
-const sousDi=i=>[i.qui||i.x?.qui?`Chez ${esc(i.qui||i.x.qui)}`:'',i.k==='fete'?maj1(dansN(ecart(auj(),i.p))):i.k==='compteur'?'C’est le moment':i.tard?'En retard':i.k==='loyers'?`${i.n} à noter`:i.q&&i.q!=='a'?(i.k==='loyer'?'À recevoir':jourC(i.q)):i.q==='a'?'Cette semaine':'',combien(i)].filter(Boolean).slice(0,2).join(', ');
+const sousDi=i=>[i.qui||i.x?.qui?`Chez ${esc(i.qui||i.x.qui)}`:'',i.k==='fete'?maj1(dansN(ecart(auj(),i.p))):i.k==='compteur'?'C’est le moment':i.k==='litige'?`Rien de noté depuis ${Vie.duree(ecart(i.p,auj()))}`:i.tard?'En retard':i.k==='loyers'?`${i.n} à noter`:i.q&&i.q!=='a'?(i.k==='loyer'?'À recevoir':jourC(i.q)):i.q==='a'?'Cette semaine':'',combien(i)].filter(Boolean).slice(0,2).join(', ');
 const marqueMot=c=>{const n=motsDe(c).length;return n?`<i class="bulle">${BULLE}<span class="sr">, ${pl(n,'commentaire','commentaires')}</span></i>`:''};
 const tui=(o)=>`<button type="button" class="tui${o.cls?' '+o.cls:''} d-${o.dom||'perso'}" data-act="${o.act||'ouvre'}" ${o.cle?`data-cle="${esc(o.cle)}"`:o.att||''}><i class="rond">${o.svg||dessinIco(o.ico)}</i><span><b>${joli(o.nom)}</b>${o.sous?`<small${o.rose?' class="rose"':''}>${o.sous}</small>`:''}</span>${o.cle?marqueMot(o.cle):''}</button>`;
 const tuiDe=(i,o={})=>tui({cle:i.cle,act:i.k==='loyers'?'vue':'ouvre',...(i.k==='loyers'?{cle:'',att:'data-v="biens"'}:{}),ico:icoDi(i),dom:domDi(i),nom:nomC(i),sous:sousDi(i),rose:i.tard,cls:i.c===2?'crit':'',...o});
@@ -32,34 +32,35 @@ const ageDit=t=>{const n=age(t);return n<2?(n?'depuis hier':'depuis aujourd’hu
 function presseDit(i){
  if(i.q==='a'||!i.q)return ['Choisie pour cette semaine',false];const n=ecart(auj(),i.q);
  if(i.k==='fete')return [n===0?'C’est aujourd’hui':n<0?`C’était ${quand(i.q)}`:maj1(dansN(n)),n<=0];
- if(i.k==='loyers')return [`${i.n} à noter`,false];if(i.k==='compteur')return ['C’est le moment',false];
+ if(i.k==='loyers')return [`${i.n} à noter`,false];if(i.k==='compteur')return ['C’est le moment',false];if(i.k==='litige')return [`Rien de noté depuis ${Vie.duree(ecart(i.p,auj()))}`,false];
  return n<0?[`En retard de ${Vie.duree(-n)}`,true]:n===0?['C’est aujourd’hui',i.c>0]:n===1?['C’est demain',i.c>0]:[`Avant ${quand(i.q)}`,i.c===2&&n<8];
 }
 const enBas=s=>/^[A-ZÀ-Ý][a-zà-ÿ’]/.test(s)?s[0].toLowerCase()+s.slice(1):s,point1=s=>s&&(/[.!?…]$/.test(s)?s:s+'.'),motsAnn=v=>({ct:'Prends rendez-vous, puis note la date du suivant.',assurance:'Le bon moment pour comparer les prix.',revision:'Un coup de fil au garage, puis note la prochaine.'}[v]);
 /* Ce qu'il faut savoir avant de s'y mettre, en une ou deux phrases */
 function motDe(i){
  const b=bienDi(i),t=i.k==='tache'&&i.x,p=t&&projetDe(t.projet),L=[];
- if(t){if(t.note)L.push(point1(t.note));else if(p)L.push(`Pour « ${p.nom} ».`);else if(b)L.push(`Pour ${b.nom}.`);else if(i.c===2)L.push('Une amende ou de l’argent perdu si ça traîne.');if(!t.date&&!i.fois&&age(t)>6)L.push(`Ça attend ${ageDit(t)}.`)}
- else if(i.k==='loyer')L.push(`${brut(i.r,'D')} pour ${nomP(b,i.p)}.`,b.locataire?`Locataire : ${b.locataire}.`:'');
+ if(t){if(t.note)L.push(point1(t.note));else if(p)L.push(`Pour « ${p.nom} »${domDe(p)==='tunisie'&&!/tunisi/i.test(p.nom)?', en Tunisie':''}.`);else if(b)L.push(`Pour ${b.nom}.`);else if(i.c===2)L.push('Une amende ou de l’argent perdu si ça traîne.');if(!t.date&&!i.fois&&age(t)>6)L.push(`Ça attend ${ageDit(t)}.`)}
+ else if(i.k==='loyer')L.push(`${brut(i.r,'D')} pour ${nomP(b,i.p)}.`,b.locataire?`Locataire : ${b.locataire}.`:'',derniereRelance(b)?`Relancé ${quand(derniereRelance(b))}.`:'');
  else if(i.k==='loyers')L.push(point1(i.noms.join(', ')));
  else if(i.k==='du'){if(i.x.montant)L.push(`${i.x.pays==='FR'?brut(i.x.montant,'€'):brut(i.x.montant,'D')} ${i.x.type==='entree'?'à recevoir':'à payer'}.`);if(i.x.loi){const x=b&&taxesDe(b).find(x=>x.cle===i.x.loi);if(x)L.push(point1(x.note))}}
  else if(i.k==='piece')L.push(point1(i.x.aide));
  else if(i.k==='fete'){if(i.ans>0)L.push(`${i.ans} an${i.ans>1?'s':''} ${quand(i.p)}.`);if(!i.c){const l=lignesDe(i.x.idees);L.push(l.length?`${l.length>1?'Tes idées':'Ton idée'} : ${l.slice(0,3).map(enBas).join(', ')}.`:'Aucune idée de cadeau pour l’instant.')}else L.push('Un message, un appel ?')}
  else if(i.k==='auto')L.push(motsAnn(i.p));
  else if(i.k==='compteur'){const r=Vie.releves(i.x).at(-1);L.push(r?`Dernier relevé ${quand(r.d)} : ${esp(nf.format(r.v))} ${UNITES[i.x.genre]?.[0]||''}.`:'Le premier relevé, pour commencer.')}
+ else if(i.k==='litige')L.push(b?`${b.nom}.`:'','Un message, un appel, une promesse : note-le tant que c’est frais.');
  else if(i.k==='revision')L.push(`Le bail a ${i.ans>1?i.ans+' ans':'un an'} ${quand(i.q)}.`,'S’il prévoit une hausse, c’est maintenant.');
  if(i.qui||t?.qui)L.unshift(`Confié à ${i.qui||t.qui} : demande où ça en est.`);if(i.fois>1)L.push(`Déjà remis ${i.fois} fois.`);
  return joli(L.filter(Boolean).join(' '));
 }
 /* La réponse qui convient à chaque chose, et la troisième, quand il y en a une */
-const ouiDe=i=>i.k==='loyers'?'Les noter':i.k==='loyer'||i.k==='du'&&i.x.type==='entree'?'C’est reçu':i.k==='du'?'C’est payé':i.k==='fete'?(i.c?'C’est souhaité':'Cadeau trouvé'):i.k==='compteur'?'Relever':i.k==='revision'?'Changer':'C’est fait';
-const tiersDe=i=>i.k==='loyer'?(i.q&&i.q<=auj()?['relance',`data-id="${esc(i.x.id)}" data-m="${i.p}"`,'Relancer']:null):i.k==='revision'?['memeloyer',`data-cle="${esc(i.cle)}"`,'Garder']:i.k==='fete'?['fete',`data-id="${esc(i.x.id)}"`,'Idées']:['loyers','compteur'].includes(i.k)?null:['jconfie',`data-cle="${esc(i.cle)}"`,'Confier'];
+const ouiDe=i=>i.k==='loyers'?'Les noter':i.k==='loyer'||i.k==='du'&&i.x.type==='entree'?'C’est reçu':i.k==='du'?'C’est payé':i.k==='fete'?(i.c?'C’est souhaité':'Cadeau trouvé'):i.k==='compteur'?'Relever':i.k==='litige'?'Noter':i.k==='revision'?'Changer':'C’est fait';
+const tiersDe=i=>i.k==='loyer'?(i.q&&i.q<=auj()?['relance',`data-id="${esc(i.x.id)}" data-m="${i.p}"`,'Relancer']:null):i.k==='revision'?['memeloyer',`data-cle="${esc(i.cle)}"`,'Garder']:i.k==='fete'?['fete',`data-id="${esc(i.x.id)}"`,'Idées']:i.k==='litige'?['litige',`data-id="${esc(i.x.id)}"`,'Le dossier']:['loyers','compteur'].includes(i.k)?null:['jconfie',`data-cle="${esc(i.cle)}"`,'Confier'];
 const attr=c=>`data-cle="${esc(c)}"`;
 function grande(i){
- const [q,fort]=presseDit(i),m=motDe(i),t=tiersDe(i),neuve=S.une&&S.une!==i.cle;S.une=i.cle;
+ const [q,fort]=presseDit(i),m=motDe(i),t=tiersDe(i),r=i.k==='tache'&&remplirDe(i.x),neuve=S.une&&S.une!==i.cle;S.une=i.cle;
  return `<div class="glisse2"><span class="g" aria-hidden="true">${ouiDe(i)}</span><span class="d" aria-hidden="true">Demain</span><article class="une d-${domDi(i)}${i.c===2?' urg':''}${neuve?' entre':''}" data-act="${i.k==='loyers'?'vue':'ouvre'}" ${i.k==='loyers'?'data-v="biens"':''} ${attr(i.cle)}>
  <p class="ligne1"><i class="rond">${dessinIco(icoDi(i))}</i><span${fort?' class="fort"':''}>${q}</span>${motsDe(i.cle).length?`<i class="bulle">${BULLE}</i>`:''}</p><h2${nomC(i).length>36?' class="long"':''}><button type="button" data-act="${i.k==='loyers'?'vue':'ouvre'}" ${i.k==='loyers'?'data-v="biens"':''} ${attr(i.cle)}>${joli(nomC(i))}</button></h2>${m?`<p class="mot1">${m}</p>`:''}
- <div class="gestes"><button type="button" class="oui" data-act="jfait" ${attr(i.cle)}>${ouiDe(i)}</button><button type="button" data-act="jdemain" ${attr(i.cle)}>Demain</button>${t?`<button type="button" data-act="${t[0]}" ${t[1]}>${t[2]}</button>`:''}</div></article></div>`;
+ <div class="gestes${r?' deux':''}">${r?`<button type="button" class="oui" data-act="faire" data-id="${esc(i.x.id)}">${r.nom}</button>`:''}<button type="button"${r?'':' class="oui"'} data-act="jfait" ${attr(i.cle)}>${ouiDe(i)}</button><button type="button" data-act="jdemain" ${attr(i.cle)}>Demain</button>${t?`<button type="button" data-act="${t[0]}" ${t[1]}>${t[2]}</button>`:''}</div></article></div>`;
 }
 /* Une question par jour, pour que rien ne reste sans date : d'abord celles qu'on n'a jamais posées, la plus vieille en premier */
 const lireQ=()=>{try{const q=JSON.parse(lireL('question','{}'));return {vues:{},...q}}catch{return {vues:{}}}};
@@ -100,7 +101,7 @@ function vueAccueil(){
 /* ---------- Tout voir : rien ne se perd ----------
    D'abord ce qui attend, puis ce qui dort, ce qui n'a pas de date avec son âge, et l'année devant toi. */
 const SYMB={tache:'<i class="sy tache"></i>',du:'<i class="sy du"></i>',papier:'<i class="sy papier"></i>',bail:'<i class="sy papier"></i>',piece:'<i class="sy papier"></i>',fete:'<i class="sy fete"></i>',auto:'<i class="sy papier"></i>',compteur:'<i class="sy tache"></i>',revision:'<i class="sy papier"></i>'};
-const quandL=i=>i.k==='fete'?maj1(dansN(ecart(auj(),i.p))):i.q==='a'?'Cette semaine':i.tard?`En retard de ${Vie.duree(-ecart(auj(),i.q))}`:i.q?jourC(i.q):'';
+const quandL=i=>i.k==='litige'?`Rien de noté depuis ${Vie.duree(ecart(i.p,auj()))}`:i.k==='fete'?maj1(dansN(ecart(auj(),i.p))):i.q==='a'?'Cette semaine':i.tard?`En retard de ${Vie.duree(-ecart(auj(),i.q))}`:i.q?jourC(i.q):'';
 /* Une ligne, quelle que soit la chose : son dessin, son nom, quand, et à quoi elle se rattache */
 function rangDe(i,dit){const t=i.k==='tache'&&i.x,b=bienDi(i),l=i.k==='loyers',a=i.k==='papier'?'papier':i.k==='bail'?'bien':l?'vue':'ouvre';
  return `<li><button type="button" class="rangt d-${domDi(i)}${i.c===2?' urg':''}" data-act="${a}" ${a==='ouvre'?attr(i.cle):l?'data-v="biens"':`data-id="${esc(i.x.id||'')}"`}><i class="rond">${dessinIco(icoDi(i))}</i><span><b>${joli(i.k==='papier'?i.x.nom:nomC(i))}</b><small>${[dit,combien(i),t&&t.freq?freqDit(t.freq):''].filter(Boolean).join(', ')}${t||i.k==='du'||i.k==='piece'||i.k==='papier'?appart(i.x):i.k==='compteur'&&b?plaque(b):''}</small></span>${motsDe(i.cle).length?`<i class="bulle">${BULLE}</i>`:''}</button></li>`}

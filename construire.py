@@ -4,7 +4,7 @@ import base64,glob,hashlib,json,os,re,shutil,sys
 ICI=os.path.dirname(os.path.abspath(__file__))+'/'
 L=lambda f:open(ICI+f,encoding='utf-8').read()
 O=ICI+'appli/'; os.makedirs(O,exist_ok=True)
-VERSION='6, du 31 décembre 2026'
+VERSION='7, du 31 décembre 2026'
 fig="@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(data:font/woff2;base64,"+base64.b64encode(open(ICI+'polices/figtree-latin-wght-normal.woff2','rb').read()).decode()+") format('woff2')}\n"
 pol=fig  # Figtree pour l'écran ; Barlow reste pour les quittances et les dossiers en PDF
 for fam,d,ws in (('Barlow','barlow',(400,500,600)),('Barlow Semi Condensed','barlow-semi-condensed',(500,600))):
@@ -16,7 +16,7 @@ CSP='''<!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. L
 '''
 TETE='''<meta name="description" content="Un cockpit personnel : ce qu'il y a à faire, l'argent, les projets, les papiers. Tout reste sur l'appareil.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17305c" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1630" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#17305c" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070c1a" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cockpit">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-512.png">
 '''
