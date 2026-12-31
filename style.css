@@ -431,9 +431,10 @@ body[data-d=perso]{--f1:color-mix(in oklab,var(--n1) 56%,#2f1660);--f2:color-mix
 .voute{position:absolute;inset:0 0 auto;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}.voute::-webkit-scrollbar{display:none}
 .carteciel{position:relative;margin:0 auto}.carteciel>svg,.cons1>svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
 .tr{fill:none;stroke:#d3dfff;stroke-opacity:.55;stroke-width:1.3}.tr.v{stroke-opacity:.36;stroke-width:1.4;stroke-dasharray:.1 6;stroke-linecap:round}.tr.or{stroke:#ffd27a;stroke-opacity:.95;stroke-width:1.7}
-.et{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;pointer-events:none;color:var(--e);--e:#cfdcff;--d:14px}.et svg{width:var(--d);height:var(--d);fill:currentColor}
-.et::before{content:"";position:absolute;inset:calc(22px - var(--d)*1.1);border-radius:50%;background:radial-gradient(circle,var(--e),transparent 68%);opacity:.2}
-.e-fait{--e:#ffd27a;--d:25px}.e-fait::before{opacity:.42}.e-jour{--e:#fff;--d:21px}.e-jour::before{opacity:.4}.e-jour::after,.nait::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.6px solid var(--e);animation:onde 2.6s ease-out infinite}.nait::after{animation:onde .8s ease-out both}
+.et{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;pointer-events:none;color:#fff;--d:17px}.et svg{width:var(--d);height:var(--d);overflow:visible;fill:var(--n2);stroke:currentColor;stroke-width:calc(24px/var(--d)*1.5);stroke-linejoin:round}
+/* Creuse : à faire. Pleine et dorée : fait. Un anneau : c'est pour aujourd'hui */
+.e-todo{color:#d9e4ff}.e-jour{--d:22px}.e-fait{--d:27px;color:#ffd27a}.e-fait svg{fill:currentColor;stroke:none}.e-fait::before{content:"";position:absolute;inset:calc(22px - var(--d)*1.15);border-radius:50%;background:radial-gradient(circle,currentColor,transparent 68%);opacity:.46}
+.e-jour::after,.nait::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1.8px solid currentColor;animation:onde 2.6s ease-out infinite}.nait::after{animation:onde .8s ease-out both}
 .creux{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff;opacity:.42}
 .nomc{position:absolute;transform:translateX(-50%);padding:5px 8px 12px;font-weight:600;font-size:14px;line-height:1.2;color:#eaf0fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 10px var(--n1),0 0 5px var(--n1),0 0 2px var(--n2)}
 @keyframes onde{from{transform:scale(.5);opacity:.9}to{transform:scale(1.25);opacity:0}}
@@ -448,7 +449,7 @@ body[data-d=perso]{--f1:color-mix(in oklab,var(--n1) 56%,#2f1660);--f2:color-mix
 .soir.allu,.jourf.allu{--v:#ffcf70}
 /* Un projet : ses étapes en ligne d'étoiles, sa constellation sur sa page */
 .pjt>svg.fil{grid-column:1/-1;width:100%;height:auto;max-width:340px;padding:0;margin:1px 0 0;border-radius:0;background:none;stroke:none}.fil path{fill:none;stroke:light-dark(#c3d0e6,#4c629c);stroke-width:1.6}.fil .or{stroke:light-dark(#eab04a,#ffd27a);stroke-width:2}.fil circle{fill:var(--sol);stroke:light-dark(#8b9fc2,#93a8d8);stroke-width:1.9}.fil .as{fill:light-dark(#e59512,#ffd27a);stroke:none}
-.cons1{position:relative;flex:none;align-self:center;margin:0 -4px 14px 0}.cons1 .et{width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:auto}.cons1 .et::before{inset:calc(18px - var(--d)*1.1)}
+.cons1{position:relative;flex:none;align-self:center;margin:0 -4px 14px 0}.cons1 .et{width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:auto}.cons1 .et::before{inset:calc(18px - var(--d)*1.15)}
 @media (max-width:899.980px),(max-height:519.980px){nav [aria-current] svg{color:var(--or)}}
 /* Derrière l'heure : rien tant qu'on est en haut de la page, le ciel continue ; dès qu'on descend, une bande cache ce qui passe */
 @media (max-width:899.980px),(max-height:519.980px){body::before{opacity:0;transition:opacity .18s;box-shadow:0 5px 9px var(--f1)}body[data-bas]::before{opacity:1}}

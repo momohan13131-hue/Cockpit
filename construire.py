@@ -4,7 +4,7 @@ import base64,glob,hashlib,json,os,re,shutil,sys
 ICI=os.path.dirname(os.path.abspath(__file__))+'/'
 L=lambda f:open(ICI+f,encoding='utf-8').read()
 O=ICI+'appli/'; os.makedirs(O,exist_ok=True)
-VERSION='8, du 31 décembre 2026'
+VERSION='8.1, du 31 décembre 2026'
 fig="@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(data:font/woff2;base64,"+base64.b64encode(open(ICI+'polices/figtree-latin-wght-normal.woff2','rb').read()).decode()+") format('woff2')}\n"
 pol=fig  # Figtree pour l'écran ; Barlow reste pour les quittances et les dossiers en PDF
 for fam,d,ws in (('Barlow','barlow',(400,500,600)),('Barlow Semi Condensed','barlow-semi-condensed',(500,600))):
