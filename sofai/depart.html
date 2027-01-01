@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>SofAI</title>
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2G51q1d28pNInCKV9xBKxF3pFjB5R7o3D/YtE3/BYao=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-FtjijHe1Un+rpjOE7cLjDo1b4SZYvtGHmYk8YpNjEtk=' 'sha256-IaoN+kAN8s4meMevzbHuIphpJ2tpygUQvWiyGiuSF1Q=' 'sha256-bHhXpwxceu3Fq0FWEQyAyFt55utBSGC6akdYpDLzAXM=' 'sha256-wiCGycnhN7/k7DEV8FJOiTFSaF4pG0hQpFgpFVHQltE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2G51q1d28pNInCKV9xBKxF3pFjB5R7o3D/YtE3/BYao=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-5+yM1PDnq2PI6SLXnZDODZKraapLOYAHVuFv5pdX+F4=' 'sha256-DJQBjATzIct5EgEd69ma/ZD3PIUpfMGvyA9DAE2w7lA=' 'sha256-FtjijHe1Un+rpjOE7cLjDo1b4SZYvtGHmYk8YpNjEtk=' 'sha256-IaoN+kAN8s4meMevzbHuIphpJ2tpygUQvWiyGiuSF1Q=' 'sha256-iEFQgBrFgE/2SWNVrLzIb0jXBNnita9vdMvxnrD9MOI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="description" content="SofAI range une vie : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1c42">
@@ -58,7 +58,7 @@ body[data-e="4"] :is(#ville,#terre),body[data-e="7"] :is(#ville,#terre),body[dat
 <div id="haut"><button type="button" id="ret" aria-label="Revenir"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="prog" aria-hidden="true"><i id="pg"></i></div></div>
 
 <style>#p0{padding-top:calc(var(--haut) + 4.500vh);align-items:center;text-align:center}#p0 h1{font-size:clamp(42px,12.600vw,54px)}#p0>p{font-size:19px;max-width:17.500em}#p0 .lien{width:100%}#p0>.fin{padding-top:12px!important;font-size:14.5px;max-width:none;margin:0;color:#c5d1e6}#fc{position:absolute;width:1px;height:1px;opacity:0}label.lien{display:grid;place-items:center;cursor:pointer;margin-top:4px;color:#fff}#fc:focus-visible+label{outline:3px solid #9cc2f6;outline-offset:-2px;border-radius:20px}</style>
-<section class="p on" id="p0"><h1 tabindex="-1">Pose tout ici.</h1><p>Ce que tu as en tête, tes papiers, tes dates. Je range, tu souffles.</p><div class="pousse"></div><button type="button" class="go" data-va="1">Commencer</button><input type="file" id="fc" accept=".json,application/json"><label class="lien" for="fc">J'ai déjà un cockpit</label><p class="fin" id="fcx" role="status">Une minute. Pas de compte, pas de mail.</p></section>
+<section class="p on" id="p0"><h1 tabindex="-1">Pose tout ici.</h1><p>Ce que tu as en tête, tes papiers, tes dates. Je range, tu souffles.</p><div class="pousse"></div><button type="button" class="go" data-va="1">Commencer</button><input type="file" id="fc" accept=".json,.txt,application/json,text/plain"><label class="lien" for="fc">J'ai déjà un cockpit</label><p class="fin" id="fcx" role="status">Une minute. Pas de compte, pas de mail.</p></section>
 
 <style>.sujets{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 6px;margin-top:18px}.suj b{font-weight:inherit;line-height:1.2}.suj small{font-size:14.5px;line-height:1.24;font-weight:500;color:#cdd6ee;text-align:center;margin-top:-4px}#d1,#d8{min-height:52px}#d1 b,#d8 b{color:#ffdf9c;font-weight:700}.suj{display:grid;justify-items:center;align-content:start;gap:7px;font-weight:600;font-size:16.5px;color:var(--clair)}.suj i{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--verre);box-shadow:var(--bord);color:var(--clair);transition:transform .16s}.suj:active i{transform:scale(.94)}.suj i svg{width:34px;height:34px}.suj[aria-pressed=true]{color:#fff;font-weight:700}.suj[aria-pressed=true] i{background:var(--dore);color:var(--surdore);box-shadow:0 0 30px rgb(255 205 110/.5)}.suj.neuf i{animation:allume .45s cubic-bezier(.2,.8,.3,1.3)}#p1{padding-bottom:calc(var(--bas) + 84px)}.suj i u{position:absolute;top:-2px;right:-2px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f7f9fd;color:#1f62b8;box-shadow:0 2px 8px rgb(4 8 24/.35)}.suj i u svg{width:15px;height:15px;stroke-width:2.2}</style>
 <section class="p" id="p1"><h1 tabindex="-1">Qu'est-ce qui te pèse ?</h1><p id="d1" role="status"></p><div class="sujets" id="suj"></div><div class="pousse"></div><button type="button" class="go" id="g1" data-va="2">Continuer</button></section>
@@ -697,47 +697,208 @@ window.COCKPIT_LOCAL=true;
 (()=>{
  const mem=new Map(),ecoutes=new Set(),alea=()=>Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>(b%36).toString(36)).join(''),copie=o=>JSON.parse(JSON.stringify(o));
  const fini=tx=>new Promise((ok,ko)=>{tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>ko(tx.error)}),rend=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
- const BASE='sofai',SECOURS='sofai-lignes';let bd=null,canal=null,secours=false;const demo=window.COCKPIT_DEMO,sacs=new Map(); // la démo vit en mémoire : elle ne lit rien et n'écrit rien sur l'appareil
- if(!demo)try{canal=new BroadcastChannel(BASE);canal.onmessage=async e=>{const p=e.data;if(p==='*')return location.reload();if(!bd)return;const v=await rend(bd.transaction('lignes').objectStore('lignes').get(p));v===undefined?mem.delete(p):mem.set(p,v);prevenir()}}catch{}
+ const BASE='sofai',SECOURS='sofai-lignes';let bd=null,canal=null,secours=false,muette=false;const demo=window.COCKPIT_DEMO,sacs=new Map(); // la démo vit en mémoire : elle ne lit rien et n'écrit rien sur l'appareil
+ if(!demo)try{canal=new BroadcastChannel(BASE);canal.onmessage=async e=>{const p=e.data;if(p==='*')return location.reload();if(!bd)return;const v=await avec(b=>rend(b.transaction('lignes').objectStore('lignes').get(p)));v===undefined?mem.delete(p):mem.set(p,v);prevenir()}}catch{}
  const prevenir=()=>ecoutes.forEach(f=>f());
  const lsGarde=()=>localStorage.setItem(SECOURS,JSON.stringify([...mem]));
+ /* Ouvrir la base. Un iPhone peut la refuser un instant, ou la couper pendant que l'appli dort : on réessaie, et « avec » la rouvre une fois avant de dire non */
+ const ouvre1=()=>new Promise((ok,ko)=>{const r=indexedDB.open(BASE,1);r.onupgradeneeded=()=>{r.result.createObjectStore('lignes');r.result.createObjectStore('fichiers')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko('bloque');setTimeout(()=>ko('lent'),6000)});
+ const ouvreBase=async()=>{for(const ms of [300,1200])try{return await ouvre1()}catch{await new Promise(r=>setTimeout(r,ms))}return ouvre1()};
+ let enCours=null;const avec=async f=>{const b=bd;try{return await f(b)}catch{if(bd===b)await (enCours??=ouvre1().then(n=>{try{b.close()}catch{}bd=n}).finally(()=>{enCours=null}));return f(bd)}};
+ const note=k=>{try{return localStorage.getItem(k)}catch{return null}},lsLignes=()=>{try{return JSON.parse(note(SECOURS)||'[]')}catch{return []}},vraies=l=>l.filter(([p])=>!/^(_|reglages)\//.test(p));
+ /* « sofai-base » : la base a marché ici, et il y a quelque chose dedans */
+ const marque=()=>{if(bd&&!note('sofai-base')&&vraies([...mem]).length)try{localStorage.setItem('sofai-base','1')}catch{}};
  async function charger(){
   if(demo){for(const [k,v] of Object.entries(demo()))mem.set(k,v);return true}
-  try{bd=await new Promise((ok,ko)=>{const r=indexedDB.open(BASE,1);r.onupgradeneeded=()=>{r.result.createObjectStore('lignes');r.result.createObjectStore('fichiers')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko('bloque');setTimeout(()=>ko('lent'),6000)});
-   const st=bd.transaction('lignes').objectStore('lignes'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>mem.set(x,v[i]));navigator.storage?.persist?.().catch(()=>{})}
-  catch(e){bd=null;secours=true;for(const [k,v] of JSON.parse(localStorage.getItem(SECOURS)||'[]'))mem.set(k,v);lsGarde()}
+  muette=false;try{bd=await ouvreBase();
+   const st=bd.transaction('lignes').objectStore('lignes'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>mem.set(x,v[i]));navigator.storage?.persist?.().catch(()=>{});marque()}
+  catch(e){bd=null;mem.clear();
+   /* La base a déjà marché ici : la vie rangée est dedans, on ne fait pas semblant d'être neuve. Le rangement de secours ne sert qu'au téléphone où elle n'a jamais marché */
+   if(note('sofai-base')||note('sofai-vu')&&!vraies(lsLignes()).length){muette=true;throw e}
+   secours=true;for(const [k,v] of lsLignes())mem.set(k,v);lsGarde()}
+  /* Ce qu'on avait noté un jour où la base n'avait pas répondu : ça rentre, sans rien remplacer */
+  if(bd&&note(SECOURS)){const l=lsLignes().filter(([p])=>!mem.has(p));if(l.length)await poser(l);localStorage.removeItem(SECOURS)}
   if(!mem.has('_/ouvert')){const d=JSON.parse(document.getElementById('depart')?.textContent||'{}');await poser([...Object.entries(d),['_/ouvert',{le:new Date().toISOString().slice(0,10)}]])}
-  menage();return true;
+  menage().catch(()=>{});return true;
  }
  async function poser(l){ // plusieurs lignes d'un coup ; null efface
   const anc=l.map(([p])=>[p,mem.get(p)]);for(const [p,v] of l)v===null?mem.delete(p):mem.set(p,copie(v));prevenir();
   if(demo)return;
-  try{if(secours)lsGarde();else{const tx=bd.transaction('lignes','readwrite'),st=tx.objectStore('lignes');for(const [p,v] of l)v===null?st.delete(p):st.put(copie(v),p);await fini(tx)}for(const [p] of l)canal?.postMessage(p)}
+  try{if(secours)lsGarde();else await avec(b=>{const tx=b.transaction('lignes','readwrite'),st=tx.objectStore('lignes');for(const [p,v] of l)v===null?st.delete(p):st.put(copie(v),p);return fini(tx)});marque();for(const [p] of l)canal?.postMessage(p)}
   catch(e){for(const [p,v] of anc)v===undefined?mem.delete(p):mem.set(p,v);prevenir();throw {code:'unavailable',message:String(e)}}
  }
  async function menage(){if(!bd)return;const vus=new Set([...mem.values()].map(v=>v.fichier).filter(Boolean)),k=await rend(bd.transaction('fichiers').objectStore('fichiers').getAllKeys()),m=k.filter(x=>!vus.has(x));if(m.length){const tx=bd.transaction('fichiers','readwrite');m.forEach(x=>tx.objectStore('fichiers').delete(x));await fini(tx)}}
  const vue=p=>({id:p.split('/').pop(),exists:mem.has(p),data:()=>mem.has(p)?copie(mem.get(p)):undefined,metadata:{fromCache:false,hasPendingWrites:false}});
  const ecoute=f=>{ecoutes.add(f);setTimeout(f,0);return ()=>ecoutes.delete(f)};
  const doc=p=>({id:p.split('/').pop(),path:p,get:async()=>vue(p),set:v=>poser([[p,v]]),delete:()=>poser([[p,null]]),onSnapshot:f=>ecoute(()=>f(vue(p)))});
- const db={doc,collection:c=>({path:c,doc:i=>doc(c+'/'+(i||alea())),onSnapshot:f=>ecoute(()=>{const docs=[...mem.keys()].filter(k=>k.startsWith(c+'/')).sort().map(vue);f({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})})})};
+ const db={doc,lot:poser,collection:c=>({path:c,doc:i=>doc(c+'/'+(i||alea())),onSnapshot:f=>ecoute(()=>{const docs=[...mem.keys()].filter(k=>k.startsWith(c+'/')).sort().map(vue);f({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})})})};
  // la lecture du fichier se fait avant d'ouvrir la transaction, sinon elle se ferme toute seule
- const assets={upload:async b=>{const data=await b.arrayBuffer(),i=alea();if(demo){sacs.set(i,new Blob([data],{type:b.type}));return {id:i,contentType:b.type,sizeBytes:b.size}}const tx=bd.transaction('fichiers','readwrite');tx.objectStore('fichiers').put({type:b.type,data},i);await fini(tx);return {id:i,contentType:b.type,sizeBytes:b.size}}};
+ const assets={upload:async b=>{const data=await b.arrayBuffer(),i=alea();if(demo){sacs.set(i,new Blob([data],{type:b.type}));return {id:i,contentType:b.type,sizeBytes:b.size}}await avec(x=>{const tx=x.transaction('fichiers','readwrite');tx.objectStore('fichiers').put({type:b.type,data},i);return fini(tx)});return {id:i,contentType:b.type,sizeBytes:b.size}}};
  const downloads={async save({filename,data}){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
  const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},deB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
- let pret=null;
+ let pret=null;const entre=()=>pret??=charger().catch(e=>{pret=null;throw e});
  window.claude={
-  use:async n=>{try{await (pret??=charger())}catch{return null}return {db,assets:bd||demo?assets:null,downloads}[n]??null},
-  async fichier(i){if(demo)return sacs.get(i)||null;const f=bd&&await rend(bd.transaction('fichiers').objectStore('fichiers').get(i));return f?new Blob([f.data],{type:f.type}):null},
-  async copie(){const fichiers={};if(bd){const st=bd.transaction('fichiers').objectStore('fichiers'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>fichiers[x]={type:v[i].type,b64:b64(v[i].data)})}return JSON.stringify({cockpit:1,date:new Date().toISOString(),lignes:Object.fromEntries(mem),fichiers})},
+  /* La base a déjà servi, et ne s'ouvre pas aujourd'hui : rien n'est perdu, et l'appli le dit */
+  muette:()=>muette,
+  use:async n=>{try{await entre()}catch{return null}return {db,assets:bd||demo?assets:null,downloads}[n]??null},
+  async fichier(i){if(demo)return sacs.get(i)||null;const f=bd&&await avec(b=>rend(b.transaction('fichiers').objectStore('fichiers').get(i)));return f?new Blob([f.data],{type:f.type}):null},
+  async copie(){const fichiers={};if(bd){const [k,v]=await avec(b=>{const st=b.transaction('fichiers').objectStore('fichiers');return Promise.all([rend(st.getAllKeys()),rend(st.getAll())])});k.forEach((x,i)=>fichiers[x]={type:v[i].type,b64:b64(v[i].data)})}return JSON.stringify({cockpit:1,date:new Date().toISOString(),lignes:Object.fromEntries(mem),fichiers})},
   async recharge(o){if(![1,2,3].includes(o?.cockpit)||!o.lignes||typeof o.lignes!=='object')throw 'pas une copie';
    if(demo)throw 'demo';const F=Object.entries(o.fichiers||{}).map(([i,x])=>[i,{type:x.type,data:deB64(x.b64)}]); // tout est décodé avant d'ouvrir la base : une copie abîmée est refusée sans rien effacer
-   if(bd){const tx=bd.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers');l.clear();f.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const [i,x] of F)f.put(x,i);await fini(tx)}
+   if(bd)await avec(b=>{const tx=b.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers');l.clear();f.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const [i,x] of F)f.put(x,i);return fini(tx)});
    mem.clear();for(const [p,v] of Object.entries(o.lignes))mem.set(p,v);if(secours)lsGarde();prevenir();canal?.postMessage('*')},
   /* Y a-t-il déjà quelque chose de rangé ? Le tunnel d'accueil le demande avant de s'ouvrir */
-  async plein(){try{await (pret??=charger())}catch{return false}return [...mem.keys()].some(k=>!/^(_|reglages)\//.test(k))},
+  async plein(){try{await entre()}catch{return false}return [...mem.keys()].some(k=>!/^(_|reglages)\//.test(k))},
   /* Tout effacer : les lignes et les fichiers de SofAI sur cet appareil, rien d'autre */
-  async efface(){if(demo)throw 'demo';await (pret??=charger());if(bd){const tx=bd.transaction(['lignes','fichiers'],'readwrite');tx.objectStore('lignes').clear();tx.objectStore('fichiers').clear();await fini(tx)}mem.clear();if(secours)lsGarde();prevenir();canal?.postMessage('*')}
+  async efface(){if(demo)throw 'demo';await entre();if(bd)await avec(b=>{const tx=b.transaction(['lignes','fichiers'],'readwrite');tx.objectStore('lignes').clear();tx.objectStore('fichiers').clear();return fini(tx)});mem.clear();if(secours)lsGarde();prevenir();canal?.postMessage('*')}
  };
+})();
+</script>
+<script>/* Le coffre : ce qui rend une copie de secours illisible. Commun à l'appli et au tunnel d'accueil, sans jamais toucher à l'écran.
+   Six mots tirés par le téléphone donnent une clé, et la clé ferme la copie. Tout se passe dans la page, avec ce que le téléphone sait déjà faire (crypto.subtle).
+
+   Le chemin : six mots -> PBKDF2 (600 000 tours, un sel par tirage) -> la clé maîtresse -> HKDF (un grain par copie) -> AES-GCM.
+   Six mots parmi 2 048, c'est 66 bits de hasard ; les 600 000 tours ralentissent chaque essai de qui voudrait les deviner.
+   Le téléphone garde la clé maîtresse, pour fermer les copies suivantes sans redemander les mots. Elle ne part jamais dans une copie.
+   Les six mots sont gardés fermés par cette même clé, pour la question des trois mois : ils ne se lisent pas au passage, mais qui sait fouiller ce téléphone les retrouverait, avec le reste.
+   Ce rangement est une base à part, « sofai-cle » : si la grande base changeait de version, une SofAI d'avant ne saurait plus l'ouvrir.
+
+   La liste ne change plus : un mot retiré, et le papier de quelqu'un ne se relirait plus. Elle part de la liste française BIP39 (licence MIT), sans les mots durs ou rares,
+   et deux mots y sont toujours à deux fautes l'un de l'autre, accents mis à part. */
+const Coffre=(()=>{
+const MOTS=`abaisser abandon abeille abolir aborder aboutir aboyer abreuver abricot abriter abrupt absence absolu absurde abusif académie acajou acarien accabler accepter acclamer accolade accroche accuser achat acheter acier
+acompte acquérir acteur actif actuel adepte adéquat adhésif adjectif admettre admirer adopter adorer adoucir adresse adroit adulte adverbe aérer aéronef affaire affecter affiche agacer agencer agile agiter agneau agrafer
+agréable agrume aider aiguille ailier aimable aisance ajouter ajuster alarmer alchimie alerte algèbre algue aliment alléger alliage allouer allumer alourdir alpaga altesse alvéole amateur ambigu ambre aménager amidon
+amiral amorcer amour amovible amphibie ampleur amusant analyse ananas anarchie anatomie anchois ancien anéantir angle anguleux animal annexer annonce annuel anodin anomalie anonyme anormal antenne antidote anxieux
+apaiser apéritif aplanir apologie appareil appeler apporter appuyer aquarium aqueduc arbitre arbuste archet ardeur ardoise argent arlequin armature armement armoire armure arpenter arracher arriver arroser artériel
+artichaut article artisan aspect asphalte aspirer assaut assiette associer assurer asticot astre astuce atelier atome atroce attaque attentif attirer attraper aubaine auberge aubergine audace audible augurer aurore
+automne autruche avaler avancer avarice avenir averse aveugle aviateur avide avion aviser avoine avouer avril axial axiome badge bagage baguette baignade balai balancer balcon baleine balisage ballerine bambin bambou
+banane bancaire bandage banlieue bannière banquier barbier baril baron barque barrage barrière basilic bassin bastion bataille bateau batterie bavarder belette bélier belote bénéfice berceau berger berline bermuda besace
+besogne bétail beurre biberon bicycle bidule bijou bilan bilingue billard binaire biologie biotype biscuit bison bitume bizarre blague blanchir blessant blinder blond bloquer blouson bobard bobine bocal boire boiser
+bolide bonbon bondir bonheur bonhomme bonifier bonnet bonus bordure borne botte bouchon boucle bouée boueux bougie boulanger boulon bouquin bourdon bourse boussole boutique boxeur bracelet branche brasier brave brebis
+brèche breuvage bricoler brigade brillant brioche brique brochure broder bronzer brouette brousse broyeur brume brusque brutal bruyant buffle buisson bulletin bureau burin bustier butiner butoir buvable buvette cabanon
+cabas cabine cacao cachette cactus cadeau cadre caféine caillou caisson calculer calepin calibre calmer calomnie calvaire camarade caméra camion campagne canal canapé caneton cannelle canon cantine canular capable
+caporal caprice capsule capter capuche carabine carafe caramel caravane carbone caresser caribou carnaval carotte carreau carrelage cartable carton cascade casier casque casserole cassure causer caution cavalier caverne
+caviar cédille ceinture céleste cellule cendrier censurer central cercle céréale cérébral cerise cerisier cerveau cesser chagrin chaise chalet chaleur chambre chance chapeau chapitre charbon chasseur châtaigne chaton
+chaussette chausson chavirer cheminée chemise chêne chenille chéquier chercher cheval chèvre chien chiffre chignon chimère chiot chocolat choisir chorale chose chouette chrome chute ciboule cigare cigogne cimenter cinéma
+cintrer cirage circuler cirque ciseaux citerne citoyen citron citrouille civil clairière clairon clameur claquer classe clavier client cligner climat cloche clonage cloporte cobalt cocasse cochon cocotier cocotte coder
+codifier coffre cogner cohésion coiffer coincer colère colibri collier colline colmater colombe colonel coloriage combat comédie commande compact compote comptoir concert concombre conduire confier confiture congeler
+consonne contact convexe copain copie coquille corail corbeau cordage cornet corniche corpus correct cortège cosmique costume coton coude coupure courage courgette couscous cousin couteau couvrir coyote crabe crainte
+cravate crayon créature créditer crémeux creuser crevette crier cristal critère crocodile croire croissant croquer crucial crypter cubique cueillir cuillère cuisine cuivre culminer cultiver cumuler curseur cycle cygne
+cylindre cyprès daigner damier danger danseur datte dattier dauphin débattre débiter déborder débrider débutant décaler décembre déchirer décider déclarer décorer décrire dédale déductif déesse défensif défiler dégager
+dégivrer dégrafer déjeuner délice déloger demander demeurer démolir dénicher dénouer dentelle dentifrice départ dépenser déplacer déposer déranger dérober descente désert désigner désobéir dessiner détacher devancer
+devenir deviner devoir dialogue diamant dicter différer digérer digital digne diluer dimanche diminuer dinosaure dioxyde directif diriger discuter disposer dissiper distance divertir diviser docile docteur doigt domaine
+domicile domino dompter donateur donjon donner dortoir dorure dosage doseur dossier dotation douanier double douceur douter doyen dragon drapeau draper dresser droiture durable durcir dynastie éblouir écarter échalote
+écharpe échelle éclairer éclipse éclore écluse école économie écorce écouter écraser écrémer écrivain écrou écume écureuil édifier édredon éduquer effacer effectif effort effusion égaliser égarer éjecter élaborer élargir
+élastique électron élégant éléphant élève éloge élucider emballer embellir embryon émeraude émission emmener émotion émouvoir empereur employer emporter emprise émulsion encadrer enchère enclave encoche endiguer endosser
+endroit enduire énergie enfance enfermer enfouir engager engin englober énigme enjamber enjeu enlever ennuyeux enrichir enseigne entasser entendre entier entonnoir entourer entraver envahir enviable envoyer enzyme éolien
+épaissir épargne épatant épaule épicerie épidémie épier épilogue épinard épine épisode épitaphe époque épreuve éprouver épuisant équerre équipe érosion erreur éruption escabeau escalier escargot espadon espèce espiègle
+espoir esprit esquiver essayer essence essieu essorer estime estomac estrade estragon étagère étaler étanche étatique éteindre étendoir éternel éthique étirer étoffer étoile étonnant étourdir étrange étroit étude
+euphorie évaluer évasion éventail évidence éviter évoquer exact exagérer exaucer exceller excitant exclusif excuse exécuter exemple exercer exigence exiler exister exotique expédier explorer exposer exprimer exquis
+extensif extraire fable fabuleux facette facile facture faiblir faisan falafel falaise fameux famille fanfare fantôme farandole farceur farfelu farine farouche fasciner fatal fatigue faucon fauteuil fautif fauvette
+faveur favori fédérer félin femme fendoir fenêtre fenouil fermer féroce ferveur festival feuille feutre février ficeler fictif fidèle figuier figure filature filetage filière filleul filmer filou filtrer financer finir
+fiole firme fissure fixer flairer flamme flasque flatteur fléau flèche fléchette fleur fleuve flexion flocon flore fluctuer fluide flûte fluvial folie fonderie fontaine forcer forgeron formuler fortune fossile foudre
+fougère fouiller foulard fourmi fragile fraise framboise franchir frapper frégate freiner frelon frémir frère friable friandise friction frisson frivole froid fromage frontal frotter fruit fugitif fuite fureur furieux
+furtif fusion futur gagner galaxie galerie galette gambader garage garantir gardien garnir garrigue gaufre gazelle gazon géant gélatine gendarme général génie genou gentil géologie géomètre géranium germe gestuel geyser
+gibier gicler gilet girafe girofle givre glace glaçon glaive glisser globe gloire glorieux goéland golfeur gomme gondole gonfler gorge gorille goudron gouffre goulot goupille gourde gourmand goutte graduel graffiti
+graine grand grappin gratuit gravir grelot grenade grenat grenier griller grillon grimper grogner gronder groseille grotte groupe grutier gruyère guépard guide guimauve guirlande guitare gymnaste habitude hachoir halte
+hamac hameau hangar hanneton haricot harissa harmonie harpon hasard hélium herbe hérisson hermine héron hésiter heureux hiberner hibou hilarant histoire hiver homard hommage homogène honneur honorer horizon horloge
+hormone houleux housse hublot huileux humain humble humide humour hurler hygiène hymne idylle ignorer iguane illusion image imbiber imiter immense immobile immuable impact impérial implorer imposer imprimer incarner
+incendie incident incliner incolore indexer indice inédit inexact informer infusion ingérer injecter innocent inonder inscrire insecte insigne insolite inspirer instinct intact intense intime intrigue intuitif inutile
+invasion inventer inviter invoquer ironique irriter isoler ivoire ivresse jacinthe jaguar jaillir jambe janvier jardin jasmin jauger jaune javelot jetable jeton jeudi jeunesse joindre jongler jonquille joueur journal
+jovial joyau joyeux jubiler judoka jugement junior jupon juriste justice juteux juvénile kangourou kayak kimono kiosque label labourer lacet lactose lagune laine laisser laitier laitue lambeau lamelle lampe lampion
+lanceur langage lanière lanterne lapin largeur larme laurier lavabo lavande lavoir lecture légal léger légume lentille lessive lettre levier lexique lézard libérer librairie libre licence licorne liège lièvre ligature
+ligoter ligue lilas limer limite limonade limpide lingot lionceau liquide lisière lister litige littoral livreur logique lointain loisir lombric loterie louer lourd loutre louve loyal lucarne lucide luciole lueur luisant
+lumière lunaire lundi lunette lutter luxueux machine madeleine magasin magenta magique maigre maillon maintien mairie maison majorer malaxer malice mallette mammouth mandater mandoline maniable manquant manteau manuel
+maquette marathon marbre marchand mardi marelle marinade maritime marjolaine marmite marqueur marron marteler mascotte massif matériel matière maudire maussade mauve maximal méchant médaille médecin méditer méduse
+meilleur mélange mélodie membre mémoire menacer mener menhir mensonge menthe mentor mercredi mérite merle messager mesure métal météore méthode métier meuble miauler microbe miette mignon migrer milieu million mimique
+mimosa mince minéral minimal minute miracle miroiter mixte mobile moderne moelleux moineau mondial moniteur monnaie monotone montagne monument moqueur morceau mortier moteur motif mouche mouette moufle moulin mousson
+moustache moutarde mouton mouvant muguet multiple muraille murène murmure muscle muséum musicien mutation muter mutuel myriade myrtille mystère mythique nageur nappe narrer natation nation nature nautique navire nectar
+nectarine néfaste négation négliger négocier neige nerveux nettoyer neurone neveu niche nickel niveau noble nocturne noirceur noisetier noisette nomade nombreux nommer notable notifier notoire nougat nourrir nouveau
+novembre novice nuage nuancer numéro nuque nutritif oasis obéir objectif obliger observer obstacle obtenir occasion occuper océan octobre oculaire odeur odorant offenser officier offrir ogive oiseau oisillon olivier
+ombrage ombrelle omelette omettre onctueux onduler onéreux opale opaque opérer opinion opportun opter optique orageux orange orbite orchidée ordonner oreille organe orgueil ornement orque ortie osciller osmose ouragan
+ourson outil ouvrage ovation oxyde oxygène ozone paisible palace palmarès palmeraie palmier palourde palper panache panda pangolin paniquer panneau panorama pantalon papaye papier papoter papyrus paradoxe parapluie
+parasol parcelle parfumer parler parole parrain parsemer partager parure parvenir passion pastèque paternel patience patron pâturage pavillon payer paysage peigne peintre pelage pélican pelle pelouse peluche pendule
+pénétrer pénible pensif pépite perdrix perforer période permuter perplexe persil perte peser pétale petit pétrir peuple pharaon phoque photon phrase physique piano pièce pierre pieuvre pigeon pilote pinceau pipette
+piquer pirogue piscine pistache piston pivoine pivoter pixel pizza placard plafond plaisir planche planer plaque plastron plateau pleurer pliage plomb plonger pluie plumage plumeau pochette pochoir poésie poète pointe
+poirier poisson poivre poivron polaire policier pollen polochon polygone pommade pompier ponctuel poney portail portique position posséder posture potager poteau potion pouce poulain poumon poupée pourpre poussin pouvoir
+prairie pratique précieux prédire préfixe prélude prénom présence prétexte prévoir primitif prince prison priver problème procéder prodige profond progrès proie projeter prologue promener propre prospère protéger
+prouesse proverbe prudence pruneau public puceron puiser puits pulpe punaise pupille pupitre purifier puzzle pyramide quenelle question quiétude quitter racine raconter radieux radis ragondin raideur raisin ralentir
+rallonge ramadan ramasser rapide rasage ratisser ravager ravin ravioli rayonner réagir réaliser réanimer recevoir réciter réclamer récolter recruter reculer recycler rédiger redouter refaire réflexe réformer refrain
+refuge région réglage réglisse régulier rejeter rejouer relatif relever relief remarque remède remise remonter remplir remuer renard renfort renifler renoncer rentrer renvoi replier reporter reprise reptile requin
+réserve résineux résoudre respect rester résultat rétablir retenir retomber retracer réunion réussir revanche réveil revivre révolte richesse ricotta rideau rieur rigide rigoler rincer riposter risible risque rituel
+rivage rival rivière robinet rocher rocheux romance romarin rompre ronce rondelle rondin rosace roseau rosier rotatif rotin rotor rotule rouge rouille rouleau routine royaume ruban rubis ruche ruelle rugueux ruiner
+ruisseau ruser rustique rythme sabler saboter sabre sacoche safari safran sagesse saisir salade salive salon salopette saluer samedi samovar sanction sanglier sardine saturer sauge saumon sauter sauvage savant savonner
+scalpel scandale scarabée scénario sceptre schéma science score scrutin sculpter séance sécher secouer séduire seigneur séjour sélectif semaine sembler semoule sénateur sensible sentence séparer séquence serein sergent
+sérieux serpentin serrure service serviette sésame sévir sidéral siècle siéger siffler sigle signal silence silicium simple sincère siphon sirop situer skier social socle sodium soigneux soldat soleil solitude soluble
+sombre sommeil somnoler sonde songeur sonnette sonore sorbet sorcier sortir sosie soucieux soucoupe soudure souffle soulever soupape source soutirer souvenir spacieux spaghetti spatial spécial sphère spiral stable
+station stimulus strict studieux stupeur styliste sublime subtil subvenir succès sucre suggérer suiveur superbe supplier surface suricate surmener surprise sursaut survie suspect syllabe symbole symétrie syntaxe système
+tabac tablier tabouret tactile tailler talent talisman talonner tambour tamiser tangible tapis taquiner tarder tarif tartelette tartine tasse tatami tatouage taupe taureau taxer témoin temporel tenaille tendre teneur
+tenir terminer terne terrasse texte théâtre théière thème théorie tibia tiède timide tipi tirelire tiroir tissu titane titre tituber toboggan tolérant tomate tonique tonneau torche tordre tornade torrent torse tortue
+totem toucher toupie tournage tournesol traction trafic train traîneau trampoline trancher travail trèfle tremper trésor treuil triage tribunal tricoter trilogie triomphe tripler trombone trompette tronc tropical
+trottoir troupeau tuile tulipe tunnel turban turbine tuteur tutoyer tuyau tympan typhon typique ultime ultrason unanime unifier union unique unitaire univers uranium urbain usage usine usuel usure utopie vaccin vagabond
+vague vaillant vaincre vaisseau valable valise vallée vallon valve vampire vanille vannier vapeur varier vaste vedette végétal véhicule veinard vendredi vénérer ventouse véranda verdure vernir verrou verser vertu
+verveine vestiaire veston vétéran viaduc viande victoire vidange vidéo vignette vigueur vilain village vinaigre violette violon vipère virement virtuose visage viseur vision visqueux visuel vital vitesse vitrail vitrine
+vivace vocation voguer voile voilier voisin voiture volaille volcan volet voltiger volume vorace voter vouloir voyage voyelle wagon yacht zèbre zénith zeste zigzag zoologie`.split(/\s+/);
+const TOURS=600000,demo=window.COCKPIT_DEMO,enc=new TextEncoder(),hasard=n=>crypto.getRandomValues(new Uint8Array(n));
+const plat=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),CONNUS=new Map(MOTS.map(m=>[plat(m),m]));
+const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},de64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<u.length;i++)u[i]=t.charCodeAt(i);return u};
+const possible=()=>!!globalThis.crypto?.subtle;
+/* 2 048 tombe juste dans deux octets : chaque mot a exactement la même chance */
+function tire(n=6){const L=[];while(L.length<n){const [a,b]=hasard(2),m=MOTS[(a<<8|b)&2047];if(!L.includes(m))L.push(m)}return L}
+/* Ce qu'on relit d'un papier : les accents, les majuscules, les numéros et les virgules ne comptent pas */
+const lis=t=>(plat(t).match(/[a-z]+/g)||[]),connu=m=>CONNUS.get(plat(m));
+function proche(m){const ecart=(a,b)=>{let L=[...b].map((_,i)=>i+1);L.unshift(0);for(let i=1;i<=a.length;i++){let d=L[0];L[0]=i;for(let j=1;j<=b.length;j++){const x=L[j];L[j]=Math.min(x+1,L[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=x}}return L[b.length]};
+ m=plat(m);let r='',k=3;for(const [p,x] of CONNUS)if(Math.abs(p.length-m.length)<k){const e=ecart(m,p);if(e<k){k=e;r=x}}return r}
+async function maitre(mots,sel,tours){const k=await crypto.subtle.importKey('raw',enc.encode(mots.map(plat).join(' ')),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:sel,iterations:tours},k,256))}
+async function cle(m,grain,pour){const k=await crypto.subtle.importKey('raw',m,'HKDF',false,['deriveKey']);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:grain,info:enc.encode('sofai '+pour)},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const entete=o=>enc.encode(JSON.stringify([o.v,o.date,o.tours,o.sel,o.grain])); // lisible dans le fichier, mais scellé avec lui : on ne peut pas le changer sans que ça se voie
+
+/* ---- Où la clé est gardée. La démo la garde en mémoire : elle n'écrit rien sur l'appareil ---- */
+let bd=null,vive=null;const MARQUE='sofai-coffre';
+const base=()=>bd??=new Promise((ok,ko)=>{const r=indexedDB.open('sofai-cle',1);r.onupgradeneeded=()=>r.result.createObjectStore('cle');r.onsuccess=()=>{r.result.onclose=()=>{bd=null};ok(r.result)};r.onerror=()=>ko(r.error);r.onblocked=()=>ko('bloque');setTimeout(()=>ko('lent'),6000)}).catch(e=>{bd=null;throw e});
+const passe=async(sens,f)=>{const tx=(await base()).transaction('cle',sens),r=f(tx.objectStore('cle'));return new Promise((ok,ko)=>{tx.oncomplete=()=>ok(r.result);tx.onerror=tx.onabort=()=>ko(tx.error)})};
+/* Un iPhone peut couper la base pendant que l'appli dort : on la rouvre, et on réessaie une fois */
+const range=async(sens,f)=>{try{return await passe(sens,f)}catch{bd=null;return passe(sens,f)}};
+const marque=()=>{try{return localStorage.getItem(MARQUE)}catch{return null}};
+/* La marque d'abord : si le téléphone la refuse, la clé d'avant n'a pas bougé */
+const garde=async o=>{if(demo){vive=o;return}const neuve=!marque();localStorage.setItem(MARQUE,'1');try{await range('readwrite',s=>s.put(o,'cle'))}catch(e){if(neuve)localStorage.removeItem(MARQUE);throw e}};
+/* null : pas de coffre. « perdu » : la base a répondu, et la clé n'y est plus. « muet » : la base ne répond pas, la clé y est sans doute encore ; on ne refait pas ses mots pour ça.
+   Dans les deux cas on le dit, et on ne fait jamais une copie lisible en silence */
+async function etat(){if(demo)return vive;let o;try{o=await range('readonly',s=>s.get('cle'))}catch{return marque()?'muet':null}return o||(marque()?'perdu':null)}
+async function adopte({mots,sel,tours,maitre:m},jour){const ancien=await etat();if(ancien==='muet')throw 'muet';const grain=hasard(16),iv=hasard(12),d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await cle(m,grain,'mots'),enc.encode(mots.map(connu).join(' ')));
+ await garde({v:1,maitre:m,sel,tours,grain,iv,mots:new Uint8Array(d),le:jour,vu:jour});
+ try{const r=await etat();if(!r?.maitre||b64(r.maitre)!==b64(m)||(await lesMots(r)).join()!==mots.map(connu).join())throw 'pas gardé'}catch(e){await (ancien?.maitre?garde(ancien):oublie()).catch(()=>{});throw e}} // mal gardée : on remet ce qu'il y avait
+/* De nouveaux mots, un nouveau sel. Ils ne remplacent les anciens qu'une fois relus */
+async function pose(mots,jour){const sel=hasard(16);await adopte({mots,sel,tours:TOURS,maitre:await maitre(mots,sel,TOURS)},jour)}
+async function lesMots(o){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.iv},await cle(o.maitre,o.grain,'mots'),o.mots)).split(' ')}
+const vu=async jour=>{const o=await etat();if(o?.maitre)await garde({...o,vu:jour})};
+const oublie=async()=>{vive=null;if(demo)return;await range('readwrite',s=>s.delete('cle'));localStorage.removeItem(MARQUE)};
+/* Des copies lisibles, mais des mots qui restent : la porte en a besoin */
+const lisible=async oui=>{const o=await etat();if(o?.maitre)await garde({...o,lisible:oui?1:0})};
+/* Ces six mots-là sont-ils ceux de ce téléphone ? */
+async function bons(mots){const o=await etat();return !!o?.maitre&&b64(await maitre(mots,o.sel,o.tours))===b64(o.maitre)}
+/* ---- La porte : l'identité de la clé d'accès et le réglage, à côté de la clé des copies. Mêmes réponses : null, « perdu » (les six mots ouvrent encore), « muet » ---- */
+const MARQUEP='sofai-porte',marqueP=()=>{try{return localStorage.getItem(MARQUEP)}catch{return null}};
+async function porte(){if(demo)return null;let o;try{o=await range('readonly',s=>s.get('porte'))}catch{return marqueP()?'muet':null}
+ if(o)return o;if(!marqueP())return null;const k=await etat();if(k==='muet')return 'muet';if(k?.maitre)return 'perdu';localStorage.removeItem(MARQUEP);return null} // ni porte ni mots : plus rien ne pourrait ouvrir, on ne l'enferme pas dehors
+const posePorte=async o=>{if(!o){await range('readwrite',s=>s.delete('porte'));return localStorage.removeItem(MARQUEP)}await range('readwrite',s=>s.put(o,'porte'));localStorage.setItem(MARQUEP,'1')};
+const oublieTout=async()=>{vive=null;if(demo)return;await range('readwrite',s=>s.clear());for(const k of [MARQUE,MARQUEP])localStorage.removeItem(k)};
+
+/* ---- Fermer une copie, et la rouvrir ---- */
+const ferme1=o=>o?.sofai==='copie'&&o.v===1&&[o.sel,o.grain,o.iv,o.d].every(x=>typeof x==='string')&&o.tours>=100000&&o.tours<=5000000;
+async function ferme(texte,k){
+ const o={sofai:'copie',v:1,date:new Date().toISOString(),aide:'Une copie de secours de SofAI. Elle se recharge dans SofAI, avec les six mots.',tours:k.tours,sel:b64(k.sel),grain:b64(hasard(32)),iv:b64(hasard(12)),d:''},c=await cle(k.maitre,de64(o.grain),'copie');
+ o.d=b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:de64(o.iv),additionalData:entete(o)},c,enc.encode(texte)));
+ if((await rouvre(o,k.maitre))!==texte)throw 'illisible'; // une copie qui ne se rouvre pas ne sert à rien : on l'essaie avant de la donner
+ return JSON.stringify(o)}
+async function rouvre(o,m){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de64(o.iv),additionalData:entete(o)},await cle(m,de64(o.grain),'copie'),de64(o.d)))}
+/* Avec la clé de ce téléphone, si c'est la même : null sinon. Avec six mots : la copie, et de quoi garder ces mots sur un téléphone neuf */
+async function ouvreIci(o){const k=await etat();if(!k?.maitre||b64(k.sel)!==o.sel)return null;try{return JSON.parse(await rouvre(o,k.maitre))}catch{return null}}
+async function ouvreMots(o,mots){const sel=de64(o.sel),m=await maitre(mots,sel,o.tours);return {copie:JSON.parse(await rouvre(o,m)),cle:{mots,sel,tours:o.tours,maitre:m}}}
+/* Ce qu'il y a à corriger dans six mots recopiés, ou rien */
+function corrige(t){const L=lis(t),x=L.find(m=>!connu(m));if(x){const p=proche(x);return `«\u00a0${x}\u00a0» n’est pas dans la liste.${p?` C’est peut-être «\u00a0${p}\u00a0».`:' Regarde ton papier.'}`}return L.length===6?'':L.length<6?`Il en faut six, dans l’ordre. J’en vois ${L.length||'zéro'}.`:`Il en faut six. J’en vois ${L.length}.`}
+return {MOTS,TOURS,possible,tire,lis,connu,proche,corrige,etat,pose,adopte,lesMots,vu,oublie,oublieTout,lisible,bons,porte,posePorte,est:ferme1,ferme,ouvreIci,ouvreMots};
 })();
 </script>
 <script>/* Le tunnel d'accueil de SofAI : la porte, les sujets, vider son sac, le camembert, les ronds dorés, fermer la porte.
@@ -819,11 +980,20 @@ let finB=0;function dire(t,ms=2600){const b=$('bulle');b.textContent=fin(t);b.cl
 function feuille(h,k='',t='SofAI'){$('fe').innerHTML=`<div class="fe"><div class="tete">${k?`<i class="pt">${ic(k)}</i>`:''}<span>${fin(t)}</span><button type="button" class="x" data-x aria-label="Fermer">${ic('x')}</button></div>${fin(h)}</div>`;$('fe').className=/<textarea|type="te(?:xt|l)"/.test(h)?'haut':'';if(!$('fe').open)$('fe').showModal();$('fe').scrollTop=0;$('fe').querySelector('h2').focus({preventScroll:true})}
 
 /* ---- Reprendre une copie du cockpit : elle se range tout de suite dans ce téléphone, en entier, puis on montre ce qu'on y a retrouvé. Rien ne part ---- */
-async function reprend(f){let d=null;try{d=JSON.parse(await f.text())}catch{}const L=d?.lignes,non=t=>{$('fcx').textContent=t};
+async function reprend(f){let d=null;try{d=JSON.parse(await f.text())}catch{}$('fc').value='';
+ if(!Coffre.est(d))return retrouve(d);if(!Coffre.possible())return void($('fcx').textContent='Ce téléphone ne sait pas ouvrir une copie fermée.');const c=await Coffre.ouvreIci(d);if(c)return retrouve(c);
+ feuille(`<h2 tabindex="-1">Tes six mots</h2><p class="note">Cette copie est fermée. Recopie les mots de ton papier, dans l'ordre.</p><textarea id="six" aria-label="Tes six mots, dans l'ordre" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Le premier, le deuxième…"></textarea><p class="err" id="er6" role="alert" hidden></p><button type="button" class="go bleu" id="o6">Ouvrir la copie</button>`);S.fermee=d}
+async function ouvre6(){const b=$('o6'),d=S.fermee,t=$('six').value,mal=x=>{$('er6').hidden=false;$('er6').textContent=x},faux=Coffre.corrige(t);if(!d||b.disabled)return;if(faux)return mal(faux);
+ b.disabled=true;b.textContent='J\'ouvre…';let r=null;try{r=await Coffre.ouvreMots(d,Coffre.lis(t))}catch{}
+ if(!b.isConnected||!$('fe').open)return;if(!r){b.disabled=false;b.textContent='Ouvrir la copie';return mal("Ces six mots n'ouvrent pas cette copie. Vérifie leur ordre, ou cherche un autre papier.")}
+ S.fermee=null;$('fe').close();return retrouve(r.copie,r.cle)}
+/* Une copie ouverte avec six mots : ce téléphone les garde, sauf s'il en a déjà */
+async function retrouve(d,cle){const L=d?.lignes,non=t=>{$('fcx').textContent=t};
  if(![1,2,3].includes(d?.cockpit)||!L||typeof L!=='object'||d.base||d.bases)return non("Ce fichier n'est pas une copie de secours.");
  const r=lisCopie(L);if(!r.C.length)return non('Cette copie est vide.');
  non('Je la range dans ce téléphone…');
  try{if(!(await window.claude.use('db')))throw 0;await window.claude.recharge(d)}catch{return non("Je n'arrive pas à la ranger ici. Ferme l'appli, rouvre-la, et recommence.")}
+ if(cle)try{const k=await Coffre.etat();if(!k||k==='perdu')await Coffre.adopte(cle,Lire.aujourdhui())}catch{}
  S={...NEUF(),copie:1,manq:r.M,sujets:['projets',...r.portes.filter(k=>k!=='projets')].slice(0,3)};non('Une minute. Pas de compte, pas de mail.');range(r.C,'copie')}
 
 /* ---- Avec son Claude ---- */
@@ -842,7 +1012,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a,[data-i
  if(b.id==='ex'){const z=$('sac');z.value='';z.blur();let i=0;const T=EXEMPLE;$('ex').disabled=true;const f=()=>{i=CALME?T.length:Math.min(T.length,i+4);z.value=T.slice(0,i);grandit();z.scrollTop=1e4;$('g2').disabled=false;if(i<T.length)setTimeout(f,26);else $('ex').disabled=false};return f()}
  if(b.id==='cl')return monClaude();
  if(b.id==='cop'){navigator.clipboard.writeText(S.dem).then(()=>{b.textContent='Copié'},()=>{b.textContent='Pas copié, réessaie'});return}
- if(b.id==='ria')return recoit();
+ if(b.id==='ria')return recoit();if(b.id==='o6')return ouvre6();
  if('ote' in d)return enleve(+b.closest('[data-i]').dataset.i);if(d.g)return bouge(+b.closest('[data-i]').dataset.i,d.g);
  if(d.i){if(S.vue==='a trier')return;S.modif=S.modif===+d.i?-1:+d.i;const y=$('fe').scrollTop;dedans(S.vue);$('fe').scrollTop=y;$('fe').querySelector(`[data-i="${d.i}"]`)?.focus({preventScroll:true});return}
  if(b.id==='g4')return va(5);if(b.id==='g5')return ferme()});

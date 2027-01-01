@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-55YgNMXiUcRwp6dfW5lYVFUEw5hH18wrHAEjVtLqDss=' 'sha256-5N6FIfYKlXFvqeHgDnVQDFVvlFgeZjWndMfagTg+6N8=' 'sha256-RGwq1jDYriH99hTvu5lD31Ksz1uXwMX3eZcIr7+Cme0=' 'sha256-dTzmrq2Gckdgt0/abPcoiUyV4Z4hT8Jtt4xFtAxjBgU=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s=' 'sha256-qlaqMInB8XdmD8p9MGVoo0x+/AyxbWoR+sRyXUc2HMQ=' 'sha256-tkXqv7KlLLIMN5TsDcTTwbhx656gfgl7CLsapoWTPE8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-55YgNMXiUcRwp6dfW5lYVFUEw5hH18wrHAEjVtLqDss=' 'sha256-5N6FIfYKlXFvqeHgDnVQDFVvlFgeZjWndMfagTg+6N8=' 'sha256-CV28kZrVfVLY9QLaZ5jIYWns62HQYYYJV5h6BU5n32M=' 'sha256-dTzmrq2Gckdgt0/abPcoiUyV4Z4hT8Jtt4xFtAxjBgU=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s=' 'sha256-qlaqMInB8XdmD8p9MGVoo0x+/AyxbWoR+sRyXUc2HMQ=' 'sha256-rTfFD621cLVfDmWLjjV2OEoBbQRT7ClpqTlkjGnUVuM=' 'sha256-zTpy6ThNMCboacAJDQTG+oc/BkG3+h0s3vOP0WMe5dc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SofAI</title>
 <meta name="description" content="SofAI range une vie : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
@@ -529,7 +529,7 @@ body{background:var(--c1) linear-gradient(var(--c1),var(--c2) 36%,var(--c3) 68%,
 .rangm{flex:1;display:flex;align-items:center;gap:12px;min-height:55px;text-align:left;color:#fff}.rangm svg,.epg svg{flex:none;width:23px;height:23px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rangm b{flex:1;font-weight:600;font-size:16.5px}.rangm small{font-size:14.5px;color:#e3eaf8;text-align:right}
 .epg{flex:none;width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;opacity:.5}.epg svg{width:19px;height:19px;stroke:#fff}.epg[aria-pressed=true]{opacity:1}.epg[aria-pressed=true] svg{stroke:var(--or);fill:var(--or)}
 /* L'accueil : la suite du jour dans une carte, un compte à côté d'un titre */
-.jour1 .ensuite{margin-top:-2px;padding:4px 16px 4px 8px}.ensuite .corpsl{min-height:62px}.ensuite .corpsl b{font-size:17px;line-height:1.26}.coche.ico{color:inherit}.coche.ico .rond{width:34px;height:34px}.coche.ico .rond svg{width:19px;height:19px}
+.jour1 .ensuite{margin-top:-2px;padding:4px 16px 4px 8px}.ensuite .corpsl{min-height:62px}.ensuite .corpsl b{font-size:17px;line-height:1.26}.coche.ico{color:inherit}.coche.ico .rond{width:34px;height:34px}.coche.ico .rond svg{width:19px;height:19px;padding:0;border:0}
 .compte{font-size:15px;font-weight:600;color:#fff;padding:6px 13px;border-radius:17px;background:var(--verre)}
 /* « Où on en est », « En deux phrases » : une petite étiquette, puis les phrases */
 .etq1{font-size:14.5px;font-weight:600;color:var(--gris);margin-bottom:5px}.ctx p:not(.etq1),.phr p:not(.etq1){font-size:17px;line-height:1.42}.ctx .titre2{margin-top:6px}.phr .lien{display:block;margin:4px 0 -10px}.corps>.phr:first-child,.corps>.ctx:first-child{margin-top:6px}
@@ -546,7 +546,7 @@ h1.avecrond{display:flex;align-items:center;gap:13px}.rond.dore{background:var(-
 @media (max-width:899.980px),(max-height:519.980px){body[data-v=ciel] nav::before{background:linear-gradient(transparent,var(--t2) 70%)}}
 
 /* ---------- Les histoires : plein écran, une chose à la fois (parts/0696-histoires.js) ---------- */
-dialog:is([data-g=point],[data-g=mois],[data-g=propose]){width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:#0f1c42;color:#fff}
+dialog:is([data-g=point],[data-g=mois],[data-g=propose],[data-g=mots],[data-g=copie],[data-g=cle],[data-g=secu],[data-g=porte]){width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:#0f1c42;color:#fff}
 .hist{position:relative;display:flex;flex-direction:column;min-height:100%;padding:calc(var(--haut) + 12px) 0 0;color:#fff}
 .h-nuit{background:linear-gradient(#0f1c42,#24386f 38%,#5a5085 76%,#8c5f80)}.h-rose{background:linear-gradient(172deg,#3d3a6e,#6d4a78 52%,#8c5876)}.h-bleu{background:linear-gradient(172deg,#2a6cc0,#1f62b8 40%,#123a77)}.h-or{background:radial-gradient(circle at 50% 28%,#fff0cf,#ffc65c 90%);color:#2e1d00}
 .hb{display:flex;gap:5px;padding:0 14px}.hb i{flex:1;height:4px;border-radius:2px;background:rgb(255 255 255/.34)}.hb .ok,.hb .la{background:#fff}.hb .la{animation:hbarre .5s ease-out}@keyframes hbarre{from{background:rgb(255 255 255/.34)}}.h-or .hb i{background:rgb(46 29 0/.22)}.h-or .hb :is(.ok,.la){background:#2e1d00}
@@ -559,11 +559,27 @@ dialog:is([data-g=point],[data-g=mois],[data-g=propose]){width:100%;max-width:no
 .hch{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:9px}.hch :is(button,div){display:flex;align-items:center;gap:13px;width:100%;min-height:60px;padding:11px 15px;border-radius:21px;text-align:left;background:rgb(8 20 54/.5);color:#fff}.hch i{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #dbe4f4;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15.5px}.hch i svg{width:18px;height:18px;opacity:0}.hch b{display:block;font-size:18px;line-height:1.22;font-weight:700}.hch small{display:block;margin-top:2px;font-size:15px;line-height:1.3;color:inherit}.hch [aria-pressed=true]{background:#f7f9fd;color:#14223f}.hch [aria-pressed=true] i{background:#ffc65c;border-color:#ffc65c;color:#2e1d00}.hch [aria-pressed=true] i svg{opacity:1}
 .hverre{border-radius:22px;padding:16px 18px;margin-top:26px;background:rgb(30 26 62/.55);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18)}.hverre b{display:block;font-size:22px;line-height:1.2}.hverre small{display:block;font-size:16.5px;margin-top:3px;color:inherit}.hdeux{display:grid;grid-template-columns:1fr 1fr;gap:11px}.hdeux .hverre{margin-top:9px}
 .hbar{display:flex;gap:11px;align-items:flex-end;height:min(34vh,280px);margin:auto 0 16px}.hbar span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700;font-size:17px}.hbar i{display:block;border-radius:11px;background:rgb(46 29 0/.24);margin-bottom:8px}.hbar .m i{background:#2e1d00}
-.hbas{position:sticky;bottom:0;z-index:2;display:grid;gap:9px;padding:30px 20px calc(20px + var(--pied) + var(--clavier,0px));background:linear-gradient(transparent,var(--hf) 28px)}.h-nuit{--hf:#7c5a7f}.h-rose{--hf:#875676}.h-bleu{--hf:#143e80}.h-or{--hf:#ffc65c}.hbas:empty{display:none}.hbas .btn{width:100%;min-height:56px;border-radius:28px;font-size:18px;font-weight:700;background:#f7f9fd;color:#14223f;box-shadow:none}.hbas .btn.v{background:color-mix(in srgb,var(--hf) 42%,#14183c);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.24)}.hbas .btn.lien{background:none;color:#fff;min-height:44px;text-decoration:underline;text-underline-offset:4px}.hbas .btn[disabled]{opacity:1;background:color-mix(in srgb,var(--hf) 42%,#14183c);color:#fff}.hist .ajoutl{margin-top:16px}.hist .ajoutl input{background:#f7f9fd;color:#14223f}.hist .err{color:#ffd9de;font-weight:600}
+.hbas{position:sticky;bottom:0;z-index:2;display:grid;gap:9px;padding:30px 20px calc(20px + var(--pied) + var(--clavier,0px));background:linear-gradient(transparent,var(--hf) 28px)}.h-nuit{--hf:#7c5a7f}.h-rose{--hf:#875676}.h-bleu{--hf:#143e80}.h-or{--hf:#ffc65c}.hbas:empty{display:none}.hbas .btn{width:100%;min-height:56px;border-radius:28px;font-size:18px;font-weight:700;background:#f7f9fd;color:#14223f;box-shadow:none}.hbas .btn.v{background:color-mix(in srgb,var(--hf) 42%,#14183c);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.24)}.hbas .btn.lien{background:none;color:#fff;min-height:44px;text-decoration:underline;text-underline-offset:4px}.hbas .btn[disabled]{opacity:1;background:color-mix(in srgb,var(--hf) 42%,#14183c);color:#fff}.hist .ajoutl{margin-top:16px}.hist .ajoutl input{background:#f7f9fd;color:#14223f}.hist .err{color:#ffe3e7;font-weight:600;padding:10px 14px;margin:6px 0;border-radius:16px;background:rgb(8 20 54/.62)}
 .hpuces{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.hpuces button{min-height:44px;padding:0 16px;border-radius:22px;font-size:16px;font-weight:600;background:rgb(30 26 62/.62);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
 .prem1 .rond{width:54px;height:54px}.prem1 .rond svg{width:30px;height:30px}.prem1 h2{margin:12px 0 4px;font-size:25px}.prem1 .hpuces{margin:14px 0 16px}.prem1 .hpuces button{background:var(--voile,#e6edf8);color:var(--encre);box-shadow:none}
 .bien1 .past{position:absolute;z-index:1;right:12px;top:12px;width:auto;min-width:28px;height:28px;padding:0 7px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15.5px;background:#ffc65c;color:#2e1d00;box-shadow:0 0 0 3px rgb(20 28 60/.55)}.bien1 .past.r{background:#b3123f;color:#fff}
-@media(min-width:760px){dialog:is([data-g=point],[data-g=mois],[data-g=propose]){max-width:430px;height:min(880px,94%);margin:auto;border-radius:34px}.hist .gros{font-size:42px}.enorme{font-size:180px}}
+.bloc ol.pose{margin-top:0;padding-top:0}.bloc ol.pose li{color:var(--encre)}
+/* Le verrou (parts/0698-verrou.js) */
+.six{list-style:none;margin:16px 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.six li{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:20px;background:rgb(8 24 60/.42);font-size:18.5px;font-weight:700;overflow-wrap:anywhere}.six i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--dore);color:var(--surdore);font:800 15.5px/30px Figtree,sans-serif;text-align:center}.six .rien i{background:rgb(255 255 255/.2);color:#fff}.six .non{text-decoration:underline wavy #ffc65c 2px;text-underline-offset:4px}
+.choix6{list-style:none;margin:18px 0 14px;padding:0;display:grid;gap:10px}.choix6 button{width:100%;min-height:60px;padding:0 20px;border-radius:21px;background:rgb(8 24 60/.42);color:#fff;font-size:20px;font-weight:700;text-align:left}.choix6 button:active{background:#f7f9fd;color:#14223f}
+.pts6{list-style:none;margin:16px 0 8px;padding:0;display:grid;gap:11px}.pts6 li{padding:14px 18px;border-radius:21px;background:rgb(8 20 54/.5)}.pts6 b,.pts6 small{display:block}.pts6 b{font-size:19px;line-height:1.25}.pts6 small{font-size:16px;line-height:1.35;margin-top:2px;color:inherit}
+/* La porte fermée : par-dessus tout le reste, qui disparaît */
+body.clos :is(main,nav,#feuille,#toast,#tuto){visibility:hidden!important}
+#porte{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;color:#fff;background:linear-gradient(#0f1c42,#24386f 46%,#111a3c 82%,#0d1533);overflow:hidden auto}#porte::backdrop{background:#0f1c42}
+.pt{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--haut) + 7vh) 20px calc(22px + var(--pied));overflow:hidden}.pt h1{font-size:clamp(31px,9.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.028em;color:#fff;outline:0}.pt p{font-size:18.5px;line-height:1.4;margin:8px 0 0;max-width:22em;color:#fff}.pt .perr{padding:10px 14px;border-radius:16px;background:rgb(8 20 54/.8);color:#ffe3e7;font-weight:600}
+.pfac{position:relative;width:min(112vw,520px);margin:auto 0 0}.facade{display:block;width:100%;overflow:visible;--pc:#f4f7fc;--pf:#1b2b62}.pfac button{position:absolute;left:31%;top:28%;width:38%;height:72%;background:none;border:0}.pfac button:focus-visible{outline:3px solid #ffc65c}
+.facade .mur{fill:#8583b2}.cor{fill:#a5a3cf}.facade :is(.pc,.pf){fill:none;stroke-width:18;stroke:var(--pc)}.facade .pf{stroke:var(--pf);stroke-dasharray:14.880 14.880;stroke-dashoffset:-14.880}.facade .bat{transform-box:fill-box;transform-origin:0 50%;transition:transform .6s cubic-bezier(.55,0,.3,1)}.facade .flaque{opacity:0;transition:opacity .4s}.ouvre .bat{transform:scaleX(.13)}.ouvre .flaque{opacity:1}
+.pbas{position:relative;width:100%;max-width:420px;min-height:128px;padding-top:26px;display:grid;gap:8px;align-content:start}.pt .btn{min-height:56px;border-radius:28px;font-size:18px;font-weight:700;background:#f7f9fd;color:#14223f}.pt .lien{min-height:46px;color:#fff;font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-align:center}
+.pm .pbas{margin-top:18px}#psix{width:100%;max-width:420px;min-height:104px;margin-top:20px;padding:14px 16px;border:0;border-radius:20px;background:#f7f9fd;color:#14223f;font-family:inherit;font-size:19px;font-weight:600;resize:none;text-align:left}#psix::placeholder{color:#4f5f7c;opacity:1;font-weight:400}
+.hverre.c6{margin-top:12px}.chara{font:600 19px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 0}.clair6{font-size:20px;font-weight:700;line-height:1.3;margin:4px 0 0}.hverre.c6+.pet{margin-top:14px}
+.reg6{list-style:none;margin:14px 0 8px;padding:2px 18px;border-radius:26px;background:#f7f9fd;color:#14223f}.reg6 li{display:flex;align-items:center;gap:12px;padding:13px 0}.reg6 li+li{border-top:1px solid #dbe2ee}.reg6 span{flex:1}.reg6 b,.reg6 small{display:block}.reg6 b{font-size:18px}.reg6 small{font-size:15.5px;line-height:1.3;color:#4f5f7c}.reg6 button{flex:none;max-width:42%;min-height:44px;color:#1f62b8;font-weight:600;font-size:16px;text-align:right}
+#six{width:100%;min-height:84px;margin:14px 0 4px;padding:14px 16px;border:0;border-radius:20px;background:#f7f9fd;color:#14223f;font-size:19px;font-weight:600;resize:none}#six::placeholder{color:#4f5f7c;opacity:1;font-weight:400}.hc :is(textarea,label){pointer-events:auto}
+@media(min-width:760px){dialog:is([data-g=point],[data-g=mois],[data-g=propose],[data-g=mots],[data-g=copie],[data-g=cle],[data-g=secu],[data-g=porte]){max-width:430px;height:min(880px,94%);margin:auto;border-radius:34px}.hist .gros{font-size:42px}.enorme{font-size:180px}}
 @media(max-height:640px){.enorme{font-size:112px;margin-top:8px}.hist .gros{font-size:31px}.rond.gd{width:54px;height:54px;margin:8px 0 12px}.hciel{max-height:170px}}
 /* Du tunnel à l'appli : seul le ciel reste, puis les projets proposés montent doucement. Quatre secondes au plus, même si la base tarde */
 .arrive :is(main,nav){visibility:hidden}@keyframes hvient{from{opacity:0;transform:translateY(18px)}}@media(prefers-reduced-motion:no-preference){.vient :is(.ht,.hc,.hbas){animation:hvient .55s cubic-bezier(.2,.8,.2,1) both}.vient .hc{animation-delay:.08s}.vient .hbas{animation-delay:.2s}}
@@ -611,6 +627,10 @@ dialog:is([data-g=point],[data-g=mois],[data-g=propose]){width:100%;max-width:no
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tuto" role="dialog" aria-modal="true" aria-labelledby="tutot" hidden><div id="trouee"></div><div id="bul"><b id="tutot" tabindex="-1"></b><p id="tutod"></p><div><span id="tuton"></span><button type="button" class="btn plein" data-act="gestesuite" id="tutos">Suivant</button></div></div></div>
 <dialog id="feuille" aria-label="Saisie"></dialog>
+<dialog id="porte" aria-label="La porte"></dialog><template id="tporte"><svg class="facade" aria-hidden="true" viewBox="0 0 390 300"><defs><clipPath id="baie"><path d="M133 300V166A62 62 0 0 1 257 166V300Z"/></clipPath></defs><rect class="mur" x="-400" y="58" width="1200" height="243"/><rect class="cor" x="-400" y="50" width="1200" height="9"/>
+<g id="fen1"><path d="M54 236V186a19 19 0 0 1 38 0v50z" fill="#ffd07a"/><path d="M54 236V186a19 19 0 0 1 38 0v50zM66.700 168v68M79.300 168v68M54 190h38M54 205h38M54 220h38" fill="none" stroke="#1f5fae" stroke-width="2.600"/><rect x="48" y="236" width="50" height="5" class="cor"/></g>
+<g class="porte"><path class="pc" d="M124 300V166A71 71 0 0 1 266 166V300"/><path class="pf" d="M124 300V166A71 71 0 0 1 266 166V300"/><g clip-path="url(#baie)"><rect x="130" y="100" width="130" height="201" fill="#ffd07a"/><g class="bat g"><rect x="133" y="100" width="62" height="200" fill="#1f5fae"/><g fill="#0c1733"><circle cx="139.5" cy="291.0" r="1.7"/><circle cx="139.5" cy="280.6" r="1.7"/><circle cx="139.5" cy="270.2" r="1.7"/><circle cx="139.5" cy="259.8" r="1.7"/><circle cx="139.5" cy="249.4" r="1.7"/><circle cx="139.5" cy="239.0" r="1.7"/><circle cx="139.5" cy="228.6" r="1.7"/><circle cx="139.5" cy="218.2" r="1.7"/><circle cx="139.5" cy="207.8" r="1.7"/><circle cx="139.5" cy="197.4" r="1.7"/><circle cx="139.5" cy="187.0" r="1.7"/><circle cx="139.5" cy="176.6" r="1.7"/><circle cx="139.5" cy="166.2" r="1.7"/><circle cx="189.0" cy="291.0" r="1.7"/><circle cx="189.0" cy="280.1" r="1.7"/><circle cx="189.0" cy="269.2" r="1.7"/><circle cx="189.0" cy="258.3" r="1.7"/><circle cx="189.0" cy="247.4" r="1.7"/><circle cx="189.0" cy="236.5" r="1.7"/><circle cx="189.0" cy="225.6" r="1.7"/><circle cx="189.0" cy="214.7" r="1.7"/><circle cx="189.0" cy="203.8" r="1.7"/><circle cx="189.0" cy="192.9" r="1.7"/><circle cx="189.0" cy="182.0" r="1.7"/><circle cx="189.0" cy="171.1" r="1.7"/><circle cx="189.0" cy="160.2" r="1.7"/><circle cx="189.0" cy="149.3" r="1.7"/><circle cx="189.0" cy="138.4" r="1.7"/><circle cx="189.0" cy="127.5" r="1.7"/><circle cx="189.0" cy="116.6" r="1.7"/><circle cx="149.4" cy="291.0" r="1.7"/><circle cx="159.3" cy="291.0" r="1.7"/><circle cx="169.2" cy="291.0" r="1.7"/><circle cx="179.1" cy="291.0" r="1.7"/><circle cx="140.9" cy="153.5" r="1.7"/><circle cx="144.9" cy="142.0" r="1.7"/><circle cx="151.4" cy="131.7" r="1.7"/><circle cx="159.9" cy="123.0" r="1.7"/><circle cx="170.1" cy="116.4" r="1.7"/><circle cx="181.6" cy="112.1" r="1.7"/><circle cx="179.2" cy="186.0" r="1.7"/><circle cx="177.2" cy="193.5" r="1.7"/><circle cx="171.7" cy="199.0" r="1.7"/><circle cx="164.2" cy="201.0" r="1.7"/><circle cx="156.7" cy="199.0" r="1.7"/><circle cx="151.2" cy="193.5" r="1.7"/><circle cx="149.2" cy="186.0" r="1.7"/><circle cx="151.2" cy="178.5" r="1.7"/><circle cx="156.7" cy="173.0" r="1.7"/><circle cx="164.2" cy="171.0" r="1.7"/><circle cx="171.7" cy="173.0" r="1.7"/><circle cx="177.2" cy="178.5" r="1.7"/><circle cx="169.8" cy="189.2" r="1.7"/><circle cx="164.2" cy="192.5" r="1.7"/><circle cx="158.6" cy="189.2" r="1.7"/><circle cx="158.6" cy="182.8" r="1.7"/><circle cx="164.2" cy="179.5" r="1.7"/><circle cx="169.8" cy="182.8" r="1.7"/><circle cx="164.2" cy="228.9" r="1.7"/><circle cx="170.6" cy="236.6" r="1.7"/><circle cx="177.1" cy="244.3" r="1.7"/><circle cx="177.1" cy="259.7" r="1.7"/><circle cx="170.6" cy="267.4" r="1.7"/><circle cx="164.2" cy="275.1" r="1.7"/><circle cx="157.8" cy="267.4" r="1.7"/><circle cx="151.3" cy="259.7" r="1.7"/><circle cx="151.3" cy="244.3" r="1.7"/><circle cx="157.8" cy="236.6" r="1.7"/><circle cx="181.4" cy="252.0" r="1.7"/><circle cx="147.0" cy="252.0" r="1.7"/><circle cx="164.2" cy="252.0" r="1.7"/></g><path d="M194.300 100V300" stroke="#0c1733" stroke-width="1.400"/><circle cx="182" cy="220" r="3.200" fill="#d9a441"/><circle cx="182" cy="227" r="5.200" fill="none" stroke="#d9a441" stroke-width="2.200"/></g><g transform="matrix(-1 0 0 1 390 0)"><g class="bat g"><rect x="133" y="100" width="62" height="200" fill="#1f5fae"/><g fill="#0c1733"><circle cx="139.5" cy="291.0" r="1.7"/><circle cx="139.5" cy="280.6" r="1.7"/><circle cx="139.5" cy="270.2" r="1.7"/><circle cx="139.5" cy="259.8" r="1.7"/><circle cx="139.5" cy="249.4" r="1.7"/><circle cx="139.5" cy="239.0" r="1.7"/><circle cx="139.5" cy="228.6" r="1.7"/><circle cx="139.5" cy="218.2" r="1.7"/><circle cx="139.5" cy="207.8" r="1.7"/><circle cx="139.5" cy="197.4" r="1.7"/><circle cx="139.5" cy="187.0" r="1.7"/><circle cx="139.5" cy="176.6" r="1.7"/><circle cx="139.5" cy="166.2" r="1.7"/><circle cx="189.0" cy="291.0" r="1.7"/><circle cx="189.0" cy="280.1" r="1.7"/><circle cx="189.0" cy="269.2" r="1.7"/><circle cx="189.0" cy="258.3" r="1.7"/><circle cx="189.0" cy="247.4" r="1.7"/><circle cx="189.0" cy="236.5" r="1.7"/><circle cx="189.0" cy="225.6" r="1.7"/><circle cx="189.0" cy="214.7" r="1.7"/><circle cx="189.0" cy="203.8" r="1.7"/><circle cx="189.0" cy="192.9" r="1.7"/><circle cx="189.0" cy="182.0" r="1.7"/><circle cx="189.0" cy="171.1" r="1.7"/><circle cx="189.0" cy="160.2" r="1.7"/><circle cx="189.0" cy="149.3" r="1.7"/><circle cx="189.0" cy="138.4" r="1.7"/><circle cx="189.0" cy="127.5" r="1.7"/><circle cx="189.0" cy="116.6" r="1.7"/><circle cx="149.4" cy="291.0" r="1.7"/><circle cx="159.3" cy="291.0" r="1.7"/><circle cx="169.2" cy="291.0" r="1.7"/><circle cx="179.1" cy="291.0" r="1.7"/><circle cx="140.9" cy="153.5" r="1.7"/><circle cx="144.9" cy="142.0" r="1.7"/><circle cx="151.4" cy="131.7" r="1.7"/><circle cx="159.9" cy="123.0" r="1.7"/><circle cx="170.1" cy="116.4" r="1.7"/><circle cx="181.6" cy="112.1" r="1.7"/><circle cx="179.2" cy="186.0" r="1.7"/><circle cx="177.2" cy="193.5" r="1.7"/><circle cx="171.7" cy="199.0" r="1.7"/><circle cx="164.2" cy="201.0" r="1.7"/><circle cx="156.7" cy="199.0" r="1.7"/><circle cx="151.2" cy="193.5" r="1.7"/><circle cx="149.2" cy="186.0" r="1.7"/><circle cx="151.2" cy="178.5" r="1.7"/><circle cx="156.7" cy="173.0" r="1.7"/><circle cx="164.2" cy="171.0" r="1.7"/><circle cx="171.7" cy="173.0" r="1.7"/><circle cx="177.2" cy="178.5" r="1.7"/><circle cx="169.8" cy="189.2" r="1.7"/><circle cx="164.2" cy="192.5" r="1.7"/><circle cx="158.6" cy="189.2" r="1.7"/><circle cx="158.6" cy="182.8" r="1.7"/><circle cx="164.2" cy="179.5" r="1.7"/><circle cx="169.8" cy="182.8" r="1.7"/><circle cx="164.2" cy="228.9" r="1.7"/><circle cx="170.6" cy="236.6" r="1.7"/><circle cx="177.1" cy="244.3" r="1.7"/><circle cx="177.1" cy="259.7" r="1.7"/><circle cx="170.6" cy="267.4" r="1.7"/><circle cx="164.2" cy="275.1" r="1.7"/><circle cx="157.8" cy="267.4" r="1.7"/><circle cx="151.3" cy="259.7" r="1.7"/><circle cx="151.3" cy="244.3" r="1.7"/><circle cx="157.8" cy="236.6" r="1.7"/><circle cx="181.4" cy="252.0" r="1.7"/><circle cx="147.0" cy="252.0" r="1.7"/><circle cx="164.2" cy="252.0" r="1.7"/></g><path d="M194.300 100V300" stroke="#0c1733" stroke-width="1.400"/><circle cx="182" cy="220" r="3.200" fill="#d9a441"/><circle cx="182" cy="227" r="5.200" fill="none" stroke="#d9a441" stroke-width="2.200"/></g></g></g></g>
+<use href="#fen1" transform="translate(244 0)"/><rect x="104" y="300" width="182" height="7" fill="#f4f7fc"/><path class="flaque" d="M133 307H257L292 326H98Z" fill="#ffd07a"/></svg></template>
 <script>
 /* Les façades : m mur, o côté à l'ombre, v vitre, p porte. */
 const arche=(c,x,y,w,h)=>`<path fill="var(--${c})" d="M${x} ${y+h}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+h}z"/>`;
@@ -997,47 +1017,209 @@ window.COCKPIT_LOCAL=true;
 (()=>{
  const mem=new Map(),ecoutes=new Set(),alea=()=>Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>(b%36).toString(36)).join(''),copie=o=>JSON.parse(JSON.stringify(o));
  const fini=tx=>new Promise((ok,ko)=>{tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>ko(tx.error)}),rend=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
- const BASE='sofai',SECOURS='sofai-lignes';let bd=null,canal=null,secours=false;const demo=window.COCKPIT_DEMO,sacs=new Map(); // la démo vit en mémoire : elle ne lit rien et n'écrit rien sur l'appareil
- if(!demo)try{canal=new BroadcastChannel(BASE);canal.onmessage=async e=>{const p=e.data;if(p==='*')return location.reload();if(!bd)return;const v=await rend(bd.transaction('lignes').objectStore('lignes').get(p));v===undefined?mem.delete(p):mem.set(p,v);prevenir()}}catch{}
+ const BASE='sofai',SECOURS='sofai-lignes';let bd=null,canal=null,secours=false,muette=false;const demo=window.COCKPIT_DEMO,sacs=new Map(); // la démo vit en mémoire : elle ne lit rien et n'écrit rien sur l'appareil
+ if(!demo)try{canal=new BroadcastChannel(BASE);canal.onmessage=async e=>{const p=e.data;if(p==='*')return location.reload();if(!bd)return;const v=await avec(b=>rend(b.transaction('lignes').objectStore('lignes').get(p)));v===undefined?mem.delete(p):mem.set(p,v);prevenir()}}catch{}
  const prevenir=()=>ecoutes.forEach(f=>f());
  const lsGarde=()=>localStorage.setItem(SECOURS,JSON.stringify([...mem]));
+ /* Ouvrir la base. Un iPhone peut la refuser un instant, ou la couper pendant que l'appli dort : on réessaie, et « avec » la rouvre une fois avant de dire non */
+ const ouvre1=()=>new Promise((ok,ko)=>{const r=indexedDB.open(BASE,1);r.onupgradeneeded=()=>{r.result.createObjectStore('lignes');r.result.createObjectStore('fichiers')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko('bloque');setTimeout(()=>ko('lent'),6000)});
+ const ouvreBase=async()=>{for(const ms of [300,1200])try{return await ouvre1()}catch{await new Promise(r=>setTimeout(r,ms))}return ouvre1()};
+ let enCours=null;const avec=async f=>{const b=bd;try{return await f(b)}catch{if(bd===b)await (enCours??=ouvre1().then(n=>{try{b.close()}catch{}bd=n}).finally(()=>{enCours=null}));return f(bd)}};
+ const note=k=>{try{return localStorage.getItem(k)}catch{return null}},lsLignes=()=>{try{return JSON.parse(note(SECOURS)||'[]')}catch{return []}},vraies=l=>l.filter(([p])=>!/^(_|reglages)\//.test(p));
+ /* « sofai-base » : la base a marché ici, et il y a quelque chose dedans */
+ const marque=()=>{if(bd&&!note('sofai-base')&&vraies([...mem]).length)try{localStorage.setItem('sofai-base','1')}catch{}};
  async function charger(){
   if(demo){for(const [k,v] of Object.entries(demo()))mem.set(k,v);return true}
-  try{bd=await new Promise((ok,ko)=>{const r=indexedDB.open(BASE,1);r.onupgradeneeded=()=>{r.result.createObjectStore('lignes');r.result.createObjectStore('fichiers')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko('bloque');setTimeout(()=>ko('lent'),6000)});
-   const st=bd.transaction('lignes').objectStore('lignes'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>mem.set(x,v[i]));navigator.storage?.persist?.().catch(()=>{})}
-  catch(e){bd=null;secours=true;for(const [k,v] of JSON.parse(localStorage.getItem(SECOURS)||'[]'))mem.set(k,v);lsGarde()}
+  muette=false;try{bd=await ouvreBase();
+   const st=bd.transaction('lignes').objectStore('lignes'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>mem.set(x,v[i]));navigator.storage?.persist?.().catch(()=>{});marque()}
+  catch(e){bd=null;mem.clear();
+   /* La base a déjà marché ici : la vie rangée est dedans, on ne fait pas semblant d'être neuve. Le rangement de secours ne sert qu'au téléphone où elle n'a jamais marché */
+   if(note('sofai-base')||note('sofai-vu')&&!vraies(lsLignes()).length){muette=true;throw e}
+   secours=true;for(const [k,v] of lsLignes())mem.set(k,v);lsGarde()}
+  /* Ce qu'on avait noté un jour où la base n'avait pas répondu : ça rentre, sans rien remplacer */
+  if(bd&&note(SECOURS)){const l=lsLignes().filter(([p])=>!mem.has(p));if(l.length)await poser(l);localStorage.removeItem(SECOURS)}
   if(!mem.has('_/ouvert')){const d=JSON.parse(document.getElementById('depart')?.textContent||'{}');await poser([...Object.entries(d),['_/ouvert',{le:new Date().toISOString().slice(0,10)}]])}
-  menage();return true;
+  menage().catch(()=>{});return true;
  }
  async function poser(l){ // plusieurs lignes d'un coup ; null efface
   const anc=l.map(([p])=>[p,mem.get(p)]);for(const [p,v] of l)v===null?mem.delete(p):mem.set(p,copie(v));prevenir();
   if(demo)return;
-  try{if(secours)lsGarde();else{const tx=bd.transaction('lignes','readwrite'),st=tx.objectStore('lignes');for(const [p,v] of l)v===null?st.delete(p):st.put(copie(v),p);await fini(tx)}for(const [p] of l)canal?.postMessage(p)}
+  try{if(secours)lsGarde();else await avec(b=>{const tx=b.transaction('lignes','readwrite'),st=tx.objectStore('lignes');for(const [p,v] of l)v===null?st.delete(p):st.put(copie(v),p);return fini(tx)});marque();for(const [p] of l)canal?.postMessage(p)}
   catch(e){for(const [p,v] of anc)v===undefined?mem.delete(p):mem.set(p,v);prevenir();throw {code:'unavailable',message:String(e)}}
  }
  async function menage(){if(!bd)return;const vus=new Set([...mem.values()].map(v=>v.fichier).filter(Boolean)),k=await rend(bd.transaction('fichiers').objectStore('fichiers').getAllKeys()),m=k.filter(x=>!vus.has(x));if(m.length){const tx=bd.transaction('fichiers','readwrite');m.forEach(x=>tx.objectStore('fichiers').delete(x));await fini(tx)}}
  const vue=p=>({id:p.split('/').pop(),exists:mem.has(p),data:()=>mem.has(p)?copie(mem.get(p)):undefined,metadata:{fromCache:false,hasPendingWrites:false}});
  const ecoute=f=>{ecoutes.add(f);setTimeout(f,0);return ()=>ecoutes.delete(f)};
  const doc=p=>({id:p.split('/').pop(),path:p,get:async()=>vue(p),set:v=>poser([[p,v]]),delete:()=>poser([[p,null]]),onSnapshot:f=>ecoute(()=>f(vue(p)))});
- const db={doc,collection:c=>({path:c,doc:i=>doc(c+'/'+(i||alea())),onSnapshot:f=>ecoute(()=>{const docs=[...mem.keys()].filter(k=>k.startsWith(c+'/')).sort().map(vue);f({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})})})};
+ const db={doc,lot:poser,collection:c=>({path:c,doc:i=>doc(c+'/'+(i||alea())),onSnapshot:f=>ecoute(()=>{const docs=[...mem.keys()].filter(k=>k.startsWith(c+'/')).sort().map(vue);f({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})})})};
  // la lecture du fichier se fait avant d'ouvrir la transaction, sinon elle se ferme toute seule
- const assets={upload:async b=>{const data=await b.arrayBuffer(),i=alea();if(demo){sacs.set(i,new Blob([data],{type:b.type}));return {id:i,contentType:b.type,sizeBytes:b.size}}const tx=bd.transaction('fichiers','readwrite');tx.objectStore('fichiers').put({type:b.type,data},i);await fini(tx);return {id:i,contentType:b.type,sizeBytes:b.size}}};
+ const assets={upload:async b=>{const data=await b.arrayBuffer(),i=alea();if(demo){sacs.set(i,new Blob([data],{type:b.type}));return {id:i,contentType:b.type,sizeBytes:b.size}}await avec(x=>{const tx=x.transaction('fichiers','readwrite');tx.objectStore('fichiers').put({type:b.type,data},i);return fini(tx)});return {id:i,contentType:b.type,sizeBytes:b.size}}};
  const downloads={async save({filename,data}){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
  const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},deB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
- let pret=null;
+ let pret=null;const entre=()=>pret??=charger().catch(e=>{pret=null;throw e});
  window.claude={
-  use:async n=>{try{await (pret??=charger())}catch{return null}return {db,assets:bd||demo?assets:null,downloads}[n]??null},
-  async fichier(i){if(demo)return sacs.get(i)||null;const f=bd&&await rend(bd.transaction('fichiers').objectStore('fichiers').get(i));return f?new Blob([f.data],{type:f.type}):null},
-  async copie(){const fichiers={};if(bd){const st=bd.transaction('fichiers').objectStore('fichiers'),[k,v]=await Promise.all([rend(st.getAllKeys()),rend(st.getAll())]);k.forEach((x,i)=>fichiers[x]={type:v[i].type,b64:b64(v[i].data)})}return JSON.stringify({cockpit:1,date:new Date().toISOString(),lignes:Object.fromEntries(mem),fichiers})},
+  /* La base a déjà servi, et ne s'ouvre pas aujourd'hui : rien n'est perdu, et l'appli le dit */
+  muette:()=>muette,
+  use:async n=>{try{await entre()}catch{return null}return {db,assets:bd||demo?assets:null,downloads}[n]??null},
+  async fichier(i){if(demo)return sacs.get(i)||null;const f=bd&&await avec(b=>rend(b.transaction('fichiers').objectStore('fichiers').get(i)));return f?new Blob([f.data],{type:f.type}):null},
+  async copie(){const fichiers={};if(bd){const [k,v]=await avec(b=>{const st=b.transaction('fichiers').objectStore('fichiers');return Promise.all([rend(st.getAllKeys()),rend(st.getAll())])});k.forEach((x,i)=>fichiers[x]={type:v[i].type,b64:b64(v[i].data)})}return JSON.stringify({cockpit:1,date:new Date().toISOString(),lignes:Object.fromEntries(mem),fichiers})},
   async recharge(o){if(![1,2,3].includes(o?.cockpit)||!o.lignes||typeof o.lignes!=='object')throw 'pas une copie';
    if(demo)throw 'demo';const F=Object.entries(o.fichiers||{}).map(([i,x])=>[i,{type:x.type,data:deB64(x.b64)}]); // tout est décodé avant d'ouvrir la base : une copie abîmée est refusée sans rien effacer
-   if(bd){const tx=bd.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers');l.clear();f.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const [i,x] of F)f.put(x,i);await fini(tx)}
+   if(bd)await avec(b=>{const tx=b.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers');l.clear();f.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const [i,x] of F)f.put(x,i);return fini(tx)});
    mem.clear();for(const [p,v] of Object.entries(o.lignes))mem.set(p,v);if(secours)lsGarde();prevenir();canal?.postMessage('*')},
   /* Y a-t-il déjà quelque chose de rangé ? Le tunnel d'accueil le demande avant de s'ouvrir */
-  async plein(){try{await (pret??=charger())}catch{return false}return [...mem.keys()].some(k=>!/^(_|reglages)\//.test(k))},
+  async plein(){try{await entre()}catch{return false}return [...mem.keys()].some(k=>!/^(_|reglages)\//.test(k))},
   /* Tout effacer : les lignes et les fichiers de SofAI sur cet appareil, rien d'autre */
-  async efface(){if(demo)throw 'demo';await (pret??=charger());if(bd){const tx=bd.transaction(['lignes','fichiers'],'readwrite');tx.objectStore('lignes').clear();tx.objectStore('fichiers').clear();await fini(tx)}mem.clear();if(secours)lsGarde();prevenir();canal?.postMessage('*')}
+  async efface(){if(demo)throw 'demo';await entre();if(bd)await avec(b=>{const tx=b.transaction(['lignes','fichiers'],'readwrite');tx.objectStore('lignes').clear();tx.objectStore('fichiers').clear();return fini(tx)});mem.clear();if(secours)lsGarde();prevenir();canal?.postMessage('*')}
  };
+})();
+</script>
+<script>
+/* Le coffre : ce qui rend une copie de secours illisible. Commun à l'appli et au tunnel d'accueil, sans jamais toucher à l'écran.
+   Six mots tirés par le téléphone donnent une clé, et la clé ferme la copie. Tout se passe dans la page, avec ce que le téléphone sait déjà faire (crypto.subtle).
+
+   Le chemin : six mots -> PBKDF2 (600 000 tours, un sel par tirage) -> la clé maîtresse -> HKDF (un grain par copie) -> AES-GCM.
+   Six mots parmi 2 048, c'est 66 bits de hasard ; les 600 000 tours ralentissent chaque essai de qui voudrait les deviner.
+   Le téléphone garde la clé maîtresse, pour fermer les copies suivantes sans redemander les mots. Elle ne part jamais dans une copie.
+   Les six mots sont gardés fermés par cette même clé, pour la question des trois mois : ils ne se lisent pas au passage, mais qui sait fouiller ce téléphone les retrouverait, avec le reste.
+   Ce rangement est une base à part, « sofai-cle » : si la grande base changeait de version, une SofAI d'avant ne saurait plus l'ouvrir.
+
+   La liste ne change plus : un mot retiré, et le papier de quelqu'un ne se relirait plus. Elle part de la liste française BIP39 (licence MIT), sans les mots durs ou rares,
+   et deux mots y sont toujours à deux fautes l'un de l'autre, accents mis à part. */
+const Coffre=(()=>{
+const MOTS=`abaisser abandon abeille abolir aborder aboutir aboyer abreuver abricot abriter abrupt absence absolu absurde abusif académie acajou acarien accabler accepter acclamer accolade accroche accuser achat acheter acier
+acompte acquérir acteur actif actuel adepte adéquat adhésif adjectif admettre admirer adopter adorer adoucir adresse adroit adulte adverbe aérer aéronef affaire affecter affiche agacer agencer agile agiter agneau agrafer
+agréable agrume aider aiguille ailier aimable aisance ajouter ajuster alarmer alchimie alerte algèbre algue aliment alléger alliage allouer allumer alourdir alpaga altesse alvéole amateur ambigu ambre aménager amidon
+amiral amorcer amour amovible amphibie ampleur amusant analyse ananas anarchie anatomie anchois ancien anéantir angle anguleux animal annexer annonce annuel anodin anomalie anonyme anormal antenne antidote anxieux
+apaiser apéritif aplanir apologie appareil appeler apporter appuyer aquarium aqueduc arbitre arbuste archet ardeur ardoise argent arlequin armature armement armoire armure arpenter arracher arriver arroser artériel
+artichaut article artisan aspect asphalte aspirer assaut assiette associer assurer asticot astre astuce atelier atome atroce attaque attentif attirer attraper aubaine auberge aubergine audace audible augurer aurore
+automne autruche avaler avancer avarice avenir averse aveugle aviateur avide avion aviser avoine avouer avril axial axiome badge bagage baguette baignade balai balancer balcon baleine balisage ballerine bambin bambou
+banane bancaire bandage banlieue bannière banquier barbier baril baron barque barrage barrière basilic bassin bastion bataille bateau batterie bavarder belette bélier belote bénéfice berceau berger berline bermuda besace
+besogne bétail beurre biberon bicycle bidule bijou bilan bilingue billard binaire biologie biotype biscuit bison bitume bizarre blague blanchir blessant blinder blond bloquer blouson bobard bobine bocal boire boiser
+bolide bonbon bondir bonheur bonhomme bonifier bonnet bonus bordure borne botte bouchon boucle bouée boueux bougie boulanger boulon bouquin bourdon bourse boussole boutique boxeur bracelet branche brasier brave brebis
+brèche breuvage bricoler brigade brillant brioche brique brochure broder bronzer brouette brousse broyeur brume brusque brutal bruyant buffle buisson bulletin bureau burin bustier butiner butoir buvable buvette cabanon
+cabas cabine cacao cachette cactus cadeau cadre caféine caillou caisson calculer calepin calibre calmer calomnie calvaire camarade caméra camion campagne canal canapé caneton cannelle canon cantine canular capable
+caporal caprice capsule capter capuche carabine carafe caramel caravane carbone caresser caribou carnaval carotte carreau carrelage cartable carton cascade casier casque casserole cassure causer caution cavalier caverne
+caviar cédille ceinture céleste cellule cendrier censurer central cercle céréale cérébral cerise cerisier cerveau cesser chagrin chaise chalet chaleur chambre chance chapeau chapitre charbon chasseur châtaigne chaton
+chaussette chausson chavirer cheminée chemise chêne chenille chéquier chercher cheval chèvre chien chiffre chignon chimère chiot chocolat choisir chorale chose chouette chrome chute ciboule cigare cigogne cimenter cinéma
+cintrer cirage circuler cirque ciseaux citerne citoyen citron citrouille civil clairière clairon clameur claquer classe clavier client cligner climat cloche clonage cloporte cobalt cocasse cochon cocotier cocotte coder
+codifier coffre cogner cohésion coiffer coincer colère colibri collier colline colmater colombe colonel coloriage combat comédie commande compact compote comptoir concert concombre conduire confier confiture congeler
+consonne contact convexe copain copie coquille corail corbeau cordage cornet corniche corpus correct cortège cosmique costume coton coude coupure courage courgette couscous cousin couteau couvrir coyote crabe crainte
+cravate crayon créature créditer crémeux creuser crevette crier cristal critère crocodile croire croissant croquer crucial crypter cubique cueillir cuillère cuisine cuivre culminer cultiver cumuler curseur cycle cygne
+cylindre cyprès daigner damier danger danseur datte dattier dauphin débattre débiter déborder débrider débutant décaler décembre déchirer décider déclarer décorer décrire dédale déductif déesse défensif défiler dégager
+dégivrer dégrafer déjeuner délice déloger demander demeurer démolir dénicher dénouer dentelle dentifrice départ dépenser déplacer déposer déranger dérober descente désert désigner désobéir dessiner détacher devancer
+devenir deviner devoir dialogue diamant dicter différer digérer digital digne diluer dimanche diminuer dinosaure dioxyde directif diriger discuter disposer dissiper distance divertir diviser docile docteur doigt domaine
+domicile domino dompter donateur donjon donner dortoir dorure dosage doseur dossier dotation douanier double douceur douter doyen dragon drapeau draper dresser droiture durable durcir dynastie éblouir écarter échalote
+écharpe échelle éclairer éclipse éclore écluse école économie écorce écouter écraser écrémer écrivain écrou écume écureuil édifier édredon éduquer effacer effectif effort effusion égaliser égarer éjecter élaborer élargir
+élastique électron élégant éléphant élève éloge élucider emballer embellir embryon émeraude émission emmener émotion émouvoir empereur employer emporter emprise émulsion encadrer enchère enclave encoche endiguer endosser
+endroit enduire énergie enfance enfermer enfouir engager engin englober énigme enjamber enjeu enlever ennuyeux enrichir enseigne entasser entendre entier entonnoir entourer entraver envahir enviable envoyer enzyme éolien
+épaissir épargne épatant épaule épicerie épidémie épier épilogue épinard épine épisode épitaphe époque épreuve éprouver épuisant équerre équipe érosion erreur éruption escabeau escalier escargot espadon espèce espiègle
+espoir esprit esquiver essayer essence essieu essorer estime estomac estrade estragon étagère étaler étanche étatique éteindre étendoir éternel éthique étirer étoffer étoile étonnant étourdir étrange étroit étude
+euphorie évaluer évasion éventail évidence éviter évoquer exact exagérer exaucer exceller excitant exclusif excuse exécuter exemple exercer exigence exiler exister exotique expédier explorer exposer exprimer exquis
+extensif extraire fable fabuleux facette facile facture faiblir faisan falafel falaise fameux famille fanfare fantôme farandole farceur farfelu farine farouche fasciner fatal fatigue faucon fauteuil fautif fauvette
+faveur favori fédérer félin femme fendoir fenêtre fenouil fermer féroce ferveur festival feuille feutre février ficeler fictif fidèle figuier figure filature filetage filière filleul filmer filou filtrer financer finir
+fiole firme fissure fixer flairer flamme flasque flatteur fléau flèche fléchette fleur fleuve flexion flocon flore fluctuer fluide flûte fluvial folie fonderie fontaine forcer forgeron formuler fortune fossile foudre
+fougère fouiller foulard fourmi fragile fraise framboise franchir frapper frégate freiner frelon frémir frère friable friandise friction frisson frivole froid fromage frontal frotter fruit fugitif fuite fureur furieux
+furtif fusion futur gagner galaxie galerie galette gambader garage garantir gardien garnir garrigue gaufre gazelle gazon géant gélatine gendarme général génie genou gentil géologie géomètre géranium germe gestuel geyser
+gibier gicler gilet girafe girofle givre glace glaçon glaive glisser globe gloire glorieux goéland golfeur gomme gondole gonfler gorge gorille goudron gouffre goulot goupille gourde gourmand goutte graduel graffiti
+graine grand grappin gratuit gravir grelot grenade grenat grenier griller grillon grimper grogner gronder groseille grotte groupe grutier gruyère guépard guide guimauve guirlande guitare gymnaste habitude hachoir halte
+hamac hameau hangar hanneton haricot harissa harmonie harpon hasard hélium herbe hérisson hermine héron hésiter heureux hiberner hibou hilarant histoire hiver homard hommage homogène honneur honorer horizon horloge
+hormone houleux housse hublot huileux humain humble humide humour hurler hygiène hymne idylle ignorer iguane illusion image imbiber imiter immense immobile immuable impact impérial implorer imposer imprimer incarner
+incendie incident incliner incolore indexer indice inédit inexact informer infusion ingérer injecter innocent inonder inscrire insecte insigne insolite inspirer instinct intact intense intime intrigue intuitif inutile
+invasion inventer inviter invoquer ironique irriter isoler ivoire ivresse jacinthe jaguar jaillir jambe janvier jardin jasmin jauger jaune javelot jetable jeton jeudi jeunesse joindre jongler jonquille joueur journal
+jovial joyau joyeux jubiler judoka jugement junior jupon juriste justice juteux juvénile kangourou kayak kimono kiosque label labourer lacet lactose lagune laine laisser laitier laitue lambeau lamelle lampe lampion
+lanceur langage lanière lanterne lapin largeur larme laurier lavabo lavande lavoir lecture légal léger légume lentille lessive lettre levier lexique lézard libérer librairie libre licence licorne liège lièvre ligature
+ligoter ligue lilas limer limite limonade limpide lingot lionceau liquide lisière lister litige littoral livreur logique lointain loisir lombric loterie louer lourd loutre louve loyal lucarne lucide luciole lueur luisant
+lumière lunaire lundi lunette lutter luxueux machine madeleine magasin magenta magique maigre maillon maintien mairie maison majorer malaxer malice mallette mammouth mandater mandoline maniable manquant manteau manuel
+maquette marathon marbre marchand mardi marelle marinade maritime marjolaine marmite marqueur marron marteler mascotte massif matériel matière maudire maussade mauve maximal méchant médaille médecin méditer méduse
+meilleur mélange mélodie membre mémoire menacer mener menhir mensonge menthe mentor mercredi mérite merle messager mesure métal météore méthode métier meuble miauler microbe miette mignon migrer milieu million mimique
+mimosa mince minéral minimal minute miracle miroiter mixte mobile moderne moelleux moineau mondial moniteur monnaie monotone montagne monument moqueur morceau mortier moteur motif mouche mouette moufle moulin mousson
+moustache moutarde mouton mouvant muguet multiple muraille murène murmure muscle muséum musicien mutation muter mutuel myriade myrtille mystère mythique nageur nappe narrer natation nation nature nautique navire nectar
+nectarine néfaste négation négliger négocier neige nerveux nettoyer neurone neveu niche nickel niveau noble nocturne noirceur noisetier noisette nomade nombreux nommer notable notifier notoire nougat nourrir nouveau
+novembre novice nuage nuancer numéro nuque nutritif oasis obéir objectif obliger observer obstacle obtenir occasion occuper océan octobre oculaire odeur odorant offenser officier offrir ogive oiseau oisillon olivier
+ombrage ombrelle omelette omettre onctueux onduler onéreux opale opaque opérer opinion opportun opter optique orageux orange orbite orchidée ordonner oreille organe orgueil ornement orque ortie osciller osmose ouragan
+ourson outil ouvrage ovation oxyde oxygène ozone paisible palace palmarès palmeraie palmier palourde palper panache panda pangolin paniquer panneau panorama pantalon papaye papier papoter papyrus paradoxe parapluie
+parasol parcelle parfumer parler parole parrain parsemer partager parure parvenir passion pastèque paternel patience patron pâturage pavillon payer paysage peigne peintre pelage pélican pelle pelouse peluche pendule
+pénétrer pénible pensif pépite perdrix perforer période permuter perplexe persil perte peser pétale petit pétrir peuple pharaon phoque photon phrase physique piano pièce pierre pieuvre pigeon pilote pinceau pipette
+piquer pirogue piscine pistache piston pivoine pivoter pixel pizza placard plafond plaisir planche planer plaque plastron plateau pleurer pliage plomb plonger pluie plumage plumeau pochette pochoir poésie poète pointe
+poirier poisson poivre poivron polaire policier pollen polochon polygone pommade pompier ponctuel poney portail portique position posséder posture potager poteau potion pouce poulain poumon poupée pourpre poussin pouvoir
+prairie pratique précieux prédire préfixe prélude prénom présence prétexte prévoir primitif prince prison priver problème procéder prodige profond progrès proie projeter prologue promener propre prospère protéger
+prouesse proverbe prudence pruneau public puceron puiser puits pulpe punaise pupille pupitre purifier puzzle pyramide quenelle question quiétude quitter racine raconter radieux radis ragondin raideur raisin ralentir
+rallonge ramadan ramasser rapide rasage ratisser ravager ravin ravioli rayonner réagir réaliser réanimer recevoir réciter réclamer récolter recruter reculer recycler rédiger redouter refaire réflexe réformer refrain
+refuge région réglage réglisse régulier rejeter rejouer relatif relever relief remarque remède remise remonter remplir remuer renard renfort renifler renoncer rentrer renvoi replier reporter reprise reptile requin
+réserve résineux résoudre respect rester résultat rétablir retenir retomber retracer réunion réussir revanche réveil revivre révolte richesse ricotta rideau rieur rigide rigoler rincer riposter risible risque rituel
+rivage rival rivière robinet rocher rocheux romance romarin rompre ronce rondelle rondin rosace roseau rosier rotatif rotin rotor rotule rouge rouille rouleau routine royaume ruban rubis ruche ruelle rugueux ruiner
+ruisseau ruser rustique rythme sabler saboter sabre sacoche safari safran sagesse saisir salade salive salon salopette saluer samedi samovar sanction sanglier sardine saturer sauge saumon sauter sauvage savant savonner
+scalpel scandale scarabée scénario sceptre schéma science score scrutin sculpter séance sécher secouer séduire seigneur séjour sélectif semaine sembler semoule sénateur sensible sentence séparer séquence serein sergent
+sérieux serpentin serrure service serviette sésame sévir sidéral siècle siéger siffler sigle signal silence silicium simple sincère siphon sirop situer skier social socle sodium soigneux soldat soleil solitude soluble
+sombre sommeil somnoler sonde songeur sonnette sonore sorbet sorcier sortir sosie soucieux soucoupe soudure souffle soulever soupape source soutirer souvenir spacieux spaghetti spatial spécial sphère spiral stable
+station stimulus strict studieux stupeur styliste sublime subtil subvenir succès sucre suggérer suiveur superbe supplier surface suricate surmener surprise sursaut survie suspect syllabe symbole symétrie syntaxe système
+tabac tablier tabouret tactile tailler talent talisman talonner tambour tamiser tangible tapis taquiner tarder tarif tartelette tartine tasse tatami tatouage taupe taureau taxer témoin temporel tenaille tendre teneur
+tenir terminer terne terrasse texte théâtre théière thème théorie tibia tiède timide tipi tirelire tiroir tissu titane titre tituber toboggan tolérant tomate tonique tonneau torche tordre tornade torrent torse tortue
+totem toucher toupie tournage tournesol traction trafic train traîneau trampoline trancher travail trèfle tremper trésor treuil triage tribunal tricoter trilogie triomphe tripler trombone trompette tronc tropical
+trottoir troupeau tuile tulipe tunnel turban turbine tuteur tutoyer tuyau tympan typhon typique ultime ultrason unanime unifier union unique unitaire univers uranium urbain usage usine usuel usure utopie vaccin vagabond
+vague vaillant vaincre vaisseau valable valise vallée vallon valve vampire vanille vannier vapeur varier vaste vedette végétal véhicule veinard vendredi vénérer ventouse véranda verdure vernir verrou verser vertu
+verveine vestiaire veston vétéran viaduc viande victoire vidange vidéo vignette vigueur vilain village vinaigre violette violon vipère virement virtuose visage viseur vision visqueux visuel vital vitesse vitrail vitrine
+vivace vocation voguer voile voilier voisin voiture volaille volcan volet voltiger volume vorace voter vouloir voyage voyelle wagon yacht zèbre zénith zeste zigzag zoologie`.split(/\s+/);
+const TOURS=600000,demo=window.COCKPIT_DEMO,enc=new TextEncoder(),hasard=n=>crypto.getRandomValues(new Uint8Array(n));
+const plat=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),CONNUS=new Map(MOTS.map(m=>[plat(m),m]));
+const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},de64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<u.length;i++)u[i]=t.charCodeAt(i);return u};
+const possible=()=>!!globalThis.crypto?.subtle;
+/* 2 048 tombe juste dans deux octets : chaque mot a exactement la même chance */
+function tire(n=6){const L=[];while(L.length<n){const [a,b]=hasard(2),m=MOTS[(a<<8|b)&2047];if(!L.includes(m))L.push(m)}return L}
+/* Ce qu'on relit d'un papier : les accents, les majuscules, les numéros et les virgules ne comptent pas */
+const lis=t=>(plat(t).match(/[a-z]+/g)||[]),connu=m=>CONNUS.get(plat(m));
+function proche(m){const ecart=(a,b)=>{let L=[...b].map((_,i)=>i+1);L.unshift(0);for(let i=1;i<=a.length;i++){let d=L[0];L[0]=i;for(let j=1;j<=b.length;j++){const x=L[j];L[j]=Math.min(x+1,L[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=x}}return L[b.length]};
+ m=plat(m);let r='',k=3;for(const [p,x] of CONNUS)if(Math.abs(p.length-m.length)<k){const e=ecart(m,p);if(e<k){k=e;r=x}}return r}
+async function maitre(mots,sel,tours){const k=await crypto.subtle.importKey('raw',enc.encode(mots.map(plat).join(' ')),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:sel,iterations:tours},k,256))}
+async function cle(m,grain,pour){const k=await crypto.subtle.importKey('raw',m,'HKDF',false,['deriveKey']);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:grain,info:enc.encode('sofai '+pour)},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const entete=o=>enc.encode(JSON.stringify([o.v,o.date,o.tours,o.sel,o.grain])); // lisible dans le fichier, mais scellé avec lui : on ne peut pas le changer sans que ça se voie
+
+/* ---- Où la clé est gardée. La démo la garde en mémoire : elle n'écrit rien sur l'appareil ---- */
+let bd=null,vive=null;const MARQUE='sofai-coffre';
+const base=()=>bd??=new Promise((ok,ko)=>{const r=indexedDB.open('sofai-cle',1);r.onupgradeneeded=()=>r.result.createObjectStore('cle');r.onsuccess=()=>{r.result.onclose=()=>{bd=null};ok(r.result)};r.onerror=()=>ko(r.error);r.onblocked=()=>ko('bloque');setTimeout(()=>ko('lent'),6000)}).catch(e=>{bd=null;throw e});
+const passe=async(sens,f)=>{const tx=(await base()).transaction('cle',sens),r=f(tx.objectStore('cle'));return new Promise((ok,ko)=>{tx.oncomplete=()=>ok(r.result);tx.onerror=tx.onabort=()=>ko(tx.error)})};
+/* Un iPhone peut couper la base pendant que l'appli dort : on la rouvre, et on réessaie une fois */
+const range=async(sens,f)=>{try{return await passe(sens,f)}catch{bd=null;return passe(sens,f)}};
+const marque=()=>{try{return localStorage.getItem(MARQUE)}catch{return null}};
+/* La marque d'abord : si le téléphone la refuse, la clé d'avant n'a pas bougé */
+const garde=async o=>{if(demo){vive=o;return}const neuve=!marque();localStorage.setItem(MARQUE,'1');try{await range('readwrite',s=>s.put(o,'cle'))}catch(e){if(neuve)localStorage.removeItem(MARQUE);throw e}};
+/* null : pas de coffre. « perdu » : la base a répondu, et la clé n'y est plus. « muet » : la base ne répond pas, la clé y est sans doute encore ; on ne refait pas ses mots pour ça.
+   Dans les deux cas on le dit, et on ne fait jamais une copie lisible en silence */
+async function etat(){if(demo)return vive;let o;try{o=await range('readonly',s=>s.get('cle'))}catch{return marque()?'muet':null}return o||(marque()?'perdu':null)}
+async function adopte({mots,sel,tours,maitre:m},jour){const ancien=await etat();if(ancien==='muet')throw 'muet';const grain=hasard(16),iv=hasard(12),d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await cle(m,grain,'mots'),enc.encode(mots.map(connu).join(' ')));
+ await garde({v:1,maitre:m,sel,tours,grain,iv,mots:new Uint8Array(d),le:jour,vu:jour});
+ try{const r=await etat();if(!r?.maitre||b64(r.maitre)!==b64(m)||(await lesMots(r)).join()!==mots.map(connu).join())throw 'pas gardé'}catch(e){await (ancien?.maitre?garde(ancien):oublie()).catch(()=>{});throw e}} // mal gardée : on remet ce qu'il y avait
+/* De nouveaux mots, un nouveau sel. Ils ne remplacent les anciens qu'une fois relus */
+async function pose(mots,jour){const sel=hasard(16);await adopte({mots,sel,tours:TOURS,maitre:await maitre(mots,sel,TOURS)},jour)}
+async function lesMots(o){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.iv},await cle(o.maitre,o.grain,'mots'),o.mots)).split(' ')}
+const vu=async jour=>{const o=await etat();if(o?.maitre)await garde({...o,vu:jour})};
+const oublie=async()=>{vive=null;if(demo)return;await range('readwrite',s=>s.delete('cle'));localStorage.removeItem(MARQUE)};
+/* Des copies lisibles, mais des mots qui restent : la porte en a besoin */
+const lisible=async oui=>{const o=await etat();if(o?.maitre)await garde({...o,lisible:oui?1:0})};
+/* Ces six mots-là sont-ils ceux de ce téléphone ? */
+async function bons(mots){const o=await etat();return !!o?.maitre&&b64(await maitre(mots,o.sel,o.tours))===b64(o.maitre)}
+/* ---- La porte : l'identité de la clé d'accès et le réglage, à côté de la clé des copies. Mêmes réponses : null, « perdu » (les six mots ouvrent encore), « muet » ---- */
+const MARQUEP='sofai-porte',marqueP=()=>{try{return localStorage.getItem(MARQUEP)}catch{return null}};
+async function porte(){if(demo)return null;let o;try{o=await range('readonly',s=>s.get('porte'))}catch{return marqueP()?'muet':null}
+ if(o)return o;if(!marqueP())return null;const k=await etat();if(k==='muet')return 'muet';if(k?.maitre)return 'perdu';localStorage.removeItem(MARQUEP);return null} // ni porte ni mots : plus rien ne pourrait ouvrir, on ne l'enferme pas dehors
+const posePorte=async o=>{if(!o){await range('readwrite',s=>s.delete('porte'));return localStorage.removeItem(MARQUEP)}await range('readwrite',s=>s.put(o,'porte'));localStorage.setItem(MARQUEP,'1')};
+const oublieTout=async()=>{vive=null;if(demo)return;await range('readwrite',s=>s.clear());for(const k of [MARQUE,MARQUEP])localStorage.removeItem(k)};
+
+/* ---- Fermer une copie, et la rouvrir ---- */
+const ferme1=o=>o?.sofai==='copie'&&o.v===1&&[o.sel,o.grain,o.iv,o.d].every(x=>typeof x==='string')&&o.tours>=100000&&o.tours<=5000000;
+async function ferme(texte,k){
+ const o={sofai:'copie',v:1,date:new Date().toISOString(),aide:'Une copie de secours de SofAI. Elle se recharge dans SofAI, avec les six mots.',tours:k.tours,sel:b64(k.sel),grain:b64(hasard(32)),iv:b64(hasard(12)),d:''},c=await cle(k.maitre,de64(o.grain),'copie');
+ o.d=b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:de64(o.iv),additionalData:entete(o)},c,enc.encode(texte)));
+ if((await rouvre(o,k.maitre))!==texte)throw 'illisible'; // une copie qui ne se rouvre pas ne sert à rien : on l'essaie avant de la donner
+ return JSON.stringify(o)}
+async function rouvre(o,m){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de64(o.iv),additionalData:entete(o)},await cle(m,de64(o.grain),'copie'),de64(o.d)))}
+/* Avec la clé de ce téléphone, si c'est la même : null sinon. Avec six mots : la copie, et de quoi garder ces mots sur un téléphone neuf */
+async function ouvreIci(o){const k=await etat();if(!k?.maitre||b64(k.sel)!==o.sel)return null;try{return JSON.parse(await rouvre(o,k.maitre))}catch{return null}}
+async function ouvreMots(o,mots){const sel=de64(o.sel),m=await maitre(mots,sel,o.tours);return {copie:JSON.parse(await rouvre(o,m)),cle:{mots,sel,tours:o.tours,maitre:m}}}
+/* Ce qu'il y a à corriger dans six mots recopiés, ou rien */
+function corrige(t){const L=lis(t),x=L.find(m=>!connu(m));if(x){const p=proche(x);return `«\u00a0${x}\u00a0» n’est pas dans la liste.${p?` C’est peut-être «\u00a0${p}\u00a0».`:' Regarde ton papier.'}`}return L.length===6?'':L.length<6?`Il en faut six, dans l’ordre. J’en vois ${L.length||'zéro'}.`:`Il en faut six. J’en vois ${L.length}.`}
+return {MOTS,TOURS,possible,tire,lis,connu,proche,corrige,etat,pose,adopte,lesMots,vu,oublie,oublieTout,lisible,bons,porte,posePorte,est:ferme1,ferme,ouvreIci,ouvreMots};
 })();
 </script>
 <script>
@@ -1354,14 +1536,17 @@ const croix='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 
 /* Enregistrer : l'affichage suit la base, qui rend tout de suite ce qu'on vient d'écrire */
 const id=()=>db?db.collection('taches').doc().id:'x';
 const copie=o=>JSON.parse(JSON.stringify(o)),avant=(c,i)=>{const x=S[COL[c]].find(o=>o.id===i);if(!x)return null;const {id:_,...r}=x;return copie(r)};
-const NON='Pas enregistré. Recommence ; si ça continue, vérifie la place libre sur l’appareil.';
+const NON='Pas enregistré. Recommence ; si ça continue, ferme l’appli et rouvre-la.',PLEIN='Pas enregistré : il n’y a plus de place sur ce téléphone.',NONF='Pas enregistré, mais ton texte est toujours là. Réessaie. Si ça continue, copie-le, puis ferme l’appli et rouvre-la.';
+/* Une feuille se ferme dans le même geste qu'elle enregistre. Si l'écriture rate, elle revient, avec ce qu'on avait tapé */
+let fermee={t:-1e4,f:null};
+function rate1(t0,e){const f=Math.abs(fermee.t-t0)<80?fermee.f:null,rend=()=>{f.fini=f.lit=0;ouvrir(f)};if(/quota/i.test(e?.message||'')){if(f&&!feuille.open)rend();return toast(PLEIN)}if(!f)return toast(NON);if(feuille.open)return toast('Pas enregistré.',[['Retrouver mon texte',rend]]);rend();toast(NONF)}
 async function ecrire(ops,texte,plus){
  if(!db)return toast('L’appli n’est pas encore ouverte. Rien n’a été enregistré.');
  ops=ops.filter(Boolean);const q=S.avec;if(q&&texte&&texte!==ANNULE){S.avec=null;const l=opsTache(q.tache,null,ops).filter(Boolean);if(l.length){ops=[...ops,...l];texte+=' La tâche est cochée.'}}
- const inverse=ops.map(([c,i])=>[c,i,avant(c,i)]);
- try{await Promise.all(ops.map(([c,i,d])=>d?db.collection(c).doc(i).set(d):db.collection(c).doc(i).delete()));
+ const inverse=ops.map(([c,i])=>[c,i,avant(c,i)]),t0=performance.now();
+ try{await db.lot(ops.map(([c,i,d])=>[c+'/'+i,d||null])); // tout ou rien
   if(texte){toast(texte,[...(plus?[plus]:[]),['Annuler',()=>ecrire(inverse,ANNULE)]]);if(texte!==ANNULE)noter(texte,ops,inverse)}return true}
- catch(e){toast(NON);return false}
+ catch(e){if(q)S.avec=null;rate1(t0,e);return false}
 }
 /* Les quinze derniers changements, pour revenir en arrière même le lendemain. On n'annule que si rien n'a rebougé depuis */
 const ANNULE='Annulé.',journal=()=>{try{return JSON.parse(lireL('journal','[]'))}catch{return []}};
@@ -1398,7 +1583,7 @@ function objectifDe(p){const l=S.comptes.filter(c=>c.projet===p.id),mis=l.length
 const DOMAINES={tunisie:'Tunisie',maison:'Maison',famille:'Famille',perso:'Perso'};
 const ICONES={calendrier:'M4 6.500h16V20.500H4zM4 10.500h16M8.500 3.500v4.500M15.500 3.500v4.500',mairie:'M3 9.500 12 4l9 5.500M3 9.500h18M5.500 9.500V18M10 9.500V18M14 9.500V18M18.500 9.500V18M3 20.500h18',telephone:'M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z',maison:'M4 21V10.500L12 4l8 6.500V21M9.500 21v-6h5v6M2.500 21h19',cle:'M12.500 8.500a4.500 4.500 0 1 1-9 0 4.500 4.500 0 0 1 9 0zM11.300 11.500l9.200 9M17 17.200l2.500-2.500M14 14.200l2-2',immeuble:'M5 21V3.500h10V21M15 9h4v12M3 21h18M8.500 7.500h3M8.500 11.500h3M8.500 15.500h3',facture:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5',papiers:'M6 3h8l5 5v13H6zM14 3v5h5M9.500 13h6M9.500 17h6',monnaie:'M2.500 6.500h19v11h-19zM12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM5.500 12h.8M17.700 12h.8',outils:'M4 20.500l9-9M10.500 5.500l8 8M8.500 7.500 13 3l8 8-4.500 4.500z',plante:'M12 21v-8M12 13c0-4.200-3-6.500-8.500-6.500C3.500 10.700 6.500 13 12 13zM12 15.500c0-3.700 2.600-5.700 8.500-5.700 0 4.200-3 5.700-8.500 5.700z',mallette:'M3 8h18v12H3zM9 8V4.500h6V8M3 13.500h18M12 12.500V15',ampoule:'M9.500 17.500h5M10 20.500h4M8.700 14.700a6 6 0 1 1 6.600 0c-.6.5-.8 1.300-.8 2.800h-5c0-1.500-.2-2.300-.8-2.800z',loupe:'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.300 15.300l5.200 5.200',famille:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.500 20c0-3.500 2.300-5.500 5.500-5.500s5.500 2 5.500 5.500M16.500 12a2.400 2.400 0 1 0 0-4.800M17 14.800c2.200.4 3.700 2.100 3.700 5.200',ecole:'M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.700v4.800c1.600 1.500 3.400 2 5.500 2s3.900-.5 5.500-2v-4.800M21.500 9.500v5',soleil:'M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400',appareil:'M8 2.500h8A1.500 1.500 0 0 1 17.500 4v16a1.500 1.500 0 0 1-1.500 1.500H8A1.500 1.500 0 0 1 6.500 20V4A1.500 1.500 0 0 1 8 2.500zM11 18.500h2',voiture:'M3 16.500v-4.300L5.500 6.500h13l2.500 5.700v4.300zM3 12.200h18M6 16.500V19M18 16.500V19M6.500 14.300h1M16.500 14.300h1',valise:'M4 8h16v12H4zM9 8V4.500h6V8M8.500 8v12M15.500 8v12',train:'M7 3.500h10a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.500a2 2 0 0 1 2-2zM5 10.500h14M8.500 14h.6M14.900 14h.6M8 17l-2 3.500M16 17l2 3.500',gateau:'M3.500 20.500h17M5 20.500V13h14v7.500M5 16.300c1.200 0 1.200 1.100 2.300 1.100s1.200-1.100 2.400-1.100 1.200 1.100 2.300 1.100 1.200-1.100 2.300-1.100 1.200 1.100 2.400 1.100S17.800 16.300 19 16.300M8.500 13v-3M12 13v-3M15.500 13v-3M8.500 6.800v.4M12 6.800v.4M15.500 6.800v.4',cadeau:'M4.500 11.500h15v9h-15zM3.500 7.500h17v4h-17zM12 7.500v13M12 7.500c-1.200-4-6-4.800-6-2 0 2 3 2 6 2zM12 7.500c1.200-4 6-4.800 6-2 0 2-3 2-6 2z',etoile:'M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z'};
 /* Les dessins qui ne servent qu'à l'appli, pas proposés pour un projet */
-const TRACES={eclair:'M13 3 5.500 13.500H11L10 21l8.500-11.500h-6z',flamme:'M12 21c-3.800 0-6.200-2.500-6.200-5.900C5.800 11 9.500 9.400 9.300 4.500c3 1.300 4.900 3.900 4.900 6.700.8-.5 1.200-1.400 1.200-2.500 1.800 1.700 2.800 4 2.800 6.400 0 3.400-2.400 5.900-6.200 5.900z',goutte:'M12 3.500c3.700 4.300 6.200 7.600 6.200 10.900a6.200 6.200 0 0 1-12.400 0c0-3.300 2.500-6.600 6.200-10.900z',jauge:'M4.600 18.500a9 9 0 1 1 14.800 0M12 14.500l4.300-5M12 14.500v.1',lune:'M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z',drapeau:'M5 21V4M5 5h13l-3 4 3 4H5',barres:'M3.500 20.500h17M6.500 17v-5M12 17V7.500M17.500 17V4.500',balance:'M12 4v16.500M7.500 20.500h9M4.500 7.500h15M5 7.500l-2.500 6a2.700 2.700 0 0 0 5 0zM19 7.500l-2.500 6a2.700 2.700 0 0 0 5 0z',bulle:'M4 5h16v11.500h-8.500L7 20.500v-4H4zM8 9h8M8 12.500h5',info:'M12 11v6M12 7.200v.1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'};
+const TRACES={porte:'M5.500 20.500v-9a6.500 6.500 0 0 1 13 0v9M3.500 20.500h17M12 5v15.500M9.500 13v2M14.500 13v2',eclair:'M13 3 5.500 13.500H11L10 21l8.500-11.500h-6z',flamme:'M12 21c-3.800 0-6.200-2.500-6.200-5.900C5.800 11 9.500 9.400 9.300 4.500c3 1.300 4.900 3.900 4.900 6.700.8-.5 1.200-1.400 1.200-2.500 1.800 1.700 2.800 4 2.800 6.400 0 3.400-2.400 5.900-6.200 5.900z',goutte:'M12 3.500c3.700 4.300 6.200 7.600 6.200 10.900a6.200 6.200 0 0 1-12.400 0c0-3.300 2.500-6.600 6.200-10.900z',jauge:'M4.600 18.500a9 9 0 1 1 14.800 0M12 14.500l4.300-5M12 14.500v.1',lune:'M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z',drapeau:'M5 21V4M5 5h13l-3 4 3 4H5',barres:'M3.500 20.500h17M6.500 17v-5M12 17V7.500M17.500 17V4.500',balance:'M12 4v16.500M7.500 20.500h9M4.500 7.500h15M5 7.500l-2.500 6a2.700 2.700 0 0 0 5 0zM19 7.500l-2.500 6a2.700 2.700 0 0 0 5 0z',bulle:'M4 5h16v11.500h-8.500L7 20.500v-4H4zM8 9h8M8 12.500h5',info:'M12 11v6M12 7.200v.1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'};
 const devine=p=>{const t=Vie.plat((p.nom||p.titre||'')+' '+(p.but||''));return [[/vacances|voyage|sejour|week-?end/,'famille','valise'],[/anniversaire|\bfete|mariage|bapteme/,'famille','gateau'],[/potager|jardin|plante|legume/,'maison','plante'],[/tunisi|loyer|locataire|\bbail\b|syndic|dinar/,'tunisie','cle'],[/maison|appartement|travaux|peinture|cuisine|ampoule/,'maison','maison'],[/ecole|bebe|creche|nounou|famille|enfant/,'famille','famille'],[/business|client|boite|activite|idee|vendre|appli|artisan/,'perso','mallette'],[/impot|banque|compte|argent|bon d'achat/,'perso','monnaie']].find(x=>x[0].test(t))||[0,'perso','etoile']};
 const domDe=p=>DOMAINES[p?.domaine]?p.domaine:devine(p||{})[1],icoDe=p=>ICONES[p?.icone]?p.icone:devine(p||{})[2];
 const dessinIco=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[k]||TRACES[k]||ICONES.etoile}"/></svg>`,pastille=(p,c='')=>`<i class="past ${c} d-${domDe(p)}">${dessinIco(icoDe(p))}</i>`;
@@ -1513,7 +1698,7 @@ function vueAccueil(){
  if(!n)S.une='';
  // la copie de secours et les règles d'impôt : ce qui s'use tout seul se rappelle tout seul
  const copie=cop>14||cop<0,regles=S.biens.length>0&&an>=2027&&j>=an+'-01-10'&&(S.reg.regles||0)<an,pt=S.reg.point,semaine=!(pt&&ecart(pt,j)<7&&!(jourDe(j).getDay()===0&&pt!==j)),bo=S.boite.length,pro=Vie.avenir(d,j)[0];
- const petits=[bo?['toutvoir',PLUS_BLOC,bo>1?`${bo} cartes à valider`:'Une carte à valider',bo>1?'Cinq minutes':'Une minute']:0,+j.slice(8)<=7&&S.reg.mois!==moisDuBilan()&&S.taches.some(t=>(t.fait||'').slice(0,7)===moisDuBilan())?['mois',ASTRE,`Ton mois ${de(nomMois(moisDuBilan()))}`,'Une minute']:0,semaine?['point',dessinIco('calendrier'),'Le point de la semaine','Cinq minutes']:0,copie?['sauver',DISQUE,'Faire une copie de secours',cop<0?'Jamais faite':`La dernière a ${cop} jours`]:0,regles?['regles',dessinIco('mairie'),`Revoir les règles d’impôt ${an}`,'Une fois par an']:0].filter(Boolean);
+ const petits=[bo?['toutvoir',PLUS_BLOC,bo>1?`${bo} cartes à valider`:'Une carte à valider',bo>1?'Cinq minutes':'Une minute']:0,+j.slice(8)<=7&&S.reg.mois!==moisDuBilan()&&S.taches.some(t=>(t.fait||'').slice(0,7)===moisDuBilan())?['mois',ASTRE,`Ton mois ${de(nomMois(moisDuBilan()))}`,'Une minute']:0,semaine?['point',dessinIco('calendrier'),'Le point de la semaine','Cinq minutes']:0,copie?['sauver',DISQUE,'Faire une copie de secours',cop<0?'Jamais faite':`La dernière a ${cop} jours`]:0,S.coffre==='perdu'?['secu',dessinIco('porte'),'Refaire tes six mots','Leur clé n’est plus là']:coffreOk()&&Math.abs(ecart(S.coffre.vu,j))>=90?['verifmots',dessinIco('porte'),'Vérifier tes six mots','Dix secondes']:0,regles?['regles',dessinIco('mairie'),`Revoir les règles d’impôt ${an}`,'Une fois par an']:0].filter(Boolean);
  const pa=S.papiers.filter(p=>p.fin&&p.fin<=plusJours(j,60)).length,fe=S.fetes.map(f=>({f,r:Vie.fete(f,j)})).filter(x=>x.r).sort((a,b)=>a.r.q<b.r.q?-1:1)[0],au=S.voitures.length;
  /* Une seule question à la fois : un jour ce qu'il manque, un jour ce qui n'a pas de date. S'il n'y a que l'une des deux, c'est elle */
  const m=manqueJour(),pair=Math.round(jourDe(j)/864e5)%2===0;let qj=am?'':m&&pair&&lireM().non!==j?blocManque(m):blocQuestion();if(!qj&&m)qj=blocManque(m); // « Plus tard » sur ce qu'il manque rend la question qui date : aucune des deux n'est jamais hors d'atteinte
@@ -2956,14 +3141,14 @@ function saisieInfos(){const l=[...S.infos].sort((a,b)=>Vie.plat(a.nom)<Vie.plat
  return `<form id="f" novalidate>${tetef('À retenir')}${l.length?`<ul class="liste">${l.map(x=>`<li><button type="button" class="corpsl" data-act="info" data-id="${esc(x.id)}"><b>${joli(x.nom)}</b><small>${x.valeur?`<span class="repd">${joli(x.valeur)}</span>`:''}${Lire.TOUS[x.sujet]?esc(Lire.TOUS[x.sujet]):''}</small></button></li>`).join('')}</ul>`:'<p class="gris">Un code, une taille, un numéro : ce qu’on cherche toujours au mauvais moment.</p>'}<div class="actions"><button type="button" class="btn plein" data-act="info">Ajouter</button></div></form>`}
 /* Tout effacer : deux touchers, et une copie proposée d'abord */
 function saisieEfface(f){const n=[S.taches,S.projets,S.papiers,S.tous,S.ech,S.biens,S.fetes,S.infos,S.mensuel,S.comptes,S.voitures,S.compteurs,S.litiges,S.boite].reduce((a,l)=>a+l.length,0);
- return `<form id="f" novalidate>${tetef('Tout effacer ?')}<p>${n?pl(n,'chose disparaît','choses disparaissent'):'Tes réglages disparaissent'} de ce téléphone, avec les photos et les PDF. Sans copie de secours, impossible de les retrouver.</p>${erreurP}<div class="actions tr"><button type="button" class="btn plein" data-act="sauver">Faire une copie d’abord</button><button type="button" class="btn" data-act="fermer">Garder</button><button type="button" class="btn" data-act="effacer"><span class="rose">${f.oui?'Oui, tout effacer':'Tout effacer'}</span></button></div></form>`}
+ return `<form id="f" novalidate>${tetef('Tout effacer ?')}<p>${n?pl(n,'chose disparaît','choses disparaissent'):'Tes réglages disparaissent'} de ce téléphone, avec les photos et les PDF. Sans copie de secours, impossible de les retrouver.${coffreOk()?' Garde le papier de tes six mots : il ouvre tes copies.':''}</p>${erreurP}<div class="actions tr"><button type="button" class="btn plein" data-act="sauver">Faire une copie d’abord</button><button type="button" class="btn" data-act="fermer">Garder</button><button type="button" class="btn" data-act="effacer"><span class="rose">${f.oui?'Oui, tout effacer':'Tout effacer'}</span></button></div></form>`}
 const DESSINH={infos:saisieInfos,efface:saisieEfface};
 const ACTH={
  info:t=>ouvrir(fiche('infos',S.infos.find(x=>x.id===t.dataset.id),t.dataset.id?{}:{v:{}})),infos:()=>ouvrir({genre:'infos',v:{}}),
  gestes:()=>{fermer();aller('accueil');gestes(0)},gestesuite:()=>gestes((S.geste||0)+1),
  toutoter:()=>ouvrir({genre:'efface',v:{}}),
  effacer:async()=>{const f=S.form;if(!f.oui){f.oui=1;dessineForm();return erreur('Touche encore une fois pour tout effacer.')}
-  try{await claude.efface()}catch{return erreur('Je n’ai pas pu effacer. Ferme l’appli, rouvre-la, et recommence.')}
+  try{await claude.efface();await Coffre.oublieTout().catch(()=>{})}catch{return erreur('Je n’ai pas pu effacer. Ferme l’appli, rouvre-la, et recommence.')}
   try{for(const k of Object.keys(localStorage))if(k==='sofai'||k.startsWith('sofai-'))localStorage.removeItem(k)}catch{}location.replace('./')}
 };
 /* ---------- Les écrans de SofAI ----------
@@ -3266,6 +3451,133 @@ function opsMaj(b){
  return ops;
 }
 const ditMaj=b=>b.genre==='tache'?(b.fait?(dejaTache(b)?'C’est fait : je la coche.':'C’est fait.'):dejaTache(b)?'Déjà là : je corrige la date.':''):b.genre==='projet'&&dejaProjet(b)?'Déjà là : j’ajoute ce qui manque, et je coche ce qui est fait.':'';
+/* ---------- Le verrou ----------
+   La planche 6. D'abord la copie de secours : six mots sur un papier, et elle devient illisible sans eux. Les mots, la clé et le chiffrement sont dans coffre.js.
+   Puis la porte : une clé d'accès, que le téléphone n'utilise qu'avec le visage, l'empreinte ou son code. Elle garde l'entrée, elle ne chiffre pas ce qui est dans le téléphone.
+   S.porte : { id, delai en minutes, le }, ou rien. S.coffre : ce que ce téléphone garde (null, rien ; « perdu », la clé n'est plus là ; « muet », le téléphone ne la rend pas pour l'instant) */
+const RANGS=['premier','deuxième','troisième','quatrième','cinquième','sixième'],CLES=new WeakMap(); // CLES : la copie qu'on vient d'ouvrir avec ses six mots, et la clé qui va avec
+const auHasard=n=>{const x=crypto.getRandomValues(new Uint32Array(1))[0];return x%n},melange=l=>{const a=[...l];for(let i=a.length-1;i>0;i--){const j=auHasard(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const coffreOk=()=>!!S.coffre?.maitre,relireCoffre=async()=>{S.coffre=await Coffre.etat().catch(()=>null);return S.coffre};
+const MUET='Ce téléphone ne me rend pas ta clé pour l’instant. Ferme l’appli, rouvre-la, et recommence.';
+const btnH=(t,act,cls='plein',plus='')=>`<button type="button" class="btn ${cls}" data-act="${act}" ${plus}>${t}</button>`;
+
+/* ---- Les six mots : les écrire, puis en relire deux. Rien n'est gardé avant, les anciens restent bons jusque-là ---- */
+function questionMot(f){
+ if(!f.q){const i=f.i[f.e-1],bon=f.mots[i],l=[];if(!f.trim)l.push(...melange(f.mots.filter(m=>m!==bon)).slice(0,2));while(l.length<3){const m=Coffre.tire(1)[0];if(!l.includes(m)&&!f.mots.includes(m))l.push(m)}f.q={i,bon,choix:melange([bon,...l])}}
+ return f.q;
+}
+function saisieMots(f){
+ if(!f.e)return histoire({fond:'bleu',nom:'Tes six mots',corps:`<p class="gros">Écris ces six mots.</p><p class="pet">Sur un papier, pas en capture d’écran. ${f.porte||S.porte?`Ils ouvrent la porte si ${NOMC} ne marche plus, et ils ouvrent tes copies.`:'Ils ouvrent tes copies.'}</p><ol class="six">${f.mots.map((m,k)=>`<li><i>${k+1}</i>${esc(m)}</li>`).join('')}</ol>${f.refait?'<p class="pet">Garde aussi l’ancien papier : tes copies d’avant s’ouvrent avec lui.</p>':''}`,bas:btnH('Je les ai écrits','motsecrits')});
+ const q=questionMot(f);
+ return histoire({fond:'bleu',nom:'Tes six mots',quand:f.trim?'':`${f.e} sur 2`,corps:`<p class="pet">Prends ton papier.</p><p class="gros">Quel est le ${RANGS[q.i]} mot ?</p><ul class="choix6">${q.choix.map(m=>`<li><button type="button" data-act="motchoix" data-m="${esc(m)}">${esc(m)}</button></li>`).join('')}</ul>${erreurP}<p class="pet">${f.trim?'Une question tous les trois mois, pour être sûr du papier.':f.porte||S.porte?`Sans ${NOMC} et sans ces six mots, personne ne peut rouvrir. Même pas SofAI.`:'Sans ces six mots, personne ne peut rouvrir tes copies. Même pas SofAI.'}</p>`,bas:f.trim?btnH('Je n’ai plus mon papier','sixmots','v'):btnH('Revoir mes six mots','motsrevoir','v')});
+}
+async function motsTenus(f){ // les deux mots sont bons : on garde
+ if(f.fini)return;f.fini=1;
+ try{if(f.trim)await Coffre.vu(auj());else await Coffre.pose(f.mots,auj());await relireCoffre()}catch{f.fini=0;await relireCoffre();return void(S.form===f&&erreur('Je n’arrive pas à garder ta clé sur ce téléphone. Rien n’a changé.'))}
+ if(f.porte){if(S.form===f)ouvrir({genre:'porte',e:1,v:{}});return}
+ if(S.form===f)fermer();rendu();f.trim?toast('C’est le bon. Ton papier est à jour.'):toast('C’est fait. Tes prochaines copies seront illisibles sans tes six mots.',[['Faire une copie',()=>ACT.sauver()]]);
+}
+
+/* ---- La copie. Avec un coffre, elle se ferme d'abord, puis un toucher la range ---- */
+const compteCopie=()=>{const p=S.projets.length,a=papiersVus().length,c=[S.taches,S.tous,S.ech,S.biens,S.fetes,S.infos,S.mensuel,S.comptes,S.voitures,S.compteurs,S.litiges,S.faits,S.boite].reduce((n,l)=>n+l.length,0);return [p?pl(p,'projet','projets'):'',c?pl(c,'chose','choses'):'',a?pl(a,'papier','papiers'):''].filter(Boolean).join(', ')+(S.papiers.some(x=>x.fichier)||S.faits.some(x=>x.fichier)?', leurs photos':'')+'.'};
+function saisieCopie(f){
+ if(!f.x)return histoire({fond:'rose',nom:'Copie de secours',corps:`<p class="gros">Je ferme ta copie.</p><p class="pet">Quelques secondes.</p>${erreurP}`});
+ const k=f.x.indexOf('"d":"')+5,g=f.x.slice(k,k+90).replace(/[+/=]/g,'').slice(0,48).match(/.{1,16}/g)||[];
+ return histoire({fond:'rose',nom:'Copie de secours',corps:`<p class="gros">Copie faite, et illisible.</p><p class="pet">Tu peux la garder où tu veux.</p><div class="hverre c6"><small>Ce que voit quelqu’un d’autre</small><p class="chara" aria-hidden="true">${g.map(l=>l.match(/.{1,4}/g).join('·')).join('<br>')}</p><span class="sr">Des lettres et des chiffres sans aucun sens</span></div><div class="hverre c6"><small>Ce que tu retrouves avec tes six mots</small><p class="clair6">${compteCopie()}</p></div><p class="pet">Une ancienne copie se recharge comme avant.</p>`,bas:btnH('Ranger la copie','rangecopie')});
+}
+async function prepareCopie(f){
+ try{f.x=await Coffre.ferme(await claude.copie(),S.coffre);if(S.form===f)dessineForm()}catch{if(S.form===f)erreur('Je n’ai pas réussi à la fermer. Ferme l’appli, rouvre-la, et recommence.')}
+}
+/* La copie chargée s'est ouverte avec six mots, et ce téléphone n'en a pas : ce sont désormais les siens */
+async function gardeCle(d){const k=CLES.get(d);if(!k||coffreOk()||S.coffre==='muet')return '';try{await Coffre.adopte(k,auj());await relireCoffre();return ' Tes six mots restent les mêmes.'}catch{await relireCoffre();return ''}}
+
+/* ---- Rouvrir une copie fermée ---- */
+const ditSix=t=>{const L=Coffre.lis(t).slice(0,6);return Array.from({length:6},(_,k)=>{const m=L[k],c=m&&Coffre.connu(m);return `<li class="${c?'':m?'non':'rien'}"><i>${k+1}</i>${esc(c||m||'')}</li>`}).join('')};
+const saisieCle=f=>histoire({fond:'bleu',nom:'Ouvrir une copie',corps:`<p class="gros">Tes six mots.</p><p class="pet">Ceux du papier, dans l’ordre. Copie du ${date(String(f.data.date).slice(0,10),1)}.</p><label class="sr" for="six">Tes six mots, dans l’ordre</label><textarea id="six" name="six" rows="2" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Le premier, le deuxième…">${esc(f.v.six||'')}</textarea>${erreurP}<ol class="six" id="ditsix" aria-hidden="true">${ditSix(f.v.six||'')}</ol>`,bas:'<button class="btn plein">Ouvrir la copie</button>'});
+async function ouvreCle(f){
+ if(f.lit)return;const t=(f.v.six||'').trim(),faux=Coffre.corrige(t);if(faux)return erreur(faux,'six');
+ f.lit=1;const b=feuille.querySelector('.hbas .btn');b.textContent='J’ouvre…';let r=null;
+ try{r=await Coffre.ouvreMots(f.data,Coffre.lis(t))}catch{}
+ f.lit=0;if(S.form!==f)return;if(!r||!estCopie(r.copie)){b.textContent='Ouvrir la copie';return erreur('Ces six mots n’ouvrent pas cette copie. Vérifie leur ordre, ou cherche un autre papier.','six')}
+ CLES.set(r.copie,r.cle);charger(r.copie);
+}
+
+/* ---- La porte. PT : où elle en est. « rideau » : on est parti, l'écran est caché, mais le délai n'est pas passé ---- */
+const PT={etat:'ouverte',depuis:0,preuve:0,enCours:0,sorti:0,possible:false},UA=navigator.userAgent,AND=/Android/.test(UA);
+const NOMC=/iPhone|iPad/.test(UA)?'Face ID':AND?'ton empreinte':/Mac/.test(UA)?'Touch ID':'ce téléphone',VISAGE=NOMC==='Face ID';
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function creeCle(){ // le téléphone crée une clé d'accès : elle reste chez lui, SofAI n'en connaît que le numéro
+ const c=await navigator.credentials.create({publicKey:{rp:{name:'SofAI'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'SofAI',displayName:'La porte de SofAI'},challenge:crypto.getRandomValues(new Uint8Array(32)),pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},timeout:60000}});
+ return new Uint8Array(c.rawId)}
+/* Vrai seulement si le téléphone répond à cette question-ci, pour cette page, avec cette clé, et qu'il a vérifié la personne */
+async function demandeCle(cle){
+ const defi=crypto.getRandomValues(new Uint8Array(32));PT.enCours=1;PT.sorti=0;let ok=false;
+ try{const c=await navigator.credentials.get({publicKey:{challenge:defi,allowCredentials:[{type:'public-key',id:cle,transports:['internal']}],userVerification:'required',timeout:60000}}),d=JSON.parse(new TextDecoder().decode(c.response.clientDataJSON));
+  ok=d.type==='webauthn.get'&&d.origin===location.origin&&d.challenge===b64u(defi)&&b64u(c.rawId)===b64u(cle)&&!!(new Uint8Array(c.response.authenticatorData)[32]&4)}catch{}
+ PT.enCours=0;if(ok)PT.preuve=Date.now();else if(PT.sorti&&S.porte&&PT.etat==='ouverte')fermePorte();
+ if(document.hidden)quitte();return ok}
+/* Changer quelque chose au verrou : avec son visage, ou juste après avoir ouvert */
+const cEstLui=async()=>{if(!S.porte)return true;const n=Date.now()-PT.preuve;if(n>=0&&n<12e4)return true;if(S.porte.id&&await demandeCle(S.porte.id))return true;toast(`Je n’ai pas pu vérifier que c’est toi. Si ${NOMC} ne marche plus, ferme SofAI et rouvre-la avec tes six mots.`);return false};
+const zp=$('porte');
+function dessinePorte(mode=''){
+ const m=PT.mode=mode||(S.porte?.id?'':'mots'),z=m==='mots',t=PT.etat==='rideau';document.body.classList.add('clos');
+ zp.innerHTML=`<div class="pt${z||m==='muet'?' pm':''}"><h1 tabindex="-1">SofAI est fermée.</h1>${z?`<p>${S.porte?.id?'':'La clé de ce téléphone n’est plus là. '}Écris tes six mots, dans l’ordre.</p><textarea id="psix" aria-label="Tes six mots, dans l’ordre" rows="3" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Le premier, le deuxième…"></textarea>`:m==='muet'?'<p>Ton téléphone n’arrive pas à l’ouvrir pour l’instant. Tout est toujours là. Ferme l’appli et rouvre-la, sans supprimer l’icône.</p>':t?'':'<p>Touche la porte pour entrer.</p>'}<p class="perr" id="perr" role="alert" hidden></p>
+ ${z||m==='muet'?'':`<div class="pfac">${$('tporte').innerHTML}${t?'':`<button type="button" data-act="entre" aria-label="Ouvrir la porte"></button>`}</div>`}<div class="pbas">${t?'':z?`<button type="button" class="btn plein" data-act="entremots">Ouvrir</button>${S.porte?.id?'<button type="button" class="lien" data-act="portevisage">Revenir</button>':''}`:m==='muet'?'<button type="button" class="btn plein" data-act="reessaie">Réessayer</button>':`<button type="button" class="btn plein" data-act="entre">Ouvrir avec ${NOMC}</button><button type="button" class="lien" data-act="portemots">J’ai mes six mots</button>`}</div></div>`;
+ zp.className='';if(!zp.open)zp.showModal()}
+const fermePorte=mode=>{PT.etat='fermee';dessinePorte(mode)};
+const leve=()=>{PT.etat='ouverte';document.body.classList.remove('clos');if(zp.open)zp.close();zp.replaceChildren();if(PT.suite){PT.suite();PT.suite=null}};
+const ditPorte=t=>{const z=$('perr');if(z){z.textContent=t;z.hidden=false}};
+function entrer(){if(PT.etat!=='fermee')return;PT.etat='ouvre';zp.classList.add('ouvre');setTimeout(leve,CALME_||PT.mode?0:620)}
+function quitte(){if(!S.porte)return;if(PT.enCours){PT.sorti=1;return}if(PT.etat!=='ouverte')return;PT.depuis=Date.now();PT.etat='rideau';dessinePorte()} // l'écran se cache tout de suite, pour l'aperçu des applis ouvertes
+function revient(){if(PT.etat!=='rideau')return;const n=Date.now()-PT.depuis;S.porte.delai&&n>=0&&n<S.porte.delai*6e4?leve():fermePorte()}
+document.addEventListener('visibilitychange',()=>document.hidden?quitte():revient());addEventListener('pagehide',quitte);addEventListener('pageshow',()=>{if(!document.hidden)revient()});
+zp.addEventListener('cancel',e=>e.preventDefault());zp.addEventListener('close',()=>{if(PT.etat!=='ouverte'&&!zp.open)zp.showModal()}); // la touche Échap ne l'ouvre pas
+const porteClose=()=>PT.etat!=='ouverte';
+/* À l'ouverture, avant de lire quoi que ce soit dans la base : rien n'est dessiné derrière */
+async function gardeEntree(){if(DEMO)return;const p=await Coffre.porte().catch(()=>null);await relireCoffre();
+ if(window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(x=>{PT.possible=x&&Coffre.possible()},()=>{});
+ if(!p)return;S.porte=p==='perdu'||p==='muet'?{}:p;await new Promise(ok=>{PT.suite=ok;fermePorte(p==='muet'?'muet':'')})}
+/* Proposée une fois, pas le premier jour, et jamais par-dessus autre chose */
+function offrePorte(){if(!PT.possible||S.porte||lireL('porteoffre')||rienDedans())return;const j=lireL('porte1');if(!j)return garderL('porte1',auj());if(j>=auj()||feuille.open||!$('tuto').hidden||S.vue!=='accueil')return;garderL('porteoffre','1');ouvrir({genre:'porte',v:{}})}
+function saisiePorte(f){
+ const P=(t,d)=>`<li><b>${t}</b><small>${d}</small></li>`;
+ if(!f.e)return histoire({fond:'nuit',nom:'La porte',corps:`<i class="rond gd">${dessinIco('porte')}</i><p class="gros">On ferme la porte ?</p><ul class="pts6">${P(VISAGE?'Ton visage l’ouvre':AND?'Ton empreinte l’ouvre':'Ton téléphone l’ouvre',VISAGE?'Il reste dans ton iPhone. SofAI ne le voit jamais.':'Elle reste dans ton téléphone. SofAI ne la voit jamais.')}${P('Six mots, au cas où',`À écrire sur un papier, pour le jour où ${NOMC} ne marche plus.`)}${P('Tes copies deviennent illisibles','Pour tout le monde, sauf pour toi.')}</ul>${erreurP}`,bas:btnH('Fermer la porte','porteoui')+btnH('Plus tard','fermer','v')});
+ return histoire({fond:'bleu',nom:'La porte',quand:`${f.e} sur 2`,corps:`<i class="rond gd">${dessinIco('porte')}</i><p class="gros">${f.e===1?(VISAGE?'Maintenant, ton visage.':'Maintenant, ta clé.'):'On essaie une fois.'}</p><p class="pet">${f.e===1?`Ton téléphone va créer une clé d’accès pour SofAI. Elle ne sert qu’avec ${NOMC==='ce téléphone'?'toi':NOMC}, ou le code du téléphone.`:'Ouvre-la pour de vrai, avant de la fermer. Si ça ne marche pas, rien ne change.'}</p>${erreurP}`,bas:btnH(f.e===1?'Créer la clé':`Ouvrir avec ${NOMC}`,f.e===1?'portecree':'porteessai')});
+}
+
+/* ---- Sécurité, dans les réglages ---- */
+function saisieSecu(f){
+ const k=S.coffre,ok=coffreOk(),li=k?.lisible,p=S.porte,L=(t,d,v,act)=>`<li><span><b>${t}</b><small>${d}</small></span><button type="button" data-act="${act}">${v}</button></li>`;
+ return histoire({fond:'nuit',nom:'Réglages',corps:`<p class="gros">Sécurité</p><ul class="reg6">${p?L('La porte se ferme','Quand tu quittes SofAI',p.delai?`Après ${p.delai} minutes`:'Tout de suite','portedelai'):PT.possible||DEMO?L('La porte','Ouverte : un téléphone déverrouillé suffit pour lire','La fermer','porte'):''}${ok?L('Tes six mots',`Écrits le ${date(k.le,1)}`,'En refaire','sixmots')+L('Copies de secours',f.oui?'Les prochaines seront lisibles par qui les trouve':li?'Qui en trouve une peut la lire':'Illisibles sans tes six mots',li?'Les fermer':f.oui?'Oui, lisibles':'Rendre lisibles','copielisible'):L('Copies de secours',k==='perdu'?'La clé n’est plus sur ce téléphone. Il te faut de nouveaux mots':'Aujourd’hui, qui en trouve une peut la lire',k==='perdu'?'Refaire':'Les fermer','sixmots')}${p?L('Enlever le verrou','La porte reste ouverte, tes copies ne changent pas','Enlever','porteote'):''}</ul>${erreurP}<div class="hverre c6"><b>Ce que le verrou ne fait pas</b><small>${p?'Qui connaît le code de ton téléphone peut entrer aussi.':'SofAI s’ouvre avec ton téléphone : s’il est déverrouillé dans d’autres mains, on peut la lire.'} Et ce que tu envoies, un message ou un PDF, part lisible.</small></div>`,bas:btnH('Revenir aux réglages','reglages','v')});
+}
+const DESSINL={mots:saisieMots,copie:saisieCopie,cle:saisieCle,porte:saisiePorte,secu:saisieSecu},VALIDEL={cle:ouvreCle};
+const ACTL={
+ secu:async()=>{await relireCoffre();if(S.coffre==='muet')return toast(MUET);ouvrir({genre:'secu',v:{}})},
+ sixmots:async()=>{const porte=S.form?.porte;if(S.coffre==='muet')return toast(MUET);if(S.coffre&&!(await cEstLui()))return;if(!Coffre.possible())return toast('Ce téléphone ne sait pas fermer une copie.');const l=melange([0,1,2,3,4,5]);ouvrir({genre:'mots',e:0,mots:Coffre.tire(),i:l.slice(0,2),refait:!!S.coffre,porte,v:{}})},
+ motsecrits:()=>{const f=S.form;f.e=1;f.q=null;dessineForm();feuille.scrollTop=0},motsrevoir:()=>{const f=S.form;f.e=0;f.q=null;dessineForm()},
+ motchoix:t=>{const f=S.form;if(f.fini||tropVite())return;if(t.dataset.m!==f.q.bon){f.q=null;dessineForm();return erreur('Ce n’est pas celui-là. Regarde ton papier.')}if(f.e===f.i.length)return void motsTenus(f);f.e++;f.q=null;dessineForm()},
+ verifmots:async()=>{try{const m=await Coffre.lesMots(S.coffre);ouvrir({genre:'mots',trim:1,e:1,mots:m,i:[auHasard(6)],porte:S.form?.genre==='porte',v:{}})}catch{ACT.secu()}},
+ sauver:async()=>{const de=S.form,retour=['point','efface'].includes(de?.genre)?de:null;await relireCoffre();
+  if(S.coffre==='muet')return toast(MUET);if(S.coffre==='perdu')return ACT.secu(); // jamais une copie lisible en silence
+  if(coffreOk()&&!S.coffre.lisible){const f={genre:'copie',retour,v:{}};ouvrir(f);return prepareCopie(f)}
+  let x;try{x=await claude.copie();await donner(x)}catch(e){if(e?.name==='NotAllowedError'&&x)toast('Ta copie est prête.',[['Enregistrer',()=>donner(x).catch(rate)]]);else rate(e)}},
+ rangecopie:async()=>{const f=S.form;if(!f.x||f.part)return;f.part=1;try{await donner(f.x,1);if(S.form===f)f.retour?ouvrir(f.retour):fermer()}catch(e){rate(e)}f.part=0},
+ copielisible:async()=>{const f=S.form,ko=()=>erreur('Je n’ai pas pu changer ça. Ferme l’appli, rouvre-la, et recommence.');if(S.coffre.lisible){try{await Coffre.lisible(0)}catch{return ko()}}else{
+   if(!f.oui){f.oui=1;dessineForm();return erreur('Touche encore une fois pour confirmer. Garde ton papier : tes anciennes copies en ont besoin.')}if(!(await cEstLui()))return;
+   try{await (S.porte?Coffre.lisible(1):Coffre.oublie())}catch{return ko()}}await relireCoffre();f.oui=0;if(S.form===f)dessineForm()},
+ porte:()=>ouvrir({genre:'porte',v:{}}),
+ porteoui:()=>{if(DEMO)return erreur('La démo n’a pas de porte : rien n’y est à toi.');if(S.coffre==='muet')return toast(MUET);S.form.porte=1;if(!coffreOk())return ACT.sixmots();if(S.coffre.vu!==auj())return ACT.verifmots();S.form.e=1;dessineForm()},
+ portecree:async()=>{const f=S.form;if(f.part)return;f.part=1;try{f.cle=await creeCle();f.e=2;if(S.form===f)dessineForm()}catch{if(S.form===f)erreur(`Ton téléphone n’a pas créé la clé. Réessaie. ${VISAGE?'Si ça continue, regarde dans Réglages, ton nom, iCloud, que le trousseau est allumé.':''}`)}f.part=0},
+ porteessai:async()=>{const f=S.form;if(f.part)return;f.part=1;const ok=await demandeCle(f.cle);f.part=0;if(S.form!==f)return;if(!ok)return erreur('Ça n’a pas marché. Rien n’a changé : réessaie, ou laisse pour plus tard.');
+  const o={id:f.cle,delai:0,le:auj()};try{await Coffre.posePorte(o);if((await Coffre.porte())?.id?.length!==o.id.length)throw 0}catch{await Coffre.posePorte(null).catch(()=>{});return erreur('Je n’arrive pas à garder la porte sur ce téléphone. Rien n’a changé.')}S.porte=o;fermer();rendu();toast('La porte est posée. Elle se ferme quand tu quittes SofAI.')},
+ portedelai:async()=>{const f=S.form;if(!(await cEstLui()))return;const o={...S.porte,delai:S.porte.delai?0:5};try{await Coffre.posePorte(o);S.porte=o}catch{return erreur('Je n’ai pas pu changer ça. Réessaie.')}if(S.form===f)dessineForm()},
+ porteote:async()=>{const f=S.form;if(!(await cEstLui()))return;try{await Coffre.posePorte(null);S.porte=null}catch{return erreur('Je n’ai pas pu l’enlever. Réessaie.')}if(S.form===f)dessineForm();toast('La porte reste ouverte.')},
+ entre:async()=>{if(PT.etat!=='fermee'||PT.enCours||!S.porte?.id)return;await demandeCle(S.porte.id)?entrer():ditPorte('Ça n’a pas marché. Réessaie, ou prends tes six mots.')},
+ portemots:()=>{dessinePorte('mots');$('psix').focus()},portevisage:()=>dessinePorte(),
+ entremots:async()=>{if(PT.etat!=='fermee'||PT.lit)return;const t=$('psix').value,x=Coffre.corrige(t);if(x)return ditPorte(x);PT.lit=1;const ok=await Coffre.bons(Coffre.lis(t)).catch(()=>false);PT.lit=0;if(!ok)return ditPorte('Ces six mots ne sont pas ceux de ce téléphone. Vérifie leur ordre.');
+  PT.preuve=Date.now();const sans=!S.porte.id;entrer();if(sans){await Coffre.posePorte(null).catch(()=>{});S.porte=null;toast('Ouverte avec tes six mots. La porte est à refaire.',[['La refaire',()=>ACT.porte()]])}else if(PT.possible)toast(`Ouverte avec tes six mots.`,[[`${NOMC} ne marche plus`,()=>ACT.portenouvelle()]])},
+ portenouvelle:()=>ouvrir({genre:'porte',e:1,v:{}})
+};
 /* ---------- Affichage ---------- */
 const VUES={accueil:vueAccueil,dates:vueDates,argent:vueArgent,projets:vueProjets,projet:vueProjet,papiers:vuePapiers,biens:vueBiens,bien:vueBien,annee:vueAnnee,mvts:vueMvts,impot:vueImpot,analyse:vueAnalyse,litige:vueLitige,fetes:vueFetes,voiture:vueVoiture,compteurs:vueCompteurs,menu:vueMenu,ciel:vueCiel,sujet:vueSujet,chemin:vueChemin};
 function rendu(){
@@ -3309,8 +3621,8 @@ const saisieReg=f=>`<form id="f" novalidate>${tetef('Réglages')}
  ${erreurP}<div class="actions"><button class="btn plein">Enregistrer</button></div>
  ${pastillePossible()?`<div class="bloc petitb"><ul class="menu" style="margin:0"><li><button type="button" data-act="pastille" aria-pressed="${!!S.reg.pastille}"><span><b>Pastille rouge sur l’icône</b><small>${S.reg.pastille?'Activée : elle compte tes choses critiques':'Le nombre de choses critiques, à jour chaque fois que tu ouvres l’appli'}</small></span><em>${S.reg.pastille?'Enlever':'Activer'}</em></button></li></ul></div>`:''}
  <div class="bloc petitb"><h3>Tes données</h3><p class="gris">Elles sont dans cette appli, sur cet appareil. Si tu supprimes l’appli, elles partent avec elle : garde une copie.</p><p class="gris">La sauvegarde iCloud de l’iPhone emporte aussi cette appli. Pour qu’Apple n’en ait pas la clé : Réglages de l’iPhone, ton nom, iCloud, Protection avancée des données.</p>
- <ul class="menu"><li><button type="button" data-act="sauver"><span><b>Faire une copie de secours</b></span>${fleche}</button></li><li><label class="fich"><span><b>Charger un fichier</b><small>Une mise à jour ou une copie</small></span>${fleche}<input type="file" id="frecharge" accept=".json,.txt,application/json,text/plain"></label></li><li><button type="button" data-act="histoire"><span><b>Revenir sur un changement</b><small>Les quinze derniers</small></span>${fleche}</button></li><li><button type="button" data-act="gestes"><span><b>Revoir les gestes</b><small>Le bouton +, la carte du jour, la question</small></span>${fleche}</button></li>${DEMO?'':`<li><button type="button" data-act="revoir"><span><b>Revoir le tunnel</b><small>Une visite : rien n’est enregistré, rien n’est effacé</small></span>${fleche}</button></li>`}${DEMO?'':`<li><button type="button" data-act="toutoter"><span><b class="rose">Tout effacer</b><small>Repartir de zéro sur ce téléphone</small></span>${fleche}</button></li>`}</ul></div>
- <p class="gris petit">Version 9.3, du 31 décembre 2026</p></form>`;
+ <ul class="menu"><li><button type="button" data-act="sauver"><span><b>Faire une copie de secours</b></span>${fleche}</button></li><li><button type="button" data-act="secu"><span><b>Sécurité</b><small>${coffreOk()?'Tes copies sont illisibles sans tes six mots':S.coffre==='muet'?'Ta clé ne répond pas : ferme l’appli et rouvre-la':S.coffre?'Ta clé n’est plus là : refais tes six mots':'Tes copies se lisent sans mot de passe'}</small></span>${fleche}</button></li><li><label class="fich"><span><b>Charger un fichier</b><small>Une mise à jour ou une copie</small></span>${fleche}<input type="file" id="frecharge" accept=".json,.txt,application/json,text/plain"></label></li><li><button type="button" data-act="histoire"><span><b>Revenir sur un changement</b><small>Les quinze derniers</small></span>${fleche}</button></li><li><button type="button" data-act="gestes"><span><b>Revoir les gestes</b><small>Le bouton +, la carte du jour, la question</small></span>${fleche}</button></li>${DEMO?'':`<li><button type="button" data-act="revoir"><span><b>Revoir le tunnel</b><small>Une visite : rien n’est enregistré, rien n’est effacé</small></span>${fleche}</button></li>`}${DEMO?'':`<li><button type="button" data-act="toutoter"><span><b class="rose">Tout effacer</b><small>Repartir de zéro sur ce téléphone</small></span>${fleche}</button></li>`}</ul></div>
+ <p class="gris petit">Version 9.4, du 1er janvier 2027</p></form>`;
 const saisieRecharge=f=>`<form id="f" novalidate>${tetef('Reprendre une copie')}<p>Copie du ${date(f.data.date.slice(0,10),1)} : ${pl(Object.keys(f.data.lignes).length,'ligne','lignes')}, ${pl(Object.keys(f.data.fichiers||{}).length,'fichier','fichiers')}.</p><p class="gris">Elle remplace tout ce qui est dans SofAI aujourd’hui.</p>${erreurP}<div class="actions"><button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="recharger">Tout remplacer</button></div></form>`;
 
 /* Un fichier préparé pour toi : il ajoute et complète, sans toucher à ce que tu as changé, validé ou supprimé.
@@ -3389,7 +3701,7 @@ function saisieDepot(f){
 const image=(f,cote,q=.82)=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,cote/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',q)};i.onerror=()=>{URL.revokeObjectURL(u);ko()};i.src=u});
 async function prendre(fs){const f=S.form;f.fichiers??=[];releve();
  for(const x of [...fs].slice(0,6)){
-  if(/json/.test(x.type)||/\.json$/i.test(x.name)){let d=null;try{d=JSON.parse(await x.text())}catch{}if(d?.cockpit)return charger(d);f.fichiers.push({nom:x.name,json:await x.text()});continue}
+  if(/json/.test(x.type)||/\.json$/i.test(x.name)){let d=null;try{d=JSON.parse(await x.text())}catch{}if(d?.cockpit||Coffre.est(d))return charger(d);f.fichiers.push({nom:x.name,json:await x.text()});continue}
   try{if(x.type==='application/pdf'){const o={nom:x.name,blob:x,type:x.type};f.fichiers.push(o);dessineForm();}
    else{const b=await image(x,1800);f.fichiers.push({nom:x.name||'Photo',blob:b,type:'image/jpeg',url:URL.createObjectURL(b)})}}
   catch{toast(`${x.name} : je n’arrive pas à l’ouvrir.`)}}
@@ -3453,7 +3765,7 @@ function trouver(q){q=Vie.plat(q);const m=motsUtiles(q);
  return l.length?`<ul class="liste">${l.slice(0,30).map(([a,i,t,s])=>`<li><button type="button" class="corpsl" data-act="${a}" data-id="${esc(i)}"><b>${esc(t)}</b><small>${esc(s)}</small></button></li>`).join('')}</ul>${l.length>30?`<p class="gris petit">Et ${l.length-30} autres : précise ta recherche.</p>`:''}`:''}
 
 /* Ouvrir, dessiner, relever, fermer */
-Object.assign(VALIDE,VALIDEB,VALIDED,VALIDEE,VALIDEF,VALIDEI,VALIDEK);const DESSIN={mvt:saisie,...DESSINB,...DESSINC,...DESSIND,...DESSINE,...DESSINF,...DESSINH,...DESSINI,fusion:saisieFusion,histoire:saisieHistoire,reg:saisieReg,depot:saisieDepot,point:saisiePoint,mois:saisieMois,propose:saisiePropose,ia:saisieIA,cherche:saisieCherche,soldes:saisieSoldes,recharge:saisieRecharge};
+Object.assign(VALIDE,VALIDEB,VALIDED,VALIDEE,VALIDEF,VALIDEI,VALIDEK,VALIDEL);const DESSIN={mvt:saisie,...DESSINB,...DESSINC,...DESSIND,...DESSINE,...DESSINF,...DESSINH,...DESSINI,...DESSINL,fusion:saisieFusion,histoire:saisieHistoire,reg:saisieReg,depot:saisieDepot,point:saisiePoint,mois:saisieMois,propose:saisiePropose,ia:saisieIA,cherche:saisieCherche,soldes:saisieSoldes,recharge:saisieRecharge};
 const auDoigt=()=>matchMedia('(pointer:coarse)').matches;
 function ouvrir(f){if(!feuille.open&&performance.now()-(zt.vu||0)>400)toast('');S.form=f;dessineForm();feuille.scrollTop=0;if(!feuille.open){feuille.tabIndex=-1;feuille.showModal();feuille.focus()}const c=f.genre==='mvt'&&f.mode==='nouveau'&&f.v.bien!==undefined?'montant':f.genre==='nloyer'?'nmontant':f.genre==='depot'?'depot':f.genre==='cherche'?'q':f.genre==='releve'?'rvaleur':f.genre==='fete'&&!f.id?'fnom':f.genre==='auto'&&!f.id?'vnom':f.genre==='litige'&&!f.id?'gnom':f.genre==='somme'?'scible':f.genre==='reponse'&&!f.l.length?'rtexte':FICHES[f.genre]&&!f.id?'x-'+FICHES[f.genre].c[0][0]:'';if(c&&(c==='q'||!auDoigt()))$(c)?.focus()} // au doigt, le clavier attend qu'on touche la case
 const liens=new Map(),lien=async i=>{if(!liens.has(i)){const b=await claude.fichier(i).catch(()=>null);liens.set(i,{b,u:b?URL.createObjectURL(b):''})}return liens.get(i)}; // chargé dès l'ouverture de la fiche, pour que le toucher suffise à l'ouvrir
@@ -3464,7 +3776,7 @@ const hausse=()=>{for(const z of feuille.querySelectorAll('#tmot,.pousse')){z.st
 function releve(){const f=S.form,form=$('f');if(f?.v&&form)for(const [k,x] of new FormData(form))if(typeof x==='string')f.v[k]=x}
 function futur(){const f=S.form,z=$('futur');if(z)z.hidden=!(f.mode==='nouveau'&&f.v.date>auj())}
 const erreur=(t,c)=>{const z=$('err');if(z){z.textContent=t;z.hidden=false}$(c)?.focus()};
-const fermer=()=>{if(S.form?.genre==='tuile')sauveMot(S.form);S.form=null;document.body.append(zt);if(feuille.open)feuille.close()};
+const fermer=()=>{if(S.form?.genre==='tuile')sauveMot(S.form);if(S.form)fermee={t:performance.now(),f:S.form};S.form=null;document.body.append(zt);if(feuille.open)feuille.close()};
 const vierge=p=>({type:'depense',montant:'',devise:p?.bien==='FR'?'€':'D',bien:undefined,cat:'Travaux',date:auj(),freq:0,note:'',...p});
 const enSaisie=x=>vierge({...x,bien:x.pays==='FR'?'FR':x.bien||'',montant:x.montant?nf2.format(x.montant):'',devise:x.pays==='FR'?'€':'D'});
 const fiche=(g,x,plus)=>({genre:g,id:x?.id,v:x?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,typeof v==='number'&&!['freq','rang','ordre'].includes(k)?nf2.format(v):v===null?'':v===true?'1':v===false?'':v])):{},...plus});
@@ -3514,9 +3826,9 @@ const boiteDe=t=>S.boite.find(b=>b.id===t.dataset.id),dejaLa=b=>b.genre==='loyer
 const finTache=(t,j)=>t.freq?{...t,date:Vie.apres(t.date||j,t.freq,j),semaine:'',dernier:j,cree:j}:{...t,fait:j};
 /* La copie de secours : feuille de partage sur téléphone (Fichiers, AirDrop), téléchargement sur ordinateur.
    Si la copie a été longue à préparer, le téléphone refuse le partage sans un nouveau toucher : on le redemande. */
-const donner=async x=>{const nom=`SofAI ${auj()}`,f=tactile()&&[['json','application/json'],['txt','text/plain']].map(([e,m])=>new File([x],nom+'.'+e,{type:m})).find(f=>navigator.canShare?.({files:[f]}));
- if(f)await navigator.share({files:[f]});else await dl.save({filename:nom+'.json',data:x});toast('Copie faite.');reglage({copie:auj()})},rate=e=>{if(e?.name!=='AbortError')toast('La copie n’a pas été enregistrée. Recommence.')};
-const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,...ACTG,...ACTH,...ACTI,...ACTJ,...ACTK,
+const donner=async(x,ferme)=>{const nom=`SofAI ${auj()}${ferme?', illisible':''}`,f=tactile()&&[['json','application/json'],['txt','text/plain']].map(([e,m])=>new File([x],nom+'.'+e,{type:m})).find(f=>navigator.canShare?.({files:[f]}));
+ if(f)await navigator.share({files:[f]});else await dl.save({filename:nom+'.json',data:x});ferme||DEMO||!Coffre.possible()?toast('Copie faite.'):toast('Copie faite. Qui la trouve peut la lire.',[['La fermer',()=>ACT.sixmots()]]);reglage({copie:auj()})},rate=e=>{if(e?.name!=='AbortError')toast('La copie n’a pas été enregistrée. Recommence.')};
+const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,...ACTG,...ACTH,...ACTI,...ACTJ,...ACTK,...ACTL,
  vue:t=>{const v=t.dataset.v;if(v==='biens')S.mois=moisSuivi();aller(v)},
  pas:t=>{const [a,z]=bornes();let m=ajoutMois(S.mois,+t.dataset.n);S.mois=m<a?a:m>z?z:m;rendu()},
  allermois:t=>{S.mois=t.dataset.m;rendu()},
@@ -3557,8 +3869,8 @@ const ACT={...ACTB,...ACTC,...ACTD,...ACTE,...ACTF,...ACTG,...ACTH,...ACTI,...AC
   if(c==='taches'||c==='echeances'){const k=(c==='taches'?'t:':'e:')+f.id;oublierJour(k);ops.push(finSuivi(k),...motsDe(k).map(m=>['mots',m.id,null]))}if(c==='comptes')ops.push(releveAvec({[f.id]:null}));if(c==='papiers'&&S.taches.some(t=>t.id==='fin-'+f.id))ops.push(['taches','fin-'+f.id,null]);if(c==='projets'){for(const t of S.taches.filter(t=>t.projet===f.id)){const {id:i,...o}=t;ops.push(['taches',i,t.fait?null:{...o,projet:''}])}S.vue='projets'}if(c==='biens')S.vue='biens';if(c==='litiges'){for(const x of S.faits.filter(x=>x.litige===f.id))ops.push(['faits',x.id,null]);S.bien=litigeDe(f.id)?.bien||'';S.vue=bienDe(S.bien)?'bien':'biens'}if(c==='faits')for(const x of photosF({id:f.id}))ops.push(['faits',x.id,null]);
   fermer();ecrire(ops,c==='biens'?'Bien supprimé, ses mouvements restent.':c==='projets'?'Projet supprimé, ses étapes sont dans À faire.':g==='loyer'?'Loyer effacé.':'Supprimé.')},
  exporter:()=>{const an=S.mois.slice(0,4);dl.save({filename:`Mes biens en Tunisie ${an}.csv`,data:tableauAn(an)}).then(()=>toast('Fichier prêt.'),()=>toast('Le fichier n’a pas été enregistré.'))},
- sauver:async()=>{let x;try{x=await claude.copie();await donner(x)}catch(e){if(e?.name==='NotAllowedError'&&x)toast('Ta copie est prête.',[['Enregistrer',()=>donner(x).catch(rate)]]);else rate(e)}},
- recharger:async()=>{try{await claude.recharge(S.form.data);fermer();toast('Copie rechargée.')}catch{erreur('Ce fichier n’est pas une copie de secours.')}}
+ reessaie:()=>location.reload(),
+ recharger:async()=>{const d=S.form.data;try{await claude.recharge(d);fermer();toast('Copie rechargée.'+await gardeCle(d))}catch{erreur('Ce fichier n’est pas une copie de secours.')}}
 };
 /* La grande tuile se pousse du doigt : à droite c'est fait, à gauche c'est pour demain. Un geste n'est pas un toucher */
 let pousse=null,muet=-1e4;
@@ -3572,8 +3884,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 feuille.addEventListener('mousedown',e=>{if(e.target.closest('.envoi'))e.preventDefault()}); // la flèche ne ferme pas le clavier, et ne bouge pas sous le doigt
 feuille.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pousse')){e.preventDefault();return $('f').requestSubmit()}if(e.key==='Enter'&&e.target.id==='letapeT'){e.preventDefault();ACT.letapeplus()}}); // la touche Entrée ajoute l'étape, elle ne crée pas le projet
 feuille.addEventListener('submit',e=>{e.preventDefault();valider()});
-feuille.addEventListener('close',()=>{document.body.append(zt);if(S.form?.genre==='tuile')sauveMot(S.form);S.form=null;S.avec=null}); // fermée à la main pendant qu'une photo s'enregistre : la tâche ne se coche pas toute seule
-feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.target.id==='q')$('trouve').innerHTML=resultats(f.v.q);if(f.genre==='somme')$('dit').textContent=ditSomme(f);if(e.target.id==='tmot')return hausse();if(e.target.classList.contains('pousse'))hausse();futur();
+feuille.addEventListener('close',()=>{if(feuille.open)return; /* une autre s'est ouverte dans le même geste : ce ménage la rendrait sourde */ document.body.append(zt);if(S.form?.genre==='tuile')sauveMot(S.form);S.form=null;S.avec=null}); // fermée à la main pendant qu'une photo s'enregistre : la tâche ne se coche pas toute seule
+feuille.addEventListener('input',e=>{const f=S.form;if(!f)return;releve();if(e.target.id==='q')$('trouve').innerHTML=resultats(f.v.q);if(f.genre==='somme')$('dit').textContent=ditSomme(f);if(f.genre==='cle'){$('ditsix').innerHTML=ditSix(f.v.six);$('err').hidden=true}if(e.target.id==='tmot')return hausse();if(e.target.classList.contains('pousse'))hausse();futur();
  if(f.sur&&e.target.name){f.sur='';const z=$('err'),b=$('f').querySelector('.actions .plein');if(z)z.hidden=true;if(b&&f.surT)b.textContent=f.surT}
  if(f.genre==='releve')$('dit').textContent=ditReleve(f);if(f.genre==='lance'&&e.target.id==='lnom')reconnaitre(f);if(f.genre==='lance'&&e.target.id==='ljour'){const d=etapesLance(f);feuille.querySelectorAll('.etapes1 small').forEach((z,i)=>{z.textContent=d[i]?jourC(d[i]):''})}
  if(f.genre==='loyer'&&e.target.id!=='lmois'){f.v.surplus=$('lsurplus')?.checked?'1':'0';$('dit').innerHTML=ditLoyer(f);$('surp').hidden=!!f.id||!(compteLoyer(f).trop>1)}
@@ -3599,20 +3911,21 @@ feuille.addEventListener('change',e=>{const f=S.form,n=e.target.name;if(!f)retur
  dessineForm();feuille.querySelector(`[name=${n}]:checked`)?.focus()});
 $main.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='fq'){S.f.q=v;listeMvts()}if(i==='fbien'){S.f.bien=v;listeMvts()}if(i==='qp'){S.qp=v;listePapiers()}if(i==='etape')S.etape=v;
  if(i==='curseur'){$('cv').textContent=eur(+v);$('cq').textContent=quandPret(projetDe(S.projet),+v)}});
-const estCopie=d=>[1,2,3].includes(d?.cockpit)&&!!d.lignes,lireCopie=async(f,dire)=>{try{const d=JSON.parse(await f.text());if(!estCopie(d))throw 0;return d}catch{dire('Ce fichier n’est pas une copie de secours.')}};
+const estCopie=d=>[1,2,3].includes(d?.cockpit)&&!!d.lignes,lireCopie=async(f,dire)=>{try{const d=JSON.parse(await f.text());if(!estCopie(d)&&!Coffre.est(d))throw 0;return d}catch{dire('Ce fichier n’est pas une copie de secours.')}};
 gestesH();gestesP();
 const rienDedans=()=>!S.projets.length&&!S.biens.length&&!S.taches.length&&!S.boite.length&&!S.comptes.length&&!S.papiers.length&&!S.fetes.length&&!S.voitures.length&&!S.compteurs.length&&!S.infos.length&&!S.tous.length&&!S.ech.length&&!S.mensuel.length&&!S.litiges.length&&!S.faits.length;
 async function charger(d){
+ if(Coffre.est(d)){if(!Coffre.possible())return toast('Ce téléphone ne sait pas ouvrir une copie fermée.');const c=await Coffre.ouvreIci(d);if(!c)return ouvrir({genre:'cle',data:d,v:{six:''}});d=c} // fermée avec les mots de ce téléphone, elle s'ouvre toute seule
  if(!estCopie(d))return erreur('Ce fichier n’est pas pour SofAI.');
- if(rienDedans()){fermer();try{await claude.recharge(d);S.mois='';toast('C’est chargé.')}catch{toast('Le fichier n’a pas pu être chargé.')}return}
+ if(rienDedans()){fermer();try{await claude.recharge(d);S.mois='';toast('C’est chargé.'+await gardeCle(d))}catch{toast('Le fichier n’a pas pu être chargé.')}return}
  if(!d.base&&!d.bases&&d.date==='2026-12-27T12:00:00.000Z')return erreur('C’est le premier fichier de départ, tu l’as déjà chargé. Prends celui qui s’appelle « mise à jour ».');
  if(!d.base&&!d.bases)return ouvrir({genre:'recharge',data:d});
  const b=(S.reg.recus||[]).includes(d.id)?{ops:[],n:{}}:fusion(d);ouvrir({genre:'fusion',data:d,...b});
 }
 $main.addEventListener('change',async e=>{if(e.target.id==='fdebut'){const d=await lireCopie(e.target.files[0],t=>{$('errd').textContent=t;$('errd').hidden=false});if(d)charger(d);return}if(e.target.id==='curseur'){const p=avant('projets',S.projet);ecrire([['projets',S.projet,{...p,parMois:+e.target.value||null}]])}});
 $main.addEventListener('submit',e=>{e.preventDefault();
- if(e.target.dataset.f==='valise'){const z=$('valise'),x=z.value.trim(),p=avant('projets',S.projet);if(!x)return z.focus();z.value='';p.valises=[...(p.valises||[]),{t:maj1(x),ok:0}];return void ecrire([['projets',S.projet,p]])}
- const t=S.etape.trim();if(!t)return $('etape').focus();S.etape='';$('etape').value='';ecrire([['taches',id(),tacheNeuve({titre:t,projet:S.projet})],toucher(S.projet)])});
+ if(e.target.dataset.f==='valise'){const z=$('valise'),x=z.value.trim(),p=avant('projets',S.projet);if(!x)return z.focus();z.value='';p.valises=[...(p.valises||[]),{t:maj1(x),ok:0}];return void ecrire([['projets',S.projet,p]]).then(ok=>{if(!ok&&$('valise')&&!$('valise').value)$('valise').value=x})}
+ const t=S.etape.trim();if(!t)return $('etape').focus();S.etape='';$('etape').value='';ecrire([['taches',id(),tacheNeuve({titre:t,projet:S.projet})],toucher(S.projet)]).then(ok=>{if(!ok&&$('etape')&&!$('etape').value)$('etape').value=S.etape=t})});
 
 let vuMaj=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S.pret&&!feuille.open)rendu();if(Date.now()-vuMaj>36e5){vuMaj=Date.now();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}});
 if(navigator.serviceWorker?.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>toast('L’appli a été améliorée.',[['Voir',()=>location.reload()]]));
@@ -3621,30 +3934,35 @@ if(navigator.serviceWorker?.controller)navigator.serviceWorker.addEventListener(
 const vv=window.visualViewport;if(vv){const suit=()=>{const k=innerHeight-vv.height-vv.offsetTop;document.documentElement.style.setProperty('--clavier',(k>90&&vv.scale<1.1?Math.round(k):0)+'px')};vv.addEventListener('resize',()=>{suit();requestAnimationFrame(()=>{const a=document.activeElement;if(a?.closest('dialog')&&/^(INPUT|TEXTAREA)$/.test(a.tagName))a.scrollIntoView({block:'nearest'})})});vv.addEventListener('scroll',suit)}
 
 /* Sur un ordinateur : glisser un fichier, coller une capture, et quelques touches */
-const recevoir=(fs,txt)=>{if(!S.pret||S.form&&S.form.genre!=='depot'||S.form?.ids)return;if(!S.form)ACT.deposer();if(txt)S.form.v.texte=[S.form.v.texte,txt].filter(Boolean).join('\n');fs.length?prendre(fs):dessineForm()};
+const recevoir=(fs,txt)=>{if(!S.pret||porteClose()||S.form&&S.form.genre!=='depot'||S.form?.ids)return;if(!S.form)ACT.deposer();if(txt)S.form.v.texte=[S.form.v.texte,txt].filter(Boolean).join('\n');fs.length?prendre(fs):dessineForm()};
 for(const n of ['dragover','drop'])document.addEventListener(n,e=>{if(![...e.dataTransfer?.types||[]].some(t=>t==='Files'||t==='text/plain'))return;e.preventDefault();document.body.classList.toggle('glisse',n==='dragover');if(n==='drop')recevoir([...e.dataTransfer.files],e.dataTransfer.files.length?'':e.dataTransfer.getData('text/plain'))});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('glisse')});
 document.addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]];if(f.length){e.preventDefault();recevoir(f)}});
-document.addEventListener('keydown',e=>{if(!S.pret||feuille.open)return;if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();return ACT.chercher()}
+document.addEventListener('keydown',e=>{if(!S.pret||feuille.open||porteClose())return;if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();return ACT.chercher()}
  if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const v={1:'accueil',2:'biens',3:'projets',4:'argent',5:'papiers',6:'menu'}[e.key];if(v)aller(v);else if(e.key==='n'){e.preventDefault();ACT.deposer()}else if(e.key==='/'){e.preventDefault();ACT.chercher()}});
 
 /* ---------- Démarrage ---------- */
 poudre();setInterval(()=>{if(S.pret&&S.vue==='ciel')heure(document.documentElement)},3e5);
 $main.addEventListener('scroll',()=>{const b=$main.scrollTop>5;if(b!==('bas' in document.body.dataset))b?document.body.dataset.bas='':delete document.body.dataset.bas},{passive:true});
 let large=innerWidth;addEventListener('resize',()=>{if(innerWidth===large&&document.activeElement?.closest?.('dialog'))return;large=innerWidth;poudre();if(S.pret&&['accueil','ciel','chemin'].includes(S.vue)&&!feuille.open)rendu()}); // le clavier qui monte ne redessine rien
+/* Le téléphone n'ouvre pas la base, et elle a déjà servi : ne jamais avoir l'air vide */
+const baseMuette=()=>{$('bandeAccueil').innerHTML='<h1 style="padding-top:14px">Ta vie est toujours là.</h1><p class="sous" style="padding-bottom:22px">Ton téléphone n’arrive pas à l’ouvrir pour l’instant.</p>';$('suiteAccueil').innerHTML='<div class="corps"><div class="bloc"><ol class="pose"><li>Ferme l’appli et rouvre-la.</li><li>Si ça continue, redémarre ton téléphone.</li></ol><p style="margin:6px 0 16px"><b>Ne supprime pas l’icône</b> : tout est rangé dedans.</p><button type="button" class="btn plein large" data-act="reessaie">Réessayer</button></div></div>';document.body.classList.add('pose')};
 async function demarrer(){
  if(navigator.standalone===false&&!DEMO&&!/^file/.test(location.protocol)){$('bandeAccueil').innerHTML='<h1 style="padding-top:14px">SofAI</h1><p class="sous" style="padding-bottom:26px">Trois gestes pour l’installer.</p>';$('suiteAccueil').innerHTML='<div class="corps"><ol class="pose"><li>Dans Safari, touche Partager : le carré avec une flèche vers le haut. S’il n’est pas là, il est derrière les trois points.</li><li>Choisis « Sur l’écran d’accueil ». Laisse « Ouvrir comme app web » activé, puis touche Ajouter.</li><li>Ferme Safari et ouvre SofAI depuis sa nouvelle icône.</li></ol><p class="gris">Tes données vivront dans cette appli, sur ton téléphone. Elle marche ensuite sans internet.</p></div>';document.body.classList.add('pose');return}
- const lent=setTimeout(()=>patience('L’appli met du temps à s’ouvrir. Ferme-la et rouvre-la.'),10000);
+ await gardeEntree();
+ const lent=setTimeout(()=>patience('L’appli met du temps à s’ouvrir. Tout est toujours là. Ferme-la et rouvre-la, sans supprimer l’icône.'),10000);
  db=await (window.claude?.use?.('db')??null);
+ if(!db&&claude.muette()){clearTimeout(lent);return baseMuette()}
  if(!db){clearTimeout(lent);return patience('Ce navigateur refuse d’enregistrer. Ouvre l’appli depuis son icône, hors navigation privée.')}
  const vus=new Set(),noms=Object.keys(COL),panne=()=>{clearTimeout(lent);if(!S.pret)patience('L’appli ne répond plus. Ferme-la et rouvre-la.');else toast('Quelque chose s’est arrêté. Ferme l’appli et rouvre-la.')};
  let prevu=0;const planifie=()=>{if(!prevu){prevu=1;requestAnimationFrame(()=>{prevu=0;rendu()})}};
- const arrive=(k,sur)=>{if(sur)vus.add(k);if(vus.size===noms.length+2){clearTimeout(lent);if(!S.pret){S.pret=1;rendu();arriveDepart();return}}if(S.pret)planifie()};
+ const arrive=(k,sur)=>{if(sur)vus.add(k);if(vus.size===noms.length+2){clearTimeout(lent);if(!S.pret){S.pret=1;rendu();arriveDepart().finally(()=>setTimeout(offrePorte,1200));return}}if(S.pret)planifie()};
  const bon={biens:'nom',mouvements:'date',echeances:'date',taches:'titre',projets:'nom',papiers:'nom',comptes:'nom',releves:'total',mensuel:'nom',boite:'genre',mots:'texte',suivis:'cle',fetes:'nom',voitures:'nom',compteurs:'nom',litiges:'nom',faits:'texte',infos:'nom'},tri=x=>x.ordre??x.rang??x.date??x.nom??x.id;
  for(const c of noms)db.collection(c).onSnapshot(s=>{S[COL[c]]=s.docs.map(x=>({...x.data(),id:x.id})).filter(x=>x[bon[c]]!==undefined&&x[bon[c]]!=='').sort((a,b)=>tri(a)<tri(b)?-1:tri(a)>tri(b)?1:0);
   if(c==='mouvements'){S.tous=S.tous.filter(x=>x.montant>0);S.mvts=S.tous.filter(x=>x.pays!=='FR');S.fr=S.tous.filter(x=>x.pays==='FR')}arrive(c,!s.metadata.fromCache||s.docs.length>0)},panne);
  db.doc('reglages/app').onSnapshot(s=>{if(s.exists)S.reg={taux:3.33,debut:'',...s.data()};arrive('reg',!s.metadata.fromCache||s.exists)},panne);
  db.doc('_/ouvert').onSnapshot(s=>{S.ouvert=s.data()?.le||'';arrive('ouvert',true)},panne);
+ relireCoffre().then(k=>k&&S.pret&&!feuille.open&&planifie());
  [dl,as]=await Promise.all(['downloads','assets'].map(n=>Promise.resolve(window.claude.use(n)).catch(()=>null)));if(S.pret&&!feuille.open)planifie();
 }
 demarrer();
