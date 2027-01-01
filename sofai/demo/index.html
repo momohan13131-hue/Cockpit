@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Jg7fylDjlvtpfbeOf+oCsYsPkvydo54AWy8f1mFncQ=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-55YgNMXiUcRwp6dfW5lYVFUEw5hH18wrHAEjVtLqDss=' 'sha256-CV28kZrVfVLY9QLaZ5jIYWns62HQYYYJV5h6BU5n32M=' 'sha256-EL4TCz+LM0MqfT4HPuwjXfNoMuwawAg8ZvujpyFUbi8=' 'sha256-dTzmrq2Gckdgt0/abPcoiUyV4Z4hT8Jtt4xFtAxjBgU=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s=' 'sha256-qlaqMInB8XdmD8p9MGVoo0x+/AyxbWoR+sRyXUc2HMQ=' 'sha256-rTfFD621cLVfDmWLjjV2OEoBbQRT7ClpqTlkjGnUVuM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Jg7fylDjlvtpfbeOf+oCsYsPkvydo54AWy8f1mFncQ=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-55YgNMXiUcRwp6dfW5lYVFUEw5hH18wrHAEjVtLqDss=' 'sha256-CV28kZrVfVLY9QLaZ5jIYWns62HQYYYJV5h6BU5n32M=' 'sha256-dTzmrq2Gckdgt0/abPcoiUyV4Z4hT8Jtt4xFtAxjBgU=' 'sha256-itXhbxA7GoJ+YfSPBat2Lx+UYUdXotYcJ+TRhkRf608=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s=' 'sha256-qlaqMInB8XdmD8p9MGVoo0x+/AyxbWoR+sRyXUc2HMQ=' 'sha256-rTfFD621cLVfDmWLjjV2OEoBbQRT7ClpqTlkjGnUVuM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SofAI</title>
 <meta name="description" content="SofAI, la démo : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
@@ -3540,7 +3540,8 @@ async function ouvreCle(f){
  CLES.set(r.copie,r.cle);charger(r.copie);
 }
 
-/* ---- La porte. PT : où elle en est. « rideau » : on est parti, l'écran est caché, mais le délai n'est pas passé ---- */
+/* ---- La porte. PT : où elle en est. « rideau » : on est parti, l'écran est caché, mais le délai n'est pas passé.
+   « voile » : on part peut-être, l'écran se cache pour l'aperçu des applis ouvertes ; un toucher le lève, sans rien demander, puisqu'on n'est pas parti ---- */
 const PT={etat:'ouverte',depuis:0,preuve:0,enCours:0,sorti:0,possible:false},UA=navigator.userAgent,AND=/Android/.test(UA);
 const NOMC=/iPhone|iPad/.test(UA)?'Face ID':AND?'ton empreinte':/Mac/.test(UA)?'Touch ID':'ce téléphone',VISAGE=NOMC==='Face ID';
 const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -3558,17 +3559,23 @@ async function demandeCle(cle){
 const cEstLui=async()=>{if(!S.porte)return true;const n=Date.now()-PT.preuve;if(n>=0&&n<12e4)return true;if(S.porte.id&&await demandeCle(S.porte.id))return true;toast(`Je n’ai pas pu vérifier que c’est toi. Si ${NOMC} ne marche plus, ferme SofAI et rouvre-la avec tes six mots.`);return false};
 const zp=$('porte');
 function dessinePorte(mode=''){
- const m=PT.mode=mode||(S.porte?.id?'':'mots'),z=m==='mots',t=PT.etat==='rideau';document.body.classList.add('clos');
- zp.innerHTML=`<div class="pt${z||m==='muet'?' pm':''}"><h1 tabindex="-1">SofAI est fermée.</h1>${z?`<p>${S.porte?.id?'':'La clé de ce téléphone n’est plus là. '}Écris tes six mots, dans l’ordre.</p><textarea id="psix" aria-label="Tes six mots, dans l’ordre" rows="3" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Le premier, le deuxième…"></textarea>`:m==='muet'?'<p>Ton téléphone n’arrive pas à l’ouvrir pour l’instant. Tout est toujours là. Ferme l’appli et rouvre-la, sans supprimer l’icône.</p>':t?'':'<p>Touche la porte pour entrer.</p>'}<p class="perr" id="perr" role="alert" hidden></p>
+ const m=PT.mode=mode||(S.porte?.id?'':'mots'),z=m==='mots',vo=PT.etat==='voile',t=vo||PT.etat==='rideau';if(!vo)document.body.classList.add('clos');
+ zp.innerHTML=`<div class="pt${z||m==='muet'?' pm':''}"><h1 tabindex="-1">SofAI est fermée.</h1>${z?`<p>${S.porte?.id?'':'La clé de ce téléphone n’est plus là. '}Écris tes six mots, dans l’ordre.</p><textarea id="psix" aria-label="Tes six mots, dans l’ordre" rows="3" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Le premier, le deuxième…"></textarea>`:m==='muet'?'<p>Ton téléphone n’arrive pas à l’ouvrir pour l’instant. Tout est toujours là. Ferme l’appli et rouvre-la, sans supprimer l’icône.</p>':vo?'<p>Touche l’écran pour revenir.</p>':t?'':'<p>Touche la porte pour entrer.</p>'}<p class="perr" id="perr" role="alert" hidden></p>
  ${z||m==='muet'?'':`<div class="pfac">${$('tporte').innerHTML}${t?'':`<button type="button" data-act="entre" aria-label="Ouvrir la porte"></button>`}</div>`}<div class="pbas">${t?'':z?`<button type="button" class="btn plein" data-act="entremots">Ouvrir</button>${S.porte?.id?'<button type="button" class="lien" data-act="portevisage">Revenir</button>':''}`:m==='muet'?'<button type="button" class="btn plein" data-act="reessaie">Réessayer</button>':`<button type="button" class="btn plein" data-act="entre">Ouvrir avec ${NOMC}</button><button type="button" class="lien" data-act="portemots">J’ai mes six mots</button>`}</div></div>`;
  zp.className='';if(!zp.open)zp.showModal()}
 const fermePorte=mode=>{PT.etat='fermee';dessinePorte(mode)};
 const leve=()=>{PT.etat='ouverte';document.body.classList.remove('clos');if(zp.open)zp.close();zp.replaceChildren();if(PT.suite){PT.suite();PT.suite=null}};
 const ditPorte=t=>{const z=$('perr');if(z){z.textContent=t;z.hidden=false}};
 function entrer(){if(PT.etat!=='fermee')return;PT.etat='ouvre';zp.classList.add('ouvre');setTimeout(leve,CALME_||PT.mode?0:620)}
-function quitte(){if(!S.porte)return;if(PT.enCours){PT.sorti=1;return}if(PT.etat!=='ouverte')return;PT.depuis=Date.now();PT.etat='rideau';dessinePorte()} // l'écran se cache tout de suite, pour l'aperçu des applis ouvertes
+function quitte(){if(!S.porte)return;if(PT.enCours){PT.sorti=1;return}if(PT.etat!=='ouverte'&&PT.etat!=='voile')return;PT.depuis=Date.now();PT.etat='rideau';dessinePorte()} // l'écran se cache tout de suite, pour l'aperçu des applis ouvertes
 function revient(){if(PT.etat!=='rideau')return;const n=Date.now()-PT.depuis;S.porte.delai&&n>=0&&n<S.porte.delai*6e4?leve():fermePorte()}
 document.addEventListener('visibilitychange',()=>document.hidden?quitte():revient());addEventListener('pagehide',quitte);addEventListener('pageshow',()=>{if(!document.hidden)revient()});
+/* L'iPhone photographie l'écran avant de prévenir qu'on part. Deux signes arrivent peut-être plus tôt : la page perd la main, ou le téléphone reprend un doigt parti du bas de l'écran.
+   Juste après un toucher, c'est une feuille de partage ou un choix de photo : on ne voile pas */
+let touche=-1e4,bas=false;const voile=()=>{if(!S.porte||!S.pret||!tactile()||PT.enCours||PT.etat!=='ouverte')return;PT.etat='voile';dessinePorte()},devoile=()=>{if(PT.etat==='voile'&&!document.hidden)leve()};
+document.addEventListener('click',()=>{touche=performance.now()},true);
+document.addEventListener('touchstart',e=>{bas=e.touches[0].clientY>innerHeight-36},{capture:true,passive:true});document.addEventListener('touchcancel',()=>{if(bas)voile()},true);
+addEventListener('blur',()=>{if(performance.now()-touche>1200)voile()});addEventListener('focus',devoile);zp.addEventListener('click',devoile);
 zp.addEventListener('cancel',e=>e.preventDefault());zp.addEventListener('close',()=>{if(PT.etat!=='ouverte'&&!zp.open)zp.showModal()}); // la touche Échap ne l'ouvre pas
 const porteClose=()=>PT.etat!=='ouverte';
 /* À l'ouverture, avant de lire quoi que ce soit dans la base : rien n'est dessiné derrière */
@@ -3660,7 +3667,7 @@ const saisieReg=f=>`<form id="f" novalidate>${tetef('Réglages')}
  ${pastillePossible()?`<div class="bloc petitb"><ul class="menu" style="margin:0"><li><button type="button" data-act="pastille" aria-pressed="${!!S.reg.pastille}"><span><b>Pastille rouge sur l’icône</b><small>${S.reg.pastille?'Activée : elle compte tes choses critiques':'Le nombre de choses critiques, à jour chaque fois que tu ouvres l’appli'}</small></span><em>${S.reg.pastille?'Enlever':'Activer'}</em></button></li></ul></div>`:''}
  <div class="bloc petitb"><h3>Tes données</h3><p class="gris">Elles sont dans cette appli, sur cet appareil. Si tu supprimes l’appli, elles partent avec elle : garde une copie.</p><p class="gris">La sauvegarde iCloud de l’iPhone emporte aussi cette appli. Pour qu’Apple n’en ait pas la clé : Réglages de l’iPhone, ton nom, iCloud, Protection avancée des données.</p>
  <ul class="menu"><li><button type="button" data-act="sauver"><span><b>Faire une copie de secours</b></span>${fleche}</button></li><li><button type="button" data-act="secu"><span><b>Sécurité</b><small>${coffreOk()?'Tes copies sont illisibles sans tes six mots':S.coffre==='muet'?'Ta clé ne répond pas : ferme l’appli et rouvre-la':S.coffre?'Ta clé n’est plus là : refais tes six mots':'Tes copies se lisent sans mot de passe'}</small></span>${fleche}</button></li><li><label class="fich"><span><b>Charger un fichier</b><small>Une mise à jour ou une copie</small></span>${fleche}<input type="file" id="frecharge" accept=".json,.txt,application/json,text/plain"></label></li><li><button type="button" data-act="histoire"><span><b>Revenir sur un changement</b><small>Les quinze derniers</small></span>${fleche}</button></li><li><button type="button" data-act="gestes"><span><b>Revoir les gestes</b><small>Le bouton +, la carte du jour, la question</small></span>${fleche}</button></li>${DEMO?'':`<li><button type="button" data-act="revoir"><span><b>Revoir le tunnel</b><small>Une visite : rien n’est enregistré, rien n’est effacé</small></span>${fleche}</button></li>`}${DEMO?'':`<li><button type="button" data-act="toutoter"><span><b class="rose">Tout effacer</b><small>Repartir de zéro sur ce téléphone</small></span>${fleche}</button></li>`}</ul></div>
- <p class="gris petit">Version 9.5, du 1er janvier 2027</p></form>`;
+ <p class="gris petit">Version 9.6, du 1er janvier 2027</p></form>`;
 const saisieRecharge=f=>`<form id="f" novalidate>${tetef('Reprendre une copie')}<p>Copie du ${date(f.data.date.slice(0,10),1)} : ${pl(Object.keys(f.data.lignes).length,'ligne','lignes')}, ${pl(Object.keys(f.data.fichiers||{}).length,'fichier','fichiers')}.</p><p class="gris">Elle remplace tout ce qui est dans SofAI aujourd’hui.</p>${erreurP}<div class="actions"><button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="recharger">Tout remplacer</button></div></form>`;
 
 /* Un fichier préparé pour toi : il ajoute et complète, sans toucher à ce que tu as changé, validé ou supprimé.
