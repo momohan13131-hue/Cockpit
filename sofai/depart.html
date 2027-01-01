@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>SofAI</title>
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vdEKuw5dEBXGxeDiVZXz6cP1DHUyNcOKTDVdUpmoiY=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-DHQQmd9LnwE0zOMZWdXNodB1NBRUU/RtNWZFChV9vFc=' 'sha256-EWC8bngjHUl0aUXTvSQN7lPaxyJpXybXvSdMxbeG+8I=' 'sha256-TlIEcsHKUYoKupj92smLN2ijg3+sX/zraT+T4MjbQ2A=' 'sha256-UR5ehKjXNqW/TIsqNM9KAmrJkhqm5ZNYHJazgEPc+X4=' 'sha256-WC+DRNGQ6U5KuJHdHu9yHMru4pScmENSaUPFhc93cu0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vdEKuw5dEBXGxeDiVZXz6cP1DHUyNcOKTDVdUpmoiY=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-EWC8bngjHUl0aUXTvSQN7lPaxyJpXybXvSdMxbeG+8I=' 'sha256-TlIEcsHKUYoKupj92smLN2ijg3+sX/zraT+T4MjbQ2A=' 'sha256-UR5ehKjXNqW/TIsqNM9KAmrJkhqm5ZNYHJazgEPc+X4=' 'sha256-eYdTiTkXd03UXkHm3ZSCKnmJ6D11gQWk8ZGMflBSPc8=' 'sha256-twRE+EC5Cp+ykWdyUh/a1QPvx9JNFSQPZe7AI7Y1chM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="description" content="SofAI range une vie : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1c42">
@@ -801,14 +801,14 @@ const Tamis=(()=>{
   E=(a,z)=>v=>{const n=v===true?1:typeof v==='string'&&/^\s*-?\d{1,15}([.,]\d+)?\s*$/.test(v)?+v.replace(',','.'):v;return typeof n==='number'&&n>=a&&n<=z?n:DEHORS}, // « 300 » écrit en lettres redevient un nombre
   Z=(a,z)=>{const f=E(a,z);return v=>{const n=f(v);return n!==DEHORS&&Number.isInteger(n)?n:DEHORS}}, // un nombre entier : rien ne revient « tous les 0,5 mois »
   PARMI=(...l)=>v=>l.includes(+v)?+v:DEHORS,
-  N=E(-1e12,1e12),R=E(-1e15,1e15),P=Z(-400,400),B=v=>v===true||v===1||v===0?v:DEHORS,
+  N=E(-1e12,1e12),Q=E(0,1e9),R=E(-1e15,1e15),P=Z(-400,400),B=v=>v===true||v===1||v===0?v:DEHORS,
   ou=(...f)=>v=>{for(const x of f){const r=passe(x,v);if(r!==DEHORS)return r}return DEHORS},
   IMG=v=>typeof v==='string'&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)?v:DEHORS;
  const bail={locataire:T,tel:T,bailDebut:D,bailFin:D,caution:N,paye:I,note:T,jour:Z(1,31)},repete={freq:P,voulu:Z(29,31)},range={projet:I,bien:I,sujet:I,voiture:I,litige:I};
  /* IL_FAUT : ce sans quoi une ligne ne veut rien dire, et ferait tomber un écran. Elle reste dehors en entier */
  const IL_FAUT=Symbol('il faut');
  const FORME={
-  biens:{[IL_FAUT]:['nom'],nom:T,forme:I,usage:I,loyers:[{[IL_FAUT]:['depuis'],depuis:M,montant:N}],part:E(0,100),retenue:E(0,100),rythme:PARMI(1,3,12),terme:{debut:M,du:D},valeur:N,tib:I,adresse:T,...bail,anciens:[{...bail,fin:D,loyer:N}],sans:[I],revu:D,ordre:R},
+  biens:{[IL_FAUT]:['nom'],nom:T,forme:I,usage:I,loyers:[{[IL_FAUT]:['depuis'],depuis:M,montant:N}],part:E(0,100),retenue:E(0,100),rythme:PARMI(1,3,12),terme:{debut:M,du:D},valeur:N,tib:I,adresse:T,...bail,anciens:[{...bail,fin:D,loyer:N}],sans:[I],revu:D,ordre:R,recoltes:[{[IL_FAUT]:['an'],an:Z(1900,2200),l:Q,kg:Q,note:T}]}, // Q : des litres, des kilos
   mouvements:{[IL_FAUT]:['type','date'],type:I,cat:T,montant:N,date:D,note:T,mois:M,nb:Z(1,120),pays:I,km:N,taxe:I,pot:Z(1900,2200),quittance:ou(D,B),charge:I,rendu:D,retenue:N,...range},
   echeances:{[IL_FAUT]:['date'],type:I,cat:T,montant:N,date:D,note:T,pays:I,km:N,charge:I,...repete,...range},
   taches:{[IL_FAUT]:['titre'],titre:T,date:D,note:T,rang:R,cree:D,fait:D,semaine:D,dernier:D,crit:Z(0,2),qui:T,rep:T,...repete,...range},
@@ -1197,7 +1197,7 @@ function enleve(i){const C=S.cartes,c=C[i];S.modif=-1;C.splice(i,1);if(!C.length
 
 /* ---- Fermer la porte. On dit ce qui est vrai : pas de visage tant que le vrai verrou n'est pas posé ---- */
 function dVerrou(){$('facade').classList.remove('ferme');$('t5').textContent="C'est chez toi.";$('d5').textContent='Ce que tu poses ici reste dans ton téléphone. Rien ne part sans toi.';$('g5').disabled=false}
-function ferme(){$('g5').disabled=true;$('facade').classList.add('ferme');setTimeout(()=>{$('t5').textContent="C'est fermé.";$('d5').textContent="Pour l'instant, c'est le code de ton iPhone qui garde la porte."},CALME?50:560);setTimeout(()=>{if(S.e===5)arrive()},CALME?700:2500)}
+function ferme(){$('g5').disabled=true;$('facade').classList.add('ferme');setTimeout(()=>{$('t5').textContent="C'est fermé.";$('d5').textContent="Pour l'instant, c'est le code de ton téléphone qui garde la porte."},CALME?50:560);setTimeout(()=>{if(S.e===5)arrive()},CALME?700:2500)}
 /* Les cartes repartent vers l'appli. Chacune emporte le nom et la valeur qu'on vient de lire à l'écran : ce qui est rangé est ce qu'on a vu.
    Les lignes d'une copie n'y vont pas : la copie est déjà dans l'appli, en entier */
 function arrive(){if(VISITE)return location.replace('./');const C=S.cartes.filter(c=>c.de!=='copie').map(c=>({...c,net:net(c)}));if(!garde('depart',JSON.stringify({v:1,cartes:C,sujets:S.sujets,copie:S.copie?1:0})))return dire("Ce téléphone refuse d'enregistrer. Ferme l'appli et rouvre-la.",6000);S.parti=1;garde('tunnel',null);location.replace('./')}
