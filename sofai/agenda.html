@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kt9OLPswpOzjHFL799M+Nu+4T6c1lYtafhwiT3ff7cg=' 'sha256-npwKQfBv3ZO52iK0w60X5kL2IVyCilzn9Gv0maI509s='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fLQ0Hy74ARGGyP8Avkh2AjAWUAvBHYLaKaaPcC5dImM=' 'sha256-kt9OLPswpOzjHFL799M+Nu+4T6c1lYtafhwiT3ff7cg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dans ton Calendrier</title>
 <meta name="robots" content="noindex">
@@ -29,19 +29,27 @@ button:focus-visible{outline:3px solid #ffd28a;outline-offset:3px}p{margin:14px 
 <script>
 /* Tous les calculs, sans rien lire de la page. d = {biens, mvts}, mc = mois en cours 'AAAA-MM'.
    Un bien avec retenue (15 % versés par le locataire) est réglé par cette retenue : il n'entre pas dans l'impôt à payer.
-   Les autres loyers : forfait de 25 % enlevé, barème, puis contribution sociale (0,5 % jusqu'en 2026, 1 % ensuite). */
+   Les autres loyers : le forfait enlevé (ou les vraies dépenses, pour un terrain), le barème, puis la contribution sociale, selon les règles de l'année des loyers (REGLES). */
 const Calc=(()=>{
- const TRANCHES=[[5000,0],[10000,.15],[20000,.25],[30000,.30],[40000,.33],[50000,.36],[70000,.38],[Infinity,.40]], FORFAIT=.25;
- const contribution=an=>an>=2027?.01:.005;
+ /* Les règles, par année de loyers. Une loi nouvelle ajoute une ligne en haut : les années déjà déclarées gardent les leurs.
+    Barème : lois de finances 2017 (article 14) et 2025. Forfait : 25 % dès les loyers de 2024 (loi de finances 2025, article 39, note commune 4/2025) ; avant, 20 %, et les
+    réparations s'enlevaient en plus, ce qui n'est pas compté ici. Contribution sociale : 1 % depuis 2018, 0,5 % de 2023 à 2026, 1 % à partir de 2027 */
+ const B2017=[[5000,0],[20000,.26],[30000,.28],[50000,.32],[Infinity,.35]],B2025=[[5000,0],[10000,.15],[20000,.25],[30000,.30],[40000,.33],[50000,.36],[70000,.38],[Infinity,.40]];
+ const REGLES=[[2027,B2025,.25,.01],[2025,B2025,.25,.005],[2024,B2017,.25,.005],[2023,B2017,.20,.005],[2018,B2017,.20,.01]].map(([depuis,bareme,forfait,contribution])=>({depuis,bareme,forfait,contribution}));
+ const regle=an=>REGLES.find(r=>an>=r.depuis)||REGLES.at(-1);
  const p2=n=>String(n).padStart(2,'0');
  const ajoutMois=(m,n)=>{const [a,b]=m.split('-').map(Number),t=a*12+b-1+n;return Math.floor(t/12)+'-'+p2(t%12+1)};
- const ajoutDate=(j,n)=>{const m=ajoutMois(j.slice(0,7),n),[a,b]=m.split('-').map(Number);return m+'-'+p2(Math.min(+j.slice(8),new Date(a,b,0).getDate()))};
+ /* v : le jour voulu, quand la date de départ n'a pas pu l'avoir. Le 31 tombe le 28 en février, et revient au 31 en mars */
+ const ajoutDate=(j,n,v)=>{const m=ajoutMois(j.slice(0,7),n),[a,b]=m.split('-').map(Number);return m+'-'+p2(Math.min(v||+j.slice(8),new Date(a,b,0).getDate()))};
+ /* Le jour voulu d'une chose qui revient. Le sien (voulu) ne compte que si elle est au bout d'un mois trop court : une date changée à la main gagne toujours */
+ const jourVoulu=o=>{const [a,b,c]=o.date.split('-').map(Number);return o.voulu>c&&c===new Date(a,b,0).getDate()?o.voulu:c};
  const douze=an=>Array.from({length:12},(_,i)=>an+'-'+p2(i+1));
- function impot(loyers,an){ // impôt d'une personne sur des loyers qu'elle déclare
-  const net=loyers*(1-FORFAIT);let t=0,b=0;
-  for(const [h,x] of TRANCHES){t+=Math.max(0,Math.min(net,h)-b)*x;b=h}
-  const c=net>5000?net*contribution(an):0;
-  return {net,bareme:t,contribution:c,total:net>5000?t+c:0};
+ /* terre : la part de ces loyers qui vient d'un terrain. Pas de forfait pour elle : ses vraies dépenses de l'année s'enlèvent (frais), code de l'IRPP, article 28, II */
+ function impot(loyers,an,terre=0,frais=0){ // impôt d'une personne sur des loyers qu'elle déclare
+  const r=regle(an),net=(loyers-terre)*(1-r.forfait)+terre-frais;let t=0,b=0;
+  for(const [h,x] of r.bareme){t+=Math.max(0,Math.min(net,h)-b)*x;b=h}
+  const c=net>5000?net*r.contribution:0;
+  return {net,bareme:t,contribution:c,total:net>5000?t+c:0,regle:r};
  }
  const loyer=(b,m)=>{let v=0;for(const p of [...(b.loyers||[])].sort((x,y)=>x.depuis<y.depuis?-1:1))if(p.depuis<=m)v=+p.montant||0;return v};
  const brut=(b,m)=>loyer(b,m)*(b.part??100)/100;
@@ -67,11 +75,14 @@ const Calc=(()=>{
  const recu=(d,id,m)=>{let s=0;for(const x of lignes(d))if(estLoyer(x)&&x.bien===id&&x.mois===m)s+=x.montant;return s};
  const recuP=(d,b,p)=>arr(moisP(b,p).reduce((s,m)=>s+recu(d,b.id,m),0));
  function annee(d,an,mc){ // loyers de l'année : reçus, plus ceux attendus à partir du mois en cours
-  let declare=0,verse=0,retenu=0,declareRecu=0;const ajoute=(net,t,r)=>{const b=net/(1-t/100);if(t){retenu+=b-net;verse+=net}else{declare+=b;if(r)declareRecu+=b}};
-  for(const x of lignes(d))if(estLoyer(x)&&+x.mois.slice(0,4)===an)ajoute(x.montant,x.retenue||0,true);
-  for(const m of douze(an))if(m>=mc)for(const b of d.biens){const r=attendu(b,m)-recu(d,b.id,m);if(r>0)ajoute(r,b.retenue||0,false)}
-  const i=impot(declare,an);
-  return {...i,declare,retenu,brut:declare+verse+retenu,taux:declare?i.total/declare:0,garde:declare?i.total/declare*declareRecu:0};
+  const T=new Map(d.biens.filter(b=>b.usage==='terrain').map(b=>[b.id,0]));let declare=0,verse=0,retenu=0,declareRecu=0,terre=0,frais=0;
+  const ajoute=(net,t,r,id)=>{const b=net/(1-t/100);if(t){retenu+=b-net;verse+=net}else{declare+=b;if(r)declareRecu+=b;if(T.has(id))T.set(id,T.get(id)+b)}};
+  for(const x of lignes(d))if(estLoyer(x)&&+x.mois.slice(0,4)===an)ajoute(x.montant,x.retenue||0,true,x.bien);
+  for(const m of douze(an))if(m>=mc)for(const b of d.biens){const r=attendu(b,m)-recu(d,b.id,m);if(r>0)ajoute(r,b.retenue||0,false,b.id)}
+  /* Les dépenses d'un terrain s'enlèvent de son loyer à lui, jamais plus. Ce que le locataire doit n'est pas une dépense */
+  for(const [id,v] of T){terre+=v;frais+=Math.min(v,d.mvts.reduce((s,x)=>s+(x.type==='depense'&&x.bien===id&&!x.pot&&x.charge!=='loc'&&x.date.slice(0,4)===String(an)?x.montant:0),0))}
+  const i=impot(declare,an,terre,frais);
+  return {...i,terre,frais,declare,retenu,brut:declare+verse+retenu,taux:declare?i.total/declare:0,garde:declare?i.total/declare*declareRecu:0};
  }
  function mois(d,m,mc){
   const a=annee(d,+m.slice(0,4),mc);let loyers=0,decl=0,autres=0,dep=0,pot=0,att=0,manque=0,manqueD=0;
@@ -104,16 +115,16 @@ const Calc=(()=>{
   for(const b of d.biens){if(o.bien&&b.id!==o.bien)continue;
    for(let p=periode(b,deb),n=0;n++<400&&p<=ajoutMois(an+'-12',rythme(b)>1?rythme(b)+1:0);p=ajoutMois(p,rythme(b))){const r=arr(attenduP(b,p)-recuP(d,b,p)),du=duP(b,p),q=du?du.slice(0,7):p;if(r>=1&&q>=mc)met(q,{sens:'e',v:r*entier(b,o),d:du,b,p,cat:'Loyer',prevu:1})}}
   for(const e of d.ech||[]){if(o.bien&&e.bien!==o.bien||e.pays==='FR'||!(e.montant>0)||horsBiens(e))continue;const b=d.biens.find(q=>q.id===e.bien);
-   for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=String(an);q=e.freq>0?ajoutDate(q,e.freq):'')met(q.slice(0,7)<mc?mc:q.slice(0,7),{sens:e.type==='entree'?'e':'s',v:e.montant,d:q,e,b,cat:e.cat,prevu:1})}
+   for(let q=e.date,n=0,v=jourVoulu(e);q&&n++<200&&q.slice(0,4)<=String(an);q=e.freq>0?ajoutDate(q,e.freq,v):'')met(q.slice(0,7)<mc?mc:q.slice(0,7),{sens:e.type==='entree'?'e':'s',v:e.montant,d:q,e,b,cat:e.cat,prevu:1})}
   if(!o.bien&&an-1>=+mc.slice(0,4)){const t=Math.round(annee(d,an-1,mc).total);if(t>0)met(an+'-02',{sens:'s',v:t,d:an+'-02-25',cat:'Impôts',prevu:1,pot:an-1})}
   for(const z of M)z.l.sort((a,b)=>(a.d||z.m)<(b.d||z.m)?-1:1);
   return M;
  }
  function analyse(d,an,jour,o={}){
   const mc=jour.slice(0,7),mr=(d.debut||'')>mc?d.debut:mc,A=annee(d,an,mr),y=String(an),dans=x=>x.date.slice(0,4)===y,som=(l,f)=>l.reduce((s,x)=>s+f(x),0);
-  const sort=(a,avec)=>[...d.mvts.filter(x=>x.type==='depense'&&x.date.slice(0,4)===a),...(avec?(d.ech||[]).filter(e=>e.type!=='entree'&&e.pays!=='FR'&&e.montant>0).flatMap(e=>{const l=[];for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=a;q=e.freq>0?ajoutDate(q,e.freq):'')if(q.slice(0,4)===a||q.slice(0,4)<a&&!e.freq&&a===mc.slice(0,4))l.push({...e,date:q,prevu:1});return l}):[])].filter(x=>!horsBiens(x)&&!impotRevenu(x)&&(!o.bien||x.bien===o.bien));
+  const sort=(a,avec)=>[...d.mvts.filter(x=>x.type==='depense'&&x.date.slice(0,4)===a),...(avec?(d.ech||[]).filter(e=>e.type!=='entree'&&e.pays!=='FR'&&e.montant>0).flatMap(e=>{const l=[];for(let q=e.date,n=0,v=jourVoulu(e);q&&n++<200&&q.slice(0,4)<=a;q=e.freq>0?ajoutDate(q,e.freq,v):'')if(q.slice(0,4)===a||q.slice(0,4)<a&&!e.freq&&a===mc.slice(0,4))l.push({...e,date:q,prevu:1});return l}):[])].filter(x=>!horsBiens(x)&&!impotRevenu(x)&&(!o.bien||x.bien===o.bien));
   const D=sort(y,1),DA=sort(String(an-1)),E=d.mvts.filter(x=>x.type==='entree'&&!estLoyer(x)&&dans(x)&&!horsBiens(x));
-  const biens=d.biens.filter(b=>!o.bien||b.id===o.bien).map(b=>{const a=annee({biens:[b],mvts:d.mvts.filter(x=>x.bien===b.id)},an,mr),k=entier(b,o),loyers=a.brut*k,retenu=a.retenu*k,impot=(b.retenue||!A.declare?0:A.total*a.declare/A.declare)*k,dep=som(D.filter(x=>x.bien===b.id),x=>x.montant),autres=som(E.filter(x=>x.bien===b.id),x=>x.montant);return {b,loyers,retenu,impot,dep,autres,net:loyers-retenu-impot-dep+autres}}).filter(x=>x.loyers||x.dep||x.autres);
+  const biens=d.biens.filter(b=>!o.bien||b.id===o.bien).map(b=>{const a=annee({biens:[b],mvts:d.mvts.filter(x=>x.bien===b.id)},an,mr),k=entier(b,o),loyers=a.brut*k,retenu=a.retenu*k,impot=(b.retenue||!A.net?0:A.total*a.net/A.net)*k,dep=som(D.filter(x=>x.bien===b.id),x=>x.montant),autres=som(E.filter(x=>x.bien===b.id),x=>x.montant);return {b,loyers,retenu,impot,dep,autres,net:loyers-retenu-impot-dep+autres}}).filter(x=>x.loyers||x.dep||x.autres);
   const gen=o.bien?0:som(D.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),genE=o.bien?0:som(E.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),t=k=>som(biens,x=>x[k]);
   const cats=[...new Set(D.map(x=>x.cat))].map(c=>{const l=D.filter(x=>x.cat===c);return {cat:c,v:som(l,x=>x.montant),n:l.length,avant:som(DA.filter(x=>x.cat===c),x=>x.montant)}}).sort((a,b)=>b.v-a.v);
   const r={biens:biens.sort((a,b)=>b.net-a.net),loyers:t('loyers'),retenu:t('retenu'),impot:t('impot'),dep:t('dep')+gen,autres:t('autres')+genE,cats,prevu:som(D.filter(x=>x.prevu),x=>x.montant),attendu:0};
@@ -121,7 +132,7 @@ const Calc=(()=>{
   for(const m of douze(an))if(m>=mr)for(const b of d.biens)if(!o.bien||b.id===o.bien)r.attendu+=Math.max(0,attendu(b,m)-recu(d,b.id,m))*entier(b,o);
   return r;
  }
- return {impot,loyer,brut,attendu,recu,annee,mois,enRetard,retards,echus,estLoyer,moisDe,ajoutMois,ajoutDate,ecartMois,douze,p2,rythme,periode,moisP,attenduP,recuP,duP,lignes,tresor,analyse,impotRevenu};
+ return {impot,regle,jourVoulu,loyer,brut,attendu,recu,annee,mois,enRetard,retards,echus,estLoyer,moisDe,ajoutMois,ajoutDate,ecartMois,douze,p2,rythme,periode,moisP,attenduP,recuP,duP,lignes,tresor,analyse,impotRevenu};
 })();
 
 /* Le reste de la vie : dates, choses à faire, projets, et la lecture d'une phrase quand Claude n'est pas joignable. Aucune lecture de la page. */
@@ -132,8 +143,10 @@ const Vie=(()=>{
  const plusJours=(j,n)=>{const d=lit(j);d.setDate(d.getDate()+n);return iso(d)};
  const ecart=(a,b)=>Math.round((lit(b)-lit(a))/864e5);
  const lundi=j=>plusJours(j,-((lit(j).getDay()+6)%7));
- const avance=(j,f)=>f<0?plusJours(j,-f):ajoutDate(j,f);          // f négatif : en jours, positif : en mois
- const apres=(j,f,jour)=>{let d=avance(j,f),n=0;while(d<=jour&&n++<600)d=avance(d,f);return d}; // prochaine fois, jamais dans le passé
+ const avance=(j,f,v)=>f<0?plusJours(j,-f):ajoutDate(j,f,v);          // f négatif : en jours, positif : en mois
+ const apres=(j,f,jour,v=+j.slice(8))=>{let d=avance(j,f,v),n=0;while(d<=jour&&n++<600)d=avance(d,f,v);return d}; // prochaine fois, jamais dans le passé
+ /* La même chose, la fois d'après. Quand le mois est trop court pour son jour, elle retient lequel elle voulait. jour : pas de date déjà passée */
+ const suivant=(o,jour)=>{const {voulu,...r}=o,v=o.freq>0?Calc.jourVoulu(o):0,d=jour?apres(o.date,o.freq,jour,v||undefined):avance(o.date,o.freq,v);return {...r,date:d,...(v>+d.slice(8)?{voulu:v}:{})}};
 
  /* La criticité : 2 critique (amende, argent perdu), 1 important (autre chose attend), 0 normal.
     Un bail à enregistrer ou une taxe municipale n'est qu'« important » (la pénalité est petite), mais remonte trois semaines avant : de loin, une démarche prend du temps.
@@ -229,31 +242,69 @@ const Vie=(()=>{
  /* Une somme à réunir : où on en est, et quand on y sera */
  function objectif(cible,mis,parMois,jour){
   if(!(cible>0))return null;
-  const p=Math.max(0,Math.min(1,(mis||0)/cible)),reste=Math.max(0,cible-(mis||0)),n=reste<=0?0:parMois>0?Math.ceil(reste/parMois):null;
+  const p=Math.max(0,Math.min(1,(mis||0)/cible)),reste=Math.max(0,cible-(mis||0)),m=reste<=0?0:parMois>0?Math.ceil(reste/parMois):null,n=m>1200?null:m; // plus de cent ans : autant dire jamais
   return {p,reste,mois:n,quand:n===null?null:Calc.ajoutMois(jour.slice(0,7),n)};
  }
 
  /* Lire une phrase sans Claude */
  const MOIS=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'],JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
  const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'");
+ /* Devant ou derrière ? -1 : « payé », « reçu » parlent d'un jour passé. 1 : « à payer », « avant le », ou rien de spécial, d'un jour à venir.
+    0, quand la phrase ne tranche pas (une somme toute seule, « est passé », un « paye » sans accent, les deux à la fois) : le jour qui vient de passer s'il a moins de deux mois */
+ const SOUS='paye|regle|achete|depense|debourse|donne|encaisse|touche|vire|verse|rembourse|retire|signe|prete',AUX="\\b(?:ai|as|a|avons|ont|est|sont|etait|ete) (?:deja |bien |tous? |toute?s? )*",
+  FAIT=new RegExp(`\\b(?:recu|percu|vendu|rendu)e?s?\\b|${AUX}(?:${SOUS})e?s?\\b`),FAITA=/(?:pay|r[eéè]gl|achet|d[eé]pens|d[eé]bours|donn|encaiss|touch|vir|vers|rembours|retir|sign|pr[eê]t)ée?s?(?![a-zà-ÿ])/i,
+  PEUT=new RegExp(`\\b(?:${SOUS})e?s?\\b|${AUX}(?:passe|venu|parti|arrive|livre|fini|termine|fait|change|repare|envoye|perdu)e?s?\\b|\\d\\s*(?:€|(?:euros?|eur|dt|dinars?|balles|d)\\b)`),
+  AVANTLE=/\b(?:avant|pour|d'ici|au plus tard|a partir du|jusqu'au)(?: le)? \d/,DEVANT=/\ba (?:payer|regler|faire|rendre|renouveler|envoyer|signer|rappeler|encaisser|recevoir|prevoir)\b|\b(?:avant|d'ici|au plus tard|a partir du|prochaine?s?|echeance|prevue?s?)\b|\bjusqu'a/;
+ function sensDe(s,t){s=s.normalize('NFC');const av=AVANTLE.test(t)||DEVANT.test(t);return /expirée?s?(?![a-zà-ÿ])/i.test(s)?-1:FAIT.test(t)||FAITA.test(s)?av?0:-1:av?1:PEUT.test(t)?0:1}
+ const CHIFFRES={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,douze:12,quinze:15,vingt:20,trente:30},NOMBRES='\\d+|'+Object.keys(CHIFFRES).join('|');
  function dateDe(s,jour){ // {date, trouve}
-  const t=plat(s),an=+jour.slice(0,4);let m;
-  const futur=(j,mo,a)=>{let y=a?(a<100?2000+a:a):an;if(mo<1||mo>12||j<1||j>new Date(y,mo,0).getDate())return '';let d=y+'-'+p2(mo)+'-'+p2(j);if(!a&&d<jour)d=(y+1)+d.slice(4);return d};
+  const t=plat(s),an=+jour.slice(0,4),sens=sensDe(s,t),vrai=(y,mo,j)=>mo>0&&mo<13&&j>0&&j<=new Date(y,mo,0).getDate()?y+'-'+p2(mo)+'-'+p2(j):'';let m;
+  /* Le même jour dans trois ans qui se suivent, ou dans trois mois : derrière, devant, ou le dernier s'il est tout frais */
+  const choix=(L,frais,q=sens)=>{L=L.filter(Boolean).sort();const av=L.filter(d=>d<=jour).at(-1),ap=L.find(d=>d>=jour);return (q<0?av||ap:q>0||!av?ap||av:!ap||ecart(av,jour)<frais(ap)?av:ap)||''};
+  const jm=(j,mo,a)=>a?vrai(a<100?(2000+a>an+20?1900+a:2000+a):a,mo,j):choix([an-4,an-3,an-2,an-1,an,an+1,an+2,an+3,an+4].map(y=>vrai(y,mo,j)),()=>60),jmois=(f,q)=>choix([-2,-1,0,1,2,3].map(i=>{const q=Calc.ajoutMois(jour.slice(0,7),i);return f(+q.slice(0,4),+q.slice(5))}),ap=>ecart(jour,ap),q);
+  const combien=x=>+x||CHIFFRES[x],pas=(n,u)=>u[0]==='j'?plusJours(jour,n):u[0]==='s'?plusJours(jour,7*n):ajoutDate(jour,u[0]==='m'?n:12*n);
+  /* « La crèche ferme du 3 au 7 mai » : ça commence le 3, et la phrase garde ses deux bouts. « Valable du 3 mai 2025 au 3 mai 2028 » : c'est la fin qui compte */
+  const d2=dates2(s,jour);if(d2)return /\b(?:valable|valide|validite|expire|garantie?s?|contrat|bail|assuree?)\b/.test(t)?{date:d2.retour,trouve:d2.trouve}:{date:d2.jour,trouve:''};
   if(m=t.match(/\b(\d{4})-(\d\d)-(\d\d)\b/))return {date:m[0],trouve:m[0]};
-  if(m=t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/)){const d=futur(+m[1],+m[2],m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
-  if(m=t.match(new RegExp('\\b(\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'))){const d=futur(+m[1],MOIS.indexOf(m[2])+1,m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
+  if(m=t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/)){const d=jm(+m[1],+m[2],m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
+  if(m=t.match(new RegExp('\\b(\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'))){const d=jm(+m[1],MOIS.indexOf(m[2])+1,m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
   if(m=t.match(/\bapres-demain\b/))return {date:plusJours(jour,2),trouve:m[0]};
   if(m=t.match(/\bdemain\b/))return {date:plusJours(jour,1),trouve:m[0]};
-  if(m=t.match(/\bhier\b/))return {date:plusJours(jour,-1),trouve:m[0]};
+  if(m=t.match(/\bavant-? ?hier\b/))return {date:plusJours(jour,-2),trouve:m[0]};
+  if(m=t.match(/\bhier(?: soir| matin| midi)?\b/))return {date:plusJours(jour,-1),trouve:m[0]};
+  if(m=t.match(new RegExp(`\\bil y a (${NOMBRES}) (jours?|semaines?|mois|ans?)\\b`)))return {date:pas(-combien(m[1]),m[2]),trouve:m[0]};
+  if(m=t.match(/\b(?:la |le |l')?(semaine|mois|an|annee) derni(?:er|ere)\b/))return {date:pas(-1,m[1]),trouve:m[0]};
   if(m=t.match(/\baujourd'?hui\b|\bce soir\b|\bce matin\b/))return {date:jour,trouve:m[0]};
-  if(m=t.match(/\bdans (\d+|une?|deux|trois|quatre|cinq|six) (jours?|semaines?|mois|ans?)\b/)){const n=+m[1]||{un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6}[m[1]],u=m[2];return {date:u[0]==='j'?plusJours(jour,n):u[0]==='s'?plusJours(jour,7*n):ajoutDate(jour,u[0]==='m'?n:12*n),trouve:m[0]}}
-  if(m=t.match(new RegExp('\\bfin (?:de )?('+MOIS.join('|')+')\\b'))){const mo=MOIS.indexOf(m[1])+1,y=mo<+jour.slice(5,7)?an+1:an;return {date:y+'-'+p2(mo)+'-'+p2(new Date(y,mo,0).getDate()),trouve:m[0]}}
-  if(m=t.match(/\bfin du mois\b/)){return {date:jour.slice(0,8)+p2(new Date(an,+jour.slice(5,7),0).getDate()),trouve:m[0]}}
+  if(m=t.match(new RegExp(`\\bdans (${NOMBRES}) (jours?|semaines?|mois|ans?)\\b`)))return {date:pas(combien(m[1]),m[2]),trouve:m[0]};
+  if(m=t.match(new RegExp('\\bfin (?:de )?('+MOIS.join('|')+')\\b'))){const mo=MOIS.indexOf(m[1])+1;return {date:choix([an-1,an,an+1].map(y=>vrai(y,mo,new Date(y,mo,0).getDate())),()=>60),trouve:m[0]}}
+  if(m=t.match(/\bfin du mois\b/))return {date:jmois((y,mo)=>vrai(y,mo,new Date(y,mo,0).getDate())),trouve:m[0]};
   if(m=t.match(/\b(la )?semaine prochaine\b/))return {date:plusJours(lundi(jour),7),trouve:m[0]};
-  if(m=t.match(new RegExp('\\b('+JOURS.join('|')+')\\b(?: prochain)?'))){let n=(JOURS.indexOf(m[1])-lit(jour).getDay()+7)%7||7;return {date:plusJours(jour,n),trouve:m[0]}}
+  if(m=t.match(new RegExp('\\b('+JOURS.join('|')+')\\b(?: (prochain|dernier)\\b)?'))){const n=(JOURS.indexOf(m[1])-lit(jour).getDay()+7)%7||7,d=m[2]==='dernier'?-1:m[2]?1:sens;return {date:plusJours(jour,d<0||!d&&7-n<n?n-7||-7:n),trouve:m[0]}}
+  if(m=t.match(/\b(?:pour|a|avant|d'ici) noel\b/))return {date:choix([an-1,an,an+1].map(y=>y+'-12-25'),()=>60),trouve:m[0]};
+  if(m=t.match(/\b(?:le|tous les|chaque) (\d{1,2})(?:er)? (?:de chaque|de tous les|du) mois\b/)){const ch=/chaque|tous/.test(m[0]),n=+m[1],d=jmois((y,mo)=>vrai(y,mo,ch&&n<32?Math.min(n,new Date(y,mo,0).getDate()):n),ch?1:sens);if(d)return {date:d,trouve:m[0],...(n>+d.slice(8)?{voulu:n}:{})}}
+  /* « Pour le 20 » : un jour sans son mois */
+  if(m=t.match(/\ble (\d{1,2})(?:er)?(?=\s*(?:$|[,.;:!?)])| (?:a|vers|matin|midi|soir|chez|avec|pour|au) )/)){const d=jmois((y,mo)=>vrai(y,mo,+m[1]),AVANTLE.test(t)?1:sens);if(d)return {date:d,trouve:m[0]}}
   return {date:'',trouve:''};
  }
  const nombre=s=>parseFloat(String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+ /* « 1 250,50 » est un nombre, « 2026 150 » en fait deux : les milliers vont par trois, et une année n'est pas une somme */
+ const NB='(?<![\\d.,])(\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?!\\d)(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)',SOMMEN=new RegExp(NB+"\\s*(€|euros?\\b|eur\\b|balles\\b|dt\\b|dinars?\\b|d\\b(?!'))"),
+  NU=new RegExp('\\b(?:'+['paye','regle','achete','depense','recu','encaisse','touche','verse','vire','rembourse','donne'].join('|')+")e?s?\\b\\D{0,14}?"+NB+'(?![\\d.,]*\\d|\\s*(?:mois|jours?|semaines?|ans?|fois|h\\b|\\/|%))');
+ /* L'argent qui rentre : ce qu'on a reçu, ce que le locataire a payé, ce qu'on « m'a » rendu. Une facture reçue n'en est pas */
+ const AIT='(?:bien |deja |enfin |tout )?(?:paye|regle|verse|vire|donne|rembourse|rendu|envoye|depose)',DEHORS=/\b(?:vire|verse)e?s?\b.*\b(?:a|au|aux|pour|sur|vers)\b/,RECU=/\b(?:recu|encaisse|touche|percu)e?s?\b|\b(?:vire|verse)e?s?\b|\brembourse(?:e?s?) par\b/,PASMOI=new RegExp(`\\blocataires?\\b.{0,40}?\\b(?:a|ont|m'a|m'ont|nous a|nous ont) ${AIT}|\\b(?:m'a|m'ont|nous a|nous ont) ${AIT}`),PAPIERRECU=/\b(?:factures?|avis|courriers?|lettre|devis|amendes?|convocation|colis|appel de (?:fonds|charges)|mise en demeure|echeancier|relance)\b/;
+ /* Un état n'est pas une dépense : ce qu'il y a sur un compte, le chiffre d'un compteur. Elle va dans À retenir, et la carte dit où le noter.
+    Dès qu'un verbe fait bouger l'argent (« mettre », « payer », « virement »), ou qu'une somme revient chaque mois, ce n'en est plus un */
+ const BOUGE=/\b(?:mett?re|met|mets|mis|verse[rz]?|versement|vire[rz]?|virements?|depose[rz]?|depot|transfer(?:er?|t)|retire[rz]?|retrait|paye[rz]?|regle[rz]?|frais|agios|preleve\w*|ouvrir|ferme[rz]?|clotur\w+|aliment\w+|place[rz]?|ajoute[rz]?|epargner|dois|doit|manque)\b/,GESTEC=/\b(?:relever|changer|reparer|remplacer|appeler|installer|demander|envoyer|verifier|ouvrir|fermer|prendre|noter|acheter|payer?|regler?)\b/,
+  TIRELIRE='(?:comptes?|livrets?(?! (?:de famille|scolaire))|epargne|pel|cel|ldds?|assurance[- ]vie)',DEV='(?:€|euros?|eur|dt|dinars?|d)(?![a-z])',
+  SOLDE=[`\\bsoldes? (?:du|de|des|sur)\\b.*\\b${TIRELIRE}\\b.*\\d`,`^(?:(?:le|la|mon|ma|notre|nos) |l')?${TIRELIRE}\\b[^,;]*? (?:est|sont) (?:a|de) \\d`,`\\b(?:il (?:y a|reste|me reste|nous reste)|j'ai|on a|nous avons) \\d[^;]*?${DEV}.*\\bsur (?:(?:le|la|les|mon|ma|mes|notre|nos) |l')${TIRELIRE}\\b`,
+   `^(?:(?:le|la|mon|ma|notre|nos) |l')?(?:comptes? (?:courants?|joints?|communs?|epargne|perso\\w*|pro|bancaires?|en \\S+|a \\S+)|livrets?(?! (?:de famille|scolaire))|epargne|pel|cel|ldds?)\\b[^,;\\d]*\\d[\\d \\u00a0\\u202f.,]*${DEV}$`].map(x=>new RegExp(x)),
+  COMPTEUR=/\b(?:compteurs?|index)\b.*\d|\breleves? (?:d'|de l'|de |du )?(?:eau|elec\w*|gaz|steg|sonede)\b.*\d/;
+ const etat=(t,m,rythme)=>!rythme&&!BOUGE.test(t)&&SOLDE.some(r=>r.test(m.trim()))?{sujet:'argent',pourquoi:'Pour changer un solde : la page Argent, « Mettre à jour les soldes ».'}:COMPTEUR.test(m)&&!SOMMEN.test(m)&&!GESTEC.test(t)?{sujet:'logement',pourquoi:'Pour noter un relevé : le Menu, « Compteurs ».'}:null;
+ /* « Le loyer du garage » : un seul de ses biens porte ce mot, c'est lui. Deux « villa », et on demande */
+ const parNom=(t,biens)=>{const l=biens.filter(b=>mots(b.nom).some(m=>m.length>3&&!/^(?:petite?|grande?|vieux|vieille|nouveau|nouvelle|premiere?|seconde?)$/.test(m)&&entier(t,m)));return l.length===1?l[0]:null};
+ const mots=n=>plat(n||'').split(/[^a-z0-9]+/).filter(m=>m.length>2&&!/^(ben|bent|bel|mme|monsieur|madame|ste|societe|sarl|suarl|les|des|entreprise|cabinet|famille)$/.test(m)),entier=(t,n)=>new RegExp('(^|[^a-z0-9])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(t);
+ /* Le mois qu'un loyer règle, quand il est dit à côté de la date : « reçu le 5 janvier le loyer de décembre ». Le plus proche de ce nom */
+ const moisLoyer=(t,jour)=>{const m=t.match(new RegExp('\\b('+MOIS.join('|')+')(?: (20\\d\\d)(?!\\s*(?:d\\b|dt|dinars?|€|eur)))?\\b'));if(!m)return '';const mo=p2(MOIS.indexOf(m[1])+1),loin=x=>Math.abs(Calc.ecartMois(jour.slice(0,7),x)),an=+jour.slice(0,4);return m[2]?m[2]+'-'+mo:[an-1,an,an+1].map(y=>y+'-'+mo).sort((a,b)=>loin(a)-loin(b))[0]};
 
  /* Une tâche qui demande une information : la fiche où cette information se range, ou une simple réponse à noter.
     « Noter l'assurance de la voiture » ouvre l'assurance de la voiture ; « Vérifier s'il y a un robinet » attend un oui ou un non */
@@ -293,16 +344,19 @@ const Vie=(()=>{
  const datees=(etapes,le,jour)=>{let k=0;return etapes.map(([t,n])=>{if(!le||n===null||n===undefined)return [t,''];const d=plusJours(le,-n);if(d>jour)return [t,d];const e=plusJours(jour,k++);return [t,e<le?e:jour<le?plusJours(le,-1):jour]})};
  /* « du 13 au 20 février » : le départ et le retour */
  function dates2(s,jour){
-  const m=plat(s).match(new RegExp('\\bdu (\\d{1,2})(?:er)?(?: ('+MOIS.join('|')+'))? au (\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'));if(!m)return null;
-  const fin=dateDe(`${m[3]} ${m[4]}${m[5]?' '+m[5]:''}`,jour).date;if(!fin)return null;let mo=m[2]?MOIS.indexOf(m[2])+1:+fin.slice(5,7),y=+fin.slice(0,4);if(!m[2]&&+m[1]>+m[3]){mo--;if(!mo){mo=12;y--}}else if(mo>+fin.slice(5,7))y--;
+  const m=plat(s).match(new RegExp('\\bdu (\\d{1,2})(?:er)?(?: ('+MOIS.join('|')+')(?: (\\d{4}))?)? au (\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'));if(!m)return null;
+  const fin=dateDe(`${m[4]} ${m[5]}${m[6]?' '+m[6]:''}`,jour).date;if(!fin)return null;let mo=m[2]?MOIS.indexOf(m[2])+1:+fin.slice(5,7),y=+m[3]||+fin.slice(0,4);if(!m[2]&&+m[1]>+m[4]){mo--;if(!mo){mo=12;y--}}else if(!m[3]&&mo>+fin.slice(5,7))y--;
   const d=y+'-'+p2(mo)+'-'+p2(+m[1]);return d<=fin?{jour:d,retour:fin,trouve:m[0]}:null;
  }
+ /* La somme d'une phrase, une fois retirés le nom du bien, la date, et une année suivie d'un nombre : {montant, devise, trouve}, ou null */
+ const sans=(x,q)=>{const i=q?x.indexOf(q):-1;return i<0?x:x.slice(0,i)+' ; '+x.slice(i+q.length)},horsDate=(t,trouve)=>sans(t,trouve).replace(/\b(?:19|20)\d\d(?=\s+\d)/g,' ; ');
+ function sommeDe(s,jour){const t=plat(s),m=horsDate(t,jour?dateDe(s,jour).trouve:'').match(SOMMEN);return m?{montant:nombre(m[1]),devise:/^[€eb]/.test(m[2])?'€':'D',trouve:m[0]}:null}
  function lire(texte,jour,biens,projets=[]){
   const out=[];
-  for(const brut of texte.split(/\n+|\s*;\s*/)){
+  for(const brut of texte.normalize('NFC').split(/\n+|\s*;\s*/)){
    const s0=brut.replace(/^[\s\-•*]+/,'').trim();if(!s0)continue;
    const dit=plat(s0).match(/\b(urgente?|critique|importante?)\b/)?.[1],cr=dit?{crit:dit[0]==='i'?1:2}:{},s=dit?s0.replace(/[\s,:!]*\b(tr[eè]s )?(urgente?|critique|importante?)\b[\s,:!]*/i,' ').trim()||s0:s0;
-   const t=plat(s),{date,trouve}=dateDe(s,jour);
+   const t=plat(s),{date,trouve,voulu}=dateDe(s,jour),V=voulu?{voulu}:{};
    /* « Anniversaire de Karim le 12 mars 1990 », puis « Cadeau pour Karim : un carnet » */
    const an=t.match(/^(?:noter |ajouter )?(?:l')?anniv(?:ersaire)?s?\b\s*(?:de la |de l'|des |du |de |d'|:)?\s*/);
    if(an&&!/\b(organiser|preparer|fete)\b/.test(t)){let q=s.slice(an[0].length);if(trouve){const i=plat(q).indexOf(trouve);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+trouve.length)}
@@ -315,37 +369,65 @@ const Vie=(()=>{
    if(pj||lance&&mo){const b=t.match(/\bbudget (?:de )?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(?:€|euros?)?/),d2=dates2(s,jour);let q=s;for(const x of [d2?d2.trouve:trouve,b&&b[0]])if(x){const i=plat(q).indexOf(x);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+x.length)}
     q=q.replace(/^projet\s*:?\s*/i,'').replace(/^(préparer|preparer|organiser|planifier|lancer)\s+/i,'').replace(/^(les |nos |mes |le |la |l['’]|un |une |mon |ma |notre )/i,'').replace(/[\s,]*\b(le|du|au|avec un|avec|pour le|avant le|dès le)\s*$/i,'').replace(/\s+/g,' ').replace(/[\s,.:]+$/,'').trim();
     out.push({genre:'projet',titre:maj(q)||maj(s),jour:d2?d2.jour:date&&date>jour?date:'',retour:d2?d2.retour:'',budget:b?nombre(b[1]):null,modele:mo?mo.id:''});continue}
-   const bien=biens.filter(b=>new RegExp('(^|[^a-z0-9])'+plat(b.nom).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(t)).sort((a,b)=>b.nom.length-a.nom.length)[0];
-   const mt=(bien?t.replace(plat(bien.nom),' ; '):t).match(/(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(€|euros?|eur\b|dt\b|dinars?|d\b)/)||null,nu=mt?null:(bien?t.replace(plat(bien.nom),' ; '):t).match(/\b(?:paye|regle|achete|depense|recu|encaisse|touche)e?s?\b\D{0,14}?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)(?!\s*(?:mois|jours?|ans?|h\b|\/|%))/),montant=mt?nombre(mt[1]):nu?nombre(nu[1]):NaN,devise=nu?(bien?'D':'€'):mt?(/^(€|e)/.test(mt[2])?'€':'D'):'';
-   const rythme=/\b(par mois|chaque mois|tous les mois|mensuel|mensuelle|le mois)\b|\/ ?mois\b/.test(t)?1:/\b(par an|chaque annee|tous les ans|annuel|annuelle)\b|\/ ?an\b/.test(t)?12:0,sem=t.match(new RegExp('\\b(?:chaque|tous les) ('+JOURS.join('|')+')s?\\b'));
-   const passe=/\b(paye|payee|payes|regle|reglee|achete|achetee|depense|debourse|donne)\b/.test(t),recu=/\b(recu|recue|encaisse|touche|vire|virement recu)\b/.test(t),duu=/\b(payer|regler|facture|echeance|a payer|renouveler)\b/.test(t);
-   if(montant>0&&rythme&&!passe&&!recu){const ti=titreDe(s.replace(/\b(par mois|chaque mois|tous les mois|par an|chaque année|tous les ans)\b|\/ ?(mois|an)\b/gi,' '),[mt[0],trouve,devise==='D'&&bien&&bien.nom]);
-    out.push(devise==='D'?{genre:'avenir',titre:ti,montant,devise,date:date>jour?date:ajoutDate(jour.slice(0,8)+'01',1),bien:bien?bien.id:'',cat:catDe(t),freq:rythme}:{genre:'mensuel',titre:ti,montant,devise,sens:/\b(salaire|paie|prime|revenu|pension|allocation|caf)\b/.test(t)?'entree':'depense',freq:rythme});continue}
+   const rythme=/\b(par mois|chaque mois|tous les mois|mensuel|mensuelle|le mois|(?:tous les|chaque) \d{1,2}(?:er)? du mois)\b|\/ ?mois\b/.test(t)?1:/\b(par an|chaque annee|tous les ans|annuel|annuelle)\b|\/ ?an\b/.test(t)?12:0,ou=etat(t,horsDate(t,trouve),rythme);
+   if(ou){out.push({genre:'info',titre:maj(s),nom:maj(s),valeur:'',...ou});continue}
+   const parle=/\b(?:loyers?|locataires?)\b/.test(t),paieLui=new RegExp(`^(?:(?:le|la|les) |l')?(?:\\S+ ){1,3}a ${AIT}`).test(t),nomme=biens.filter(b=>entier(t,plat(b.nom))).sort((a,b)=>b.nom.length-a.nom.length)[0]||(parle||paieLui)&&parNom(t,biens)||undefined,rend=/\b(?:rembourse|rendu)/.test(t)&&!/\bloyers?\b/.test(t),loc=!nomme&&biens.find(b=>mots(b.locataire).some(m=>entier(t,m)))||null;
+   const tm=horsDate(nomme?sans(t,plat(nomme.nom)):t,trouve),mt=tm.match(SOMMEN),enE=!!mt&&/^[€eb]/.test(mt[2]);
+   const sem=t.match(new RegExp('\\b(?:chaque|tous les) ('+JOURS.join('|')+')s?\\b')),duu=/\b(payer|regler|facture|echeance|a payer|renouveler)\b/.test(t);
+   const recu=(RECU.test(t)&&!PAPIERRECU.test(t)&&!DEHORS.test(t))||PASMOI.test(t)||!!loc&&!/\b(?:j'ai|on a|nous avons)\b/.test(t)&&new RegExp('\\ba '+AIT).test(t)||!!nomme&&paieLui,loues=biens.filter(b=>(b.loyers||[]).some(p=>+p.montant>0));
+   /* « Loyer Lac 2 480 D » : pas de verbe, mais un de ses biens et une somme. C'est un loyer qui est rentré */
+   const entete=!!nomme&&/^loyers?\b/.test(t)&&!enE&&!duu&&!rythme,seul=entete&&!mt?tm.match(new RegExp(NB+'\\s*$')):null;
+   /* Un loyer : le bien est dit, ou c'est celui de ce locataire, ou un seul est loué, ou un seul attend cette somme */
+   const n0=mt?null:seul||tm.match(NU),nu=n0&&!(!seul&&nombre(n0[1])<=30&&/^\s+[a-z]{3,}[sx]\b/.test(tm.slice(n0.index+n0[0].length)))?n0:null,montant=mt?nombre(mt[1]):nu?nombre(nu[1]):NaN; // « Acheté 2 pneus » : on les compte, ce n'est pas un prix
+   const juste=b=>{const p=Calc.periode(b,jour.slice(0,7));return Math.abs(Calc.attenduP(b,p)-montant)<1},meme=loues.filter(juste),
+    loyerDe=recu&&!rend&&(parle||nomme&&paieLui||loc&&!enE&&!/\b(?:rembourse|rendu|prete)/.test(t))?nomme||loc||(enE?null:loues.length===1?loues[0]:meme.length===1?meme[0]:null):entete&&(mt||seul)?nomme:null,bien=nomme||loyerDe,devise=nu?(bien?'D':'€'):mt?(enE?'€':'D'):'';
+   /* Le projet nommé dans la phrase la suit. Avec un bien, non : la dépense sortirait du compte de ce bien */
+   const pr=projets.find(p=>plat(p.nom).length>3&&t.includes(plat(p.nom))),avecP=pr&&!bien?{projet:pr.id}:{};
+   const passe=!PASMOI.test(t)&&!((loc||nomme&&paieLui)&&recu)&&(/\b(?:paye|regle|achete|depense|debourse|donne)e?s?\b/.test(t)||DEHORS.test(t));
+   /* « Loyer Lac 2 480 D par mois » dit ce que vaut le loyer : ce n'est ni une dépense, ni un loyer reçu */
+   if(nomme&&rythme&&parle&&montant>0&&!enE&&!passe&&!recu){out.push({genre:'tache',titre:maj(s),date:'',projet:'',bien:nomme.id,sur:1,pourquoi:'Pour changer ce que vaut ce loyer, ouvre la fiche du bien.',...cr});continue}
+   /* « Nouveau locataire, 350 D par mois » : ce qui va rentrer, pas ce qu'on paie. Ça se range dans le bail */
+   if(rythme&&montant>0&&!passe&&!recu&&/\b(?:nouveau|nouvelle|le|la|mon|ma|un|une) locataires?\b/.test(t)&&!/\bassurance\b/.test(t)){out.push({genre:'tache',titre:maj(s),date:'',projet:'',...(nomme?{bien:nomme.id}:{}),sur:1,pourquoi:'Pour un nouveau locataire, ouvre la fiche du bien.',...cr});continue}
+   const epargne=/^(?:mettre|garder|epargner|economiser)\b/.test(t); // « Mettre 100 euros de côté chaque mois » : une habitude, pas un abonnement
+   if(montant>0&&rythme&&!passe&&!recu&&!epargne){const ti=titreDe(s,[mt?.[0],trouve,(t.match(/\b(?:par mois|chaque mois|tous les mois|par an|chaque annee|tous les ans)\b|\/ ?(?:mois|an)\b/)||[])[0],devise==='D'&&bien&&bien.nom]);
+    out.push(devise==='D'?{genre:'avenir',titre:ti,montant,devise,date:date>jour?date:ajoutDate(jour.slice(0,8)+'01',1),bien:bien?bien.id:'',cat:catDe(t),freq:rythme,...V}:{genre:'mensuel',titre:ti,montant,devise,sens:/\b(salaire|paie|prime|revenu|pension|allocation|caf)\b/.test(t)?'entree':'depense',freq:rythme});continue}
    if(date&&/\b(expire|valable|valide|jusqu'au|jusqu'a|se termine|validite)\b/.test(t)&&!(montant>0)){out.push({genre:'papier',titre:titreDe(s.replace(/\b(qui )?(expire|valable|valide|se termine|fin de validité)\b|\bjusqu['’]au?\b/gi,' '),[trouve]),fin:date,bien:bien?bien.id:''});continue}
+   /* Sans montant, c'est le loyer prévu. Sans mois, l'appli prend celui qui manque */
+   if(loyerDe&&!passe){out.push({genre:'loyer',bien:loyerDe.id,montant:montant>0&&devise!=='€'?montant:null,date:date&&date<=jour?date:jour,mois:moisLoyer(sans(t,trouve),jour),titre:'Loyer '+loyerDe.nom});continue}
+   if(recu&&rend&&parle&&!(montant>0)){out.push({genre:'tache',titre:maj(s),date:'',projet:'',...(nomme?{bien:nomme.id}:{}),sur:1,pourquoi:'Pour le noter : la page du bien, puis « Remboursé » à côté de la somme.',...cr});continue}
+   if(recu&&!rend&&!passe&&parle&&!enE&&loues.length>1){out.push({genre:'tache',titre:`Loyer reçu${montant>0?`, ${(mt||nu)[1].trim()} D`:''} : de quel bien ?`,date:'',projet:'',sur:1});continue}
    if(montant>0&&(passe||recu)&&!(duu&&!passe&&!recu)){
-    if(recu&&/\bloyers?\b/.test(t)&&bien){out.push({genre:'loyer',bien:bien.id,montant:devise==='€'?null:montant,date:date&&date<=jour?date:jour,mois:(date||jour).slice(0,7),titre:'Loyer '+bien.nom});continue}
-    out.push({genre:recu&&!passe?'entree':'depense',titre:titreDe(s,[mt?mt[0]:nu[1],trouve,bien&&bien.nom]),montant,devise,date:date||jour,bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t)});continue}
-   if(montant>0&&(duu||date>jour)){out.push({genre:'avenir',titre:titreDe(s,[mt?mt[0]:'',trouve]),montant,devise,date:date||plusJours(jour,30),bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t)});continue}
+    out.push({genre:recu&&!passe?'entree':'depense',titre:titreDe(s,[mt?mt[0]:nu[1],trouve,bien&&bien.nom]),montant,devise,date:!dates2(s,jour)&&date||jour,bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t),...avecP});continue}
+   if(montant>0&&(duu||date>jour)){out.push({genre:'avenir',titre:titreDe(s,[mt?mt[0]:'',trouve]).replace(/\s+(?:(?:est|sont|reste) )?à (?:payer|régler)$/i,''),montant,devise,date:date||plusJours(jour,30),bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t),...avecP});continue}
    if(/^(idee|id)\b\s*:?/.test(t)){out.push({genre:'idee',titre:maj(s.replace(/^\S+\s*:?\s*/,''))});continue}
-   const pr=projets.find(p=>plat(p.nom).length>3&&t.includes(plat(p.nom)));
    const fq=sem||/\b(chaque semaine|toutes les semaines)\b/.test(t)?-7:rythme;let q=date;if(sem){const n=(JOURS.indexOf(sem[1])-lit(jour).getDay()+7)%7||7;q=plusJours(jour,n)}
-   out.push({genre:'tache',titre:titreDe(fq?s.replace(/\b(chaque|tous les|toutes les) [a-zéû]+\b/i,' '):s,[sem?'':trouve]),date:q||(fq?jour:''),projet:pr?pr.id:'',...(fq?{freq:fq}:{}),...cr});
+   out.push({genre:'tache',titre:titreDe(s,[sem?'':trouve,fq&&(t.match(/\b(?:chaque|tou(?:s|tes) les) [a-z]+\b/)||[])[0]]),date:q||(fq?jour:''),projet:pr?pr.id:'',...(bien?{bien:bien.id}:{}),...(fq?{freq:fq}:{}),...(fq>0?V:{}),...cr});
   }
   return out;
  }
  const maj=s=>s?s[0].toUpperCase()+s.slice(1):s;
- function titreDe(s,enleve){ // retire le montant et la date de la phrase
-  let r=s;for(const e of enleve)if(e){const i=plat(r).indexOf(plat(e));if(i>=0)r=r.slice(0,i)+' '+r.slice(i+e.length)}
-  r=r.replace(/\s+/g,' ').replace(/^(j'ai|j’ai|on a)\s+/i,'').replace(/^(payé|payée|réglé|réglée|reçu|acheté|dépensé)\s+/i,'').replace(/^(penser à|pense à|il faut|faut|je dois|rappelle-moi de|rappelle moi de|ne pas oublier de|ne pas oublier d')\s+/i,'')
-   .replace(/\s+(avant|pour|le|la|du|de|d'|d’|au|à|en|sur|dès|chez)(\s+(le|la|l'|l’|les))?\s*$/i,'').replace(/^(de|d'|d’|du|pour|le|la)\s+/i,'').replace(/[\s,.:]+$/,'').trim();
-  return maj(r)||maj(s);
+ /* Un verbe conjugué : la phrase garde son début, « Le petit a rendez-vous », « La voisine s'appelle Monique » */
+ const CONJ=/ (?:a|as|ai|ont|est|sont|etait|va|vont|doit|veut|peut|fait|part|passe|ferme|ouvre|tombe|commence|arrive|revient|vient|aime|ne|n'\S+|s'appelle)(?= |$)/;
+ /* Le nom de la chose : la phrase sans sa somme ni sa date, et sans le petit mot qui les annonçait (« avant le », « de ») */
+ const coupe=(r,e)=>{const i=e?plat(r).indexOf(plat(e)):-1;return i<0?null:[r.slice(0,i).replace(/(^|\s)(?:(?:avant|pour|dès|depuis|d['’]ici|jusqu['’]au?|à partir)(?:\s+(?:les?|la|du|au))?|du|de|d['’]|les?|la|au|à|en)\s*$/i,'$1').trim(),r.slice(i+e.length)]},
+  moment=m=>({midi:' à midi',matin:', le matin',soir:', le soir'})[m.trim().toLowerCase()]||', l’après-midi'; // « samedi soir » : le soir reste écrit
+ /* « Il faut que je rappelle », « j'ai oublié d'appeler », « penser à » : on garde le geste, pas le remords */
+ const geste=r=>r.replace(/^(?:il )?(?:faut|faudra|faudrait) que (?:je |j['’]|on |tu |nous )/i,'').replace(/^(?:j['’ ]ai |on a |ne pas |pas )?(?:encore )?oubli(?:é|er|e) (?:de |d['’ ])/i,'').replace(/^(?:(?:il )?(?:faut|faudra|faudrait) )?(?:penser|pense) (?:à la |à l['’]|à |aux? )/i,'')
+  .replace(/^(?:je dois|on doit|rappelle[- ]moi de)\s+|^rappelle[- ]moi d['’]/i,'').replace(/^(?:il )?(?:faut|faudra|faudrait) (?=(?:un|une|des) |[a-zà-ÿ]+(?:er|ir|re|oir)(?:\s|$))/i,'');
+ function titreDe(s,enleve){
+  let r=s;for(const e of enleve){const c=coupe(r,e);if(!c)continue;const [av,f]=c,h=f.match(/^\s+(matin|soir|après-midi|midi)(?![a-zà-ÿ])/i),q=h?moment(h[1]):'',ap=f.slice(h?h[0].length:0).trim();r=av?av+q+(/^[,.:;]/.test(ap)?'':' ')+ap:ap+q}
+  r=geste(r.replace(/\s+/g,' ').trim().replace(/[\s,.:;]+$/,'').replace(/^[\s,.:;]+/,'')).replace(/^(?:j['’ ]ai|on a)\s+/i,'').replace(/^(?:payé|réglé)e?\s+|^(?:reçu|acheté|dépensé)\s+|^mis (?=de |d['’])/i,'')
+   .replace(/(?<!(?:^|\s)(?:à|a|vers|dès|de|avant|après|pour)) (\d{1,2} ?h(?: ?\d\d)?)(?=$|[\s,])/i,' à $1')
+   .replace(/\s+c['’]est$/i,'').replace(/\s+(?:avant|pour|le|la|du|de|d['’]|au|à|en|sur|dès|chez)(?:\s+(?:le|la|l['’]|les))?\s*$/i,'');
+  if(!CONJ.test(plat(r)))r=r.replace(/^(?:de |d['’]|du |pour |les? |la )/i,'');
+  r=r.replace(/[\s,.:;]+$/,'').trim();return maj(r)||maj(s);
  }
  const CATS=[['Travaux',/plomb|peint|elec|travaux|macon|serrur|toit|repar|artisan|carrel/],['Syndic',/syndic/],['STEG',/\bsteg\b|electricite|\bgaz\b/],['SONEDE',/sonede|\beau\b/],['Internet',/internet|fibre|\bbox\b|forfait|telephone|mobile/],['Assurance',/assur/],['Impôts',/impot|taxe|fisc|amende/],['Banque',/banque|frais de compte|agios/],['Voiture',/voiture|garage|essence|gasoil|vidange|pneu|peage|parking/]];
  const catDe=t=>(CATS.find(c=>c[1].test(t))||['Autre'])[0];
  /* Des rendez-vous au format des calendriers : { t: titre, d: jour }, à 9 h, avec une sonnerie. an : toute la journée et chaque année, avec un second rappel « avant » jours plus tôt.
     L'identifiant dépend du titre et du jour : ajouter deux fois la même chose ne la double pas dans les calendriers qui savent faire */
  function ics(l,jour){
-  const tx=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n'),n=j=>j.replace(/-/g,''),poids=c=>{const x=c.codePointAt(0);return x<128?1:x<2048?2:x<65536?3:4},cle=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  const tx=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\r\n?|\n/g,'\\n'),n=j=>j.replace(/-/g,''),poids=c=>{const x=c.codePointAt(0);return x<128?1:x<2048?2:x<65536?3:4},cle=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
   const pli=s=>{let o='',k=0;for(const c of s){const w=poids(c);if(k+w>74){o+='\r\n ';k=1}o+=c;k+=w}return o},L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mon cockpit//FR','CALSCALE:GREGORIAN'];
   for(const e of l){const sonne=q=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(e.t),'TRIGGER:'+q,'END:VALARM'];
    L.push('BEGIN:VEVENT',`UID:${n(e.d)}-${cle(e.t+(e.an?'|an':''))}@mon-cockpit`,`DTSTAMP:${n(jour)}T000000Z`,...(e.an?['DTSTART;VALUE=DATE:'+n(e.d),'DTEND;VALUE=DATE:'+n(plusJours(e.d,1)),'RRULE:FREQ=YEARLY','TRANSP:TRANSPARENT']:[`DTSTART:${n(e.d)}T090000`,`DTEND:${n(e.d)}T091500`]),
@@ -361,7 +443,7 @@ const Vie=(()=>{
   const m=Math.floor(n/1000),r=n%1000;return (m>1?lettres(m,1)+' ':'')+'mille'+(r?' '+lettres(r):'');
  }
  const enLettres=v=>{const e=Math.floor(v+1e-9),m=Math.round((v-e)*1000);return lettres(e)+(e>1?' dinars':' dinar')+(m?' et '+lettres(m)+(m>1?' millimes':' millime'):'')};
- return {iso,plusJours,ecart,lundi,avance,apres,focus,avenir,cleDe,objectif,lire,dateDe,plat,maj,catDe,AVANT,critTexte,critDe,critDu,lettres,enLettres,neLe,duree,prochaine,fete,AVANT_FETE,AUTO,releves,releverLe,conso,revision,presse,MODELES,modeleDe,datees,ics,remplir,dernierFait,SILENCE,loyersTard};
+ return {iso,plusJours,ecart,lundi,avance,apres,suivant,focus,avenir,cleDe,objectif,lire,dateDe,plat,maj,catDe,AVANT,critTexte,critDe,critDu,sommeDe,titreDe,geste,coupe,moment,CONJ,lettres,enLettres,neLe,duree,prochaine,fete,AVANT_FETE,AUTO,releves,releverLe,conso,revision,presse,MODELES,modeleDe,datees,ics,remplir,dernierFait,SILENCE,loyersTard};
 })();
 if(typeof module!=='undefined')module.exports={Calc,Vie};
 </script>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>SofAI</title>
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2G51q1d28pNInCKV9xBKxF3pFjB5R7o3D/YtE3/BYao=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-5+yM1PDnq2PI6SLXnZDODZKraapLOYAHVuFv5pdX+F4=' 'sha256-DJQBjATzIct5EgEd69ma/ZD3PIUpfMGvyA9DAE2w7lA=' 'sha256-FtjijHe1Un+rpjOE7cLjDo1b4SZYvtGHmYk8YpNjEtk=' 'sha256-IaoN+kAN8s4meMevzbHuIphpJ2tpygUQvWiyGiuSF1Q=' 'sha256-iEFQgBrFgE/2SWNVrLzIb0jXBNnita9vdMvxnrD9MOI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vdEKuw5dEBXGxeDiVZXz6cP1DHUyNcOKTDVdUpmoiY=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-DHQQmd9LnwE0zOMZWdXNodB1NBRUU/RtNWZFChV9vFc=' 'sha256-EWC8bngjHUl0aUXTvSQN7lPaxyJpXybXvSdMxbeG+8I=' 'sha256-TlIEcsHKUYoKupj92smLN2ijg3+sX/zraT+T4MjbQ2A=' 'sha256-UR5ehKjXNqW/TIsqNM9KAmrJkhqm5ZNYHJazgEPc+X4=' 'sha256-WC+DRNGQ6U5KuJHdHu9yHMru4pScmENSaUPFhc93cu0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="description" content="SofAI range une vie : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1c42">
@@ -111,19 +111,27 @@ body[data-e="4"] :is(#ville,#terre),body[data-e="7"] :is(#ville,#terre),body[dat
 
 <script>/* Tous les calculs, sans rien lire de la page. d = {biens, mvts}, mc = mois en cours 'AAAA-MM'.
    Un bien avec retenue (15 % versés par le locataire) est réglé par cette retenue : il n'entre pas dans l'impôt à payer.
-   Les autres loyers : forfait de 25 % enlevé, barème, puis contribution sociale (0,5 % jusqu'en 2026, 1 % ensuite). */
+   Les autres loyers : le forfait enlevé (ou les vraies dépenses, pour un terrain), le barème, puis la contribution sociale, selon les règles de l'année des loyers (REGLES). */
 const Calc=(()=>{
- const TRANCHES=[[5000,0],[10000,.15],[20000,.25],[30000,.30],[40000,.33],[50000,.36],[70000,.38],[Infinity,.40]], FORFAIT=.25;
- const contribution=an=>an>=2027?.01:.005;
+ /* Les règles, par année de loyers. Une loi nouvelle ajoute une ligne en haut : les années déjà déclarées gardent les leurs.
+    Barème : lois de finances 2017 (article 14) et 2025. Forfait : 25 % dès les loyers de 2024 (loi de finances 2025, article 39, note commune 4/2025) ; avant, 20 %, et les
+    réparations s'enlevaient en plus, ce qui n'est pas compté ici. Contribution sociale : 1 % depuis 2018, 0,5 % de 2023 à 2026, 1 % à partir de 2027 */
+ const B2017=[[5000,0],[20000,.26],[30000,.28],[50000,.32],[Infinity,.35]],B2025=[[5000,0],[10000,.15],[20000,.25],[30000,.30],[40000,.33],[50000,.36],[70000,.38],[Infinity,.40]];
+ const REGLES=[[2027,B2025,.25,.01],[2025,B2025,.25,.005],[2024,B2017,.25,.005],[2023,B2017,.20,.005],[2018,B2017,.20,.01]].map(([depuis,bareme,forfait,contribution])=>({depuis,bareme,forfait,contribution}));
+ const regle=an=>REGLES.find(r=>an>=r.depuis)||REGLES.at(-1);
  const p2=n=>String(n).padStart(2,'0');
  const ajoutMois=(m,n)=>{const [a,b]=m.split('-').map(Number),t=a*12+b-1+n;return Math.floor(t/12)+'-'+p2(t%12+1)};
- const ajoutDate=(j,n)=>{const m=ajoutMois(j.slice(0,7),n),[a,b]=m.split('-').map(Number);return m+'-'+p2(Math.min(+j.slice(8),new Date(a,b,0).getDate()))};
+ /* v : le jour voulu, quand la date de départ n'a pas pu l'avoir. Le 31 tombe le 28 en février, et revient au 31 en mars */
+ const ajoutDate=(j,n,v)=>{const m=ajoutMois(j.slice(0,7),n),[a,b]=m.split('-').map(Number);return m+'-'+p2(Math.min(v||+j.slice(8),new Date(a,b,0).getDate()))};
+ /* Le jour voulu d'une chose qui revient. Le sien (voulu) ne compte que si elle est au bout d'un mois trop court : une date changée à la main gagne toujours */
+ const jourVoulu=o=>{const [a,b,c]=o.date.split('-').map(Number);return o.voulu>c&&c===new Date(a,b,0).getDate()?o.voulu:c};
  const douze=an=>Array.from({length:12},(_,i)=>an+'-'+p2(i+1));
- function impot(loyers,an){ // impôt d'une personne sur des loyers qu'elle déclare
-  const net=loyers*(1-FORFAIT);let t=0,b=0;
-  for(const [h,x] of TRANCHES){t+=Math.max(0,Math.min(net,h)-b)*x;b=h}
-  const c=net>5000?net*contribution(an):0;
-  return {net,bareme:t,contribution:c,total:net>5000?t+c:0};
+ /* terre : la part de ces loyers qui vient d'un terrain. Pas de forfait pour elle : ses vraies dépenses de l'année s'enlèvent (frais), code de l'IRPP, article 28, II */
+ function impot(loyers,an,terre=0,frais=0){ // impôt d'une personne sur des loyers qu'elle déclare
+  const r=regle(an),net=(loyers-terre)*(1-r.forfait)+terre-frais;let t=0,b=0;
+  for(const [h,x] of r.bareme){t+=Math.max(0,Math.min(net,h)-b)*x;b=h}
+  const c=net>5000?net*r.contribution:0;
+  return {net,bareme:t,contribution:c,total:net>5000?t+c:0,regle:r};
  }
  const loyer=(b,m)=>{let v=0;for(const p of [...(b.loyers||[])].sort((x,y)=>x.depuis<y.depuis?-1:1))if(p.depuis<=m)v=+p.montant||0;return v};
  const brut=(b,m)=>loyer(b,m)*(b.part??100)/100;
@@ -149,11 +157,14 @@ const Calc=(()=>{
  const recu=(d,id,m)=>{let s=0;for(const x of lignes(d))if(estLoyer(x)&&x.bien===id&&x.mois===m)s+=x.montant;return s};
  const recuP=(d,b,p)=>arr(moisP(b,p).reduce((s,m)=>s+recu(d,b.id,m),0));
  function annee(d,an,mc){ // loyers de l'année : reçus, plus ceux attendus à partir du mois en cours
-  let declare=0,verse=0,retenu=0,declareRecu=0;const ajoute=(net,t,r)=>{const b=net/(1-t/100);if(t){retenu+=b-net;verse+=net}else{declare+=b;if(r)declareRecu+=b}};
-  for(const x of lignes(d))if(estLoyer(x)&&+x.mois.slice(0,4)===an)ajoute(x.montant,x.retenue||0,true);
-  for(const m of douze(an))if(m>=mc)for(const b of d.biens){const r=attendu(b,m)-recu(d,b.id,m);if(r>0)ajoute(r,b.retenue||0,false)}
-  const i=impot(declare,an);
-  return {...i,declare,retenu,brut:declare+verse+retenu,taux:declare?i.total/declare:0,garde:declare?i.total/declare*declareRecu:0};
+  const T=new Map(d.biens.filter(b=>b.usage==='terrain').map(b=>[b.id,0]));let declare=0,verse=0,retenu=0,declareRecu=0,terre=0,frais=0;
+  const ajoute=(net,t,r,id)=>{const b=net/(1-t/100);if(t){retenu+=b-net;verse+=net}else{declare+=b;if(r)declareRecu+=b;if(T.has(id))T.set(id,T.get(id)+b)}};
+  for(const x of lignes(d))if(estLoyer(x)&&+x.mois.slice(0,4)===an)ajoute(x.montant,x.retenue||0,true,x.bien);
+  for(const m of douze(an))if(m>=mc)for(const b of d.biens){const r=attendu(b,m)-recu(d,b.id,m);if(r>0)ajoute(r,b.retenue||0,false,b.id)}
+  /* Les dépenses d'un terrain s'enlèvent de son loyer à lui, jamais plus. Ce que le locataire doit n'est pas une dépense */
+  for(const [id,v] of T){terre+=v;frais+=Math.min(v,d.mvts.reduce((s,x)=>s+(x.type==='depense'&&x.bien===id&&!x.pot&&x.charge!=='loc'&&x.date.slice(0,4)===String(an)?x.montant:0),0))}
+  const i=impot(declare,an,terre,frais);
+  return {...i,terre,frais,declare,retenu,brut:declare+verse+retenu,taux:declare?i.total/declare:0,garde:declare?i.total/declare*declareRecu:0};
  }
  function mois(d,m,mc){
   const a=annee(d,+m.slice(0,4),mc);let loyers=0,decl=0,autres=0,dep=0,pot=0,att=0,manque=0,manqueD=0;
@@ -186,16 +197,16 @@ const Calc=(()=>{
   for(const b of d.biens){if(o.bien&&b.id!==o.bien)continue;
    for(let p=periode(b,deb),n=0;n++<400&&p<=ajoutMois(an+'-12',rythme(b)>1?rythme(b)+1:0);p=ajoutMois(p,rythme(b))){const r=arr(attenduP(b,p)-recuP(d,b,p)),du=duP(b,p),q=du?du.slice(0,7):p;if(r>=1&&q>=mc)met(q,{sens:'e',v:r*entier(b,o),d:du,b,p,cat:'Loyer',prevu:1})}}
   for(const e of d.ech||[]){if(o.bien&&e.bien!==o.bien||e.pays==='FR'||!(e.montant>0)||horsBiens(e))continue;const b=d.biens.find(q=>q.id===e.bien);
-   for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=String(an);q=e.freq>0?ajoutDate(q,e.freq):'')met(q.slice(0,7)<mc?mc:q.slice(0,7),{sens:e.type==='entree'?'e':'s',v:e.montant,d:q,e,b,cat:e.cat,prevu:1})}
+   for(let q=e.date,n=0,v=jourVoulu(e);q&&n++<200&&q.slice(0,4)<=String(an);q=e.freq>0?ajoutDate(q,e.freq,v):'')met(q.slice(0,7)<mc?mc:q.slice(0,7),{sens:e.type==='entree'?'e':'s',v:e.montant,d:q,e,b,cat:e.cat,prevu:1})}
   if(!o.bien&&an-1>=+mc.slice(0,4)){const t=Math.round(annee(d,an-1,mc).total);if(t>0)met(an+'-02',{sens:'s',v:t,d:an+'-02-25',cat:'Impôts',prevu:1,pot:an-1})}
   for(const z of M)z.l.sort((a,b)=>(a.d||z.m)<(b.d||z.m)?-1:1);
   return M;
  }
  function analyse(d,an,jour,o={}){
   const mc=jour.slice(0,7),mr=(d.debut||'')>mc?d.debut:mc,A=annee(d,an,mr),y=String(an),dans=x=>x.date.slice(0,4)===y,som=(l,f)=>l.reduce((s,x)=>s+f(x),0);
-  const sort=(a,avec)=>[...d.mvts.filter(x=>x.type==='depense'&&x.date.slice(0,4)===a),...(avec?(d.ech||[]).filter(e=>e.type!=='entree'&&e.pays!=='FR'&&e.montant>0).flatMap(e=>{const l=[];for(let q=e.date,n=0;q&&n++<200&&q.slice(0,4)<=a;q=e.freq>0?ajoutDate(q,e.freq):'')if(q.slice(0,4)===a||q.slice(0,4)<a&&!e.freq&&a===mc.slice(0,4))l.push({...e,date:q,prevu:1});return l}):[])].filter(x=>!horsBiens(x)&&!impotRevenu(x)&&(!o.bien||x.bien===o.bien));
+  const sort=(a,avec)=>[...d.mvts.filter(x=>x.type==='depense'&&x.date.slice(0,4)===a),...(avec?(d.ech||[]).filter(e=>e.type!=='entree'&&e.pays!=='FR'&&e.montant>0).flatMap(e=>{const l=[];for(let q=e.date,n=0,v=jourVoulu(e);q&&n++<200&&q.slice(0,4)<=a;q=e.freq>0?ajoutDate(q,e.freq,v):'')if(q.slice(0,4)===a||q.slice(0,4)<a&&!e.freq&&a===mc.slice(0,4))l.push({...e,date:q,prevu:1});return l}):[])].filter(x=>!horsBiens(x)&&!impotRevenu(x)&&(!o.bien||x.bien===o.bien));
   const D=sort(y,1),DA=sort(String(an-1)),E=d.mvts.filter(x=>x.type==='entree'&&!estLoyer(x)&&dans(x)&&!horsBiens(x));
-  const biens=d.biens.filter(b=>!o.bien||b.id===o.bien).map(b=>{const a=annee({biens:[b],mvts:d.mvts.filter(x=>x.bien===b.id)},an,mr),k=entier(b,o),loyers=a.brut*k,retenu=a.retenu*k,impot=(b.retenue||!A.declare?0:A.total*a.declare/A.declare)*k,dep=som(D.filter(x=>x.bien===b.id),x=>x.montant),autres=som(E.filter(x=>x.bien===b.id),x=>x.montant);return {b,loyers,retenu,impot,dep,autres,net:loyers-retenu-impot-dep+autres}}).filter(x=>x.loyers||x.dep||x.autres);
+  const biens=d.biens.filter(b=>!o.bien||b.id===o.bien).map(b=>{const a=annee({biens:[b],mvts:d.mvts.filter(x=>x.bien===b.id)},an,mr),k=entier(b,o),loyers=a.brut*k,retenu=a.retenu*k,impot=(b.retenue||!A.net?0:A.total*a.net/A.net)*k,dep=som(D.filter(x=>x.bien===b.id),x=>x.montant),autres=som(E.filter(x=>x.bien===b.id),x=>x.montant);return {b,loyers,retenu,impot,dep,autres,net:loyers-retenu-impot-dep+autres}}).filter(x=>x.loyers||x.dep||x.autres);
   const gen=o.bien?0:som(D.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),genE=o.bien?0:som(E.filter(x=>!d.biens.some(b=>b.id===x.bien)),x=>x.montant),t=k=>som(biens,x=>x[k]);
   const cats=[...new Set(D.map(x=>x.cat))].map(c=>{const l=D.filter(x=>x.cat===c);return {cat:c,v:som(l,x=>x.montant),n:l.length,avant:som(DA.filter(x=>x.cat===c),x=>x.montant)}}).sort((a,b)=>b.v-a.v);
   const r={biens:biens.sort((a,b)=>b.net-a.net),loyers:t('loyers'),retenu:t('retenu'),impot:t('impot'),dep:t('dep')+gen,autres:t('autres')+genE,cats,prevu:som(D.filter(x=>x.prevu),x=>x.montant),attendu:0};
@@ -203,7 +214,7 @@ const Calc=(()=>{
   for(const m of douze(an))if(m>=mr)for(const b of d.biens)if(!o.bien||b.id===o.bien)r.attendu+=Math.max(0,attendu(b,m)-recu(d,b.id,m))*entier(b,o);
   return r;
  }
- return {impot,loyer,brut,attendu,recu,annee,mois,enRetard,retards,echus,estLoyer,moisDe,ajoutMois,ajoutDate,ecartMois,douze,p2,rythme,periode,moisP,attenduP,recuP,duP,lignes,tresor,analyse,impotRevenu};
+ return {impot,regle,jourVoulu,loyer,brut,attendu,recu,annee,mois,enRetard,retards,echus,estLoyer,moisDe,ajoutMois,ajoutDate,ecartMois,douze,p2,rythme,periode,moisP,attenduP,recuP,duP,lignes,tresor,analyse,impotRevenu};
 })();
 
 /* Le reste de la vie : dates, choses à faire, projets, et la lecture d'une phrase quand Claude n'est pas joignable. Aucune lecture de la page. */
@@ -214,8 +225,10 @@ const Vie=(()=>{
  const plusJours=(j,n)=>{const d=lit(j);d.setDate(d.getDate()+n);return iso(d)};
  const ecart=(a,b)=>Math.round((lit(b)-lit(a))/864e5);
  const lundi=j=>plusJours(j,-((lit(j).getDay()+6)%7));
- const avance=(j,f)=>f<0?plusJours(j,-f):ajoutDate(j,f);          // f négatif : en jours, positif : en mois
- const apres=(j,f,jour)=>{let d=avance(j,f),n=0;while(d<=jour&&n++<600)d=avance(d,f);return d}; // prochaine fois, jamais dans le passé
+ const avance=(j,f,v)=>f<0?plusJours(j,-f):ajoutDate(j,f,v);          // f négatif : en jours, positif : en mois
+ const apres=(j,f,jour,v=+j.slice(8))=>{let d=avance(j,f,v),n=0;while(d<=jour&&n++<600)d=avance(d,f,v);return d}; // prochaine fois, jamais dans le passé
+ /* La même chose, la fois d'après. Quand le mois est trop court pour son jour, elle retient lequel elle voulait. jour : pas de date déjà passée */
+ const suivant=(o,jour)=>{const {voulu,...r}=o,v=o.freq>0?Calc.jourVoulu(o):0,d=jour?apres(o.date,o.freq,jour,v||undefined):avance(o.date,o.freq,v);return {...r,date:d,...(v>+d.slice(8)?{voulu:v}:{})}};
 
  /* La criticité : 2 critique (amende, argent perdu), 1 important (autre chose attend), 0 normal.
     Un bail à enregistrer ou une taxe municipale n'est qu'« important » (la pénalité est petite), mais remonte trois semaines avant : de loin, une démarche prend du temps.
@@ -311,31 +324,69 @@ const Vie=(()=>{
  /* Une somme à réunir : où on en est, et quand on y sera */
  function objectif(cible,mis,parMois,jour){
   if(!(cible>0))return null;
-  const p=Math.max(0,Math.min(1,(mis||0)/cible)),reste=Math.max(0,cible-(mis||0)),n=reste<=0?0:parMois>0?Math.ceil(reste/parMois):null;
+  const p=Math.max(0,Math.min(1,(mis||0)/cible)),reste=Math.max(0,cible-(mis||0)),m=reste<=0?0:parMois>0?Math.ceil(reste/parMois):null,n=m>1200?null:m; // plus de cent ans : autant dire jamais
   return {p,reste,mois:n,quand:n===null?null:Calc.ajoutMois(jour.slice(0,7),n)};
  }
 
  /* Lire une phrase sans Claude */
  const MOIS=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'],JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
  const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'");
+ /* Devant ou derrière ? -1 : « payé », « reçu » parlent d'un jour passé. 1 : « à payer », « avant le », ou rien de spécial, d'un jour à venir.
+    0, quand la phrase ne tranche pas (une somme toute seule, « est passé », un « paye » sans accent, les deux à la fois) : le jour qui vient de passer s'il a moins de deux mois */
+ const SOUS='paye|regle|achete|depense|debourse|donne|encaisse|touche|vire|verse|rembourse|retire|signe|prete',AUX="\\b(?:ai|as|a|avons|ont|est|sont|etait|ete) (?:deja |bien |tous? |toute?s? )*",
+  FAIT=new RegExp(`\\b(?:recu|percu|vendu|rendu)e?s?\\b|${AUX}(?:${SOUS})e?s?\\b`),FAITA=/(?:pay|r[eéè]gl|achet|d[eé]pens|d[eé]bours|donn|encaiss|touch|vir|vers|rembours|retir|sign|pr[eê]t)ée?s?(?![a-zà-ÿ])/i,
+  PEUT=new RegExp(`\\b(?:${SOUS})e?s?\\b|${AUX}(?:passe|venu|parti|arrive|livre|fini|termine|fait|change|repare|envoye|perdu)e?s?\\b|\\d\\s*(?:€|(?:euros?|eur|dt|dinars?|balles|d)\\b)`),
+  AVANTLE=/\b(?:avant|pour|d'ici|au plus tard|a partir du|jusqu'au)(?: le)? \d/,DEVANT=/\ba (?:payer|regler|faire|rendre|renouveler|envoyer|signer|rappeler|encaisser|recevoir|prevoir)\b|\b(?:avant|d'ici|au plus tard|a partir du|prochaine?s?|echeance|prevue?s?)\b|\bjusqu'a/;
+ function sensDe(s,t){s=s.normalize('NFC');const av=AVANTLE.test(t)||DEVANT.test(t);return /expirée?s?(?![a-zà-ÿ])/i.test(s)?-1:FAIT.test(t)||FAITA.test(s)?av?0:-1:av?1:PEUT.test(t)?0:1}
+ const CHIFFRES={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,douze:12,quinze:15,vingt:20,trente:30},NOMBRES='\\d+|'+Object.keys(CHIFFRES).join('|');
  function dateDe(s,jour){ // {date, trouve}
-  const t=plat(s),an=+jour.slice(0,4);let m;
-  const futur=(j,mo,a)=>{let y=a?(a<100?2000+a:a):an;if(mo<1||mo>12||j<1||j>new Date(y,mo,0).getDate())return '';let d=y+'-'+p2(mo)+'-'+p2(j);if(!a&&d<jour)d=(y+1)+d.slice(4);return d};
+  const t=plat(s),an=+jour.slice(0,4),sens=sensDe(s,t),vrai=(y,mo,j)=>mo>0&&mo<13&&j>0&&j<=new Date(y,mo,0).getDate()?y+'-'+p2(mo)+'-'+p2(j):'';let m;
+  /* Le même jour dans trois ans qui se suivent, ou dans trois mois : derrière, devant, ou le dernier s'il est tout frais */
+  const choix=(L,frais,q=sens)=>{L=L.filter(Boolean).sort();const av=L.filter(d=>d<=jour).at(-1),ap=L.find(d=>d>=jour);return (q<0?av||ap:q>0||!av?ap||av:!ap||ecart(av,jour)<frais(ap)?av:ap)||''};
+  const jm=(j,mo,a)=>a?vrai(a<100?(2000+a>an+20?1900+a:2000+a):a,mo,j):choix([an-4,an-3,an-2,an-1,an,an+1,an+2,an+3,an+4].map(y=>vrai(y,mo,j)),()=>60),jmois=(f,q)=>choix([-2,-1,0,1,2,3].map(i=>{const q=Calc.ajoutMois(jour.slice(0,7),i);return f(+q.slice(0,4),+q.slice(5))}),ap=>ecart(jour,ap),q);
+  const combien=x=>+x||CHIFFRES[x],pas=(n,u)=>u[0]==='j'?plusJours(jour,n):u[0]==='s'?plusJours(jour,7*n):ajoutDate(jour,u[0]==='m'?n:12*n);
+  /* « La crèche ferme du 3 au 7 mai » : ça commence le 3, et la phrase garde ses deux bouts. « Valable du 3 mai 2025 au 3 mai 2028 » : c'est la fin qui compte */
+  const d2=dates2(s,jour);if(d2)return /\b(?:valable|valide|validite|expire|garantie?s?|contrat|bail|assuree?)\b/.test(t)?{date:d2.retour,trouve:d2.trouve}:{date:d2.jour,trouve:''};
   if(m=t.match(/\b(\d{4})-(\d\d)-(\d\d)\b/))return {date:m[0],trouve:m[0]};
-  if(m=t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/)){const d=futur(+m[1],+m[2],m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
-  if(m=t.match(new RegExp('\\b(\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'))){const d=futur(+m[1],MOIS.indexOf(m[2])+1,m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
+  if(m=t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/)){const d=jm(+m[1],+m[2],m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
+  if(m=t.match(new RegExp('\\b(\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'))){const d=jm(+m[1],MOIS.indexOf(m[2])+1,m[3]?+m[3]:0);if(d)return {date:d,trouve:m[0]}}
   if(m=t.match(/\bapres-demain\b/))return {date:plusJours(jour,2),trouve:m[0]};
   if(m=t.match(/\bdemain\b/))return {date:plusJours(jour,1),trouve:m[0]};
-  if(m=t.match(/\bhier\b/))return {date:plusJours(jour,-1),trouve:m[0]};
+  if(m=t.match(/\bavant-? ?hier\b/))return {date:plusJours(jour,-2),trouve:m[0]};
+  if(m=t.match(/\bhier(?: soir| matin| midi)?\b/))return {date:plusJours(jour,-1),trouve:m[0]};
+  if(m=t.match(new RegExp(`\\bil y a (${NOMBRES}) (jours?|semaines?|mois|ans?)\\b`)))return {date:pas(-combien(m[1]),m[2]),trouve:m[0]};
+  if(m=t.match(/\b(?:la |le |l')?(semaine|mois|an|annee) derni(?:er|ere)\b/))return {date:pas(-1,m[1]),trouve:m[0]};
   if(m=t.match(/\baujourd'?hui\b|\bce soir\b|\bce matin\b/))return {date:jour,trouve:m[0]};
-  if(m=t.match(/\bdans (\d+|une?|deux|trois|quatre|cinq|six) (jours?|semaines?|mois|ans?)\b/)){const n=+m[1]||{un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6}[m[1]],u=m[2];return {date:u[0]==='j'?plusJours(jour,n):u[0]==='s'?plusJours(jour,7*n):ajoutDate(jour,u[0]==='m'?n:12*n),trouve:m[0]}}
-  if(m=t.match(new RegExp('\\bfin (?:de )?('+MOIS.join('|')+')\\b'))){const mo=MOIS.indexOf(m[1])+1,y=mo<+jour.slice(5,7)?an+1:an;return {date:y+'-'+p2(mo)+'-'+p2(new Date(y,mo,0).getDate()),trouve:m[0]}}
-  if(m=t.match(/\bfin du mois\b/)){return {date:jour.slice(0,8)+p2(new Date(an,+jour.slice(5,7),0).getDate()),trouve:m[0]}}
+  if(m=t.match(new RegExp(`\\bdans (${NOMBRES}) (jours?|semaines?|mois|ans?)\\b`)))return {date:pas(combien(m[1]),m[2]),trouve:m[0]};
+  if(m=t.match(new RegExp('\\bfin (?:de )?('+MOIS.join('|')+')\\b'))){const mo=MOIS.indexOf(m[1])+1;return {date:choix([an-1,an,an+1].map(y=>vrai(y,mo,new Date(y,mo,0).getDate())),()=>60),trouve:m[0]}}
+  if(m=t.match(/\bfin du mois\b/))return {date:jmois((y,mo)=>vrai(y,mo,new Date(y,mo,0).getDate())),trouve:m[0]};
   if(m=t.match(/\b(la )?semaine prochaine\b/))return {date:plusJours(lundi(jour),7),trouve:m[0]};
-  if(m=t.match(new RegExp('\\b('+JOURS.join('|')+')\\b(?: prochain)?'))){let n=(JOURS.indexOf(m[1])-lit(jour).getDay()+7)%7||7;return {date:plusJours(jour,n),trouve:m[0]}}
+  if(m=t.match(new RegExp('\\b('+JOURS.join('|')+')\\b(?: (prochain|dernier)\\b)?'))){const n=(JOURS.indexOf(m[1])-lit(jour).getDay()+7)%7||7,d=m[2]==='dernier'?-1:m[2]?1:sens;return {date:plusJours(jour,d<0||!d&&7-n<n?n-7||-7:n),trouve:m[0]}}
+  if(m=t.match(/\b(?:pour|a|avant|d'ici) noel\b/))return {date:choix([an-1,an,an+1].map(y=>y+'-12-25'),()=>60),trouve:m[0]};
+  if(m=t.match(/\b(?:le|tous les|chaque) (\d{1,2})(?:er)? (?:de chaque|de tous les|du) mois\b/)){const ch=/chaque|tous/.test(m[0]),n=+m[1],d=jmois((y,mo)=>vrai(y,mo,ch&&n<32?Math.min(n,new Date(y,mo,0).getDate()):n),ch?1:sens);if(d)return {date:d,trouve:m[0],...(n>+d.slice(8)?{voulu:n}:{})}}
+  /* « Pour le 20 » : un jour sans son mois */
+  if(m=t.match(/\ble (\d{1,2})(?:er)?(?=\s*(?:$|[,.;:!?)])| (?:a|vers|matin|midi|soir|chez|avec|pour|au) )/)){const d=jmois((y,mo)=>vrai(y,mo,+m[1]),AVANTLE.test(t)?1:sens);if(d)return {date:d,trouve:m[0]}}
   return {date:'',trouve:''};
  }
  const nombre=s=>parseFloat(String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+ /* « 1 250,50 » est un nombre, « 2026 150 » en fait deux : les milliers vont par trois, et une année n'est pas une somme */
+ const NB='(?<![\\d.,])(\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?!\\d)(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)',SOMMEN=new RegExp(NB+"\\s*(€|euros?\\b|eur\\b|balles\\b|dt\\b|dinars?\\b|d\\b(?!'))"),
+  NU=new RegExp('\\b(?:'+['paye','regle','achete','depense','recu','encaisse','touche','verse','vire','rembourse','donne'].join('|')+")e?s?\\b\\D{0,14}?"+NB+'(?![\\d.,]*\\d|\\s*(?:mois|jours?|semaines?|ans?|fois|h\\b|\\/|%))');
+ /* L'argent qui rentre : ce qu'on a reçu, ce que le locataire a payé, ce qu'on « m'a » rendu. Une facture reçue n'en est pas */
+ const AIT='(?:bien |deja |enfin |tout )?(?:paye|regle|verse|vire|donne|rembourse|rendu|envoye|depose)',DEHORS=/\b(?:vire|verse)e?s?\b.*\b(?:a|au|aux|pour|sur|vers)\b/,RECU=/\b(?:recu|encaisse|touche|percu)e?s?\b|\b(?:vire|verse)e?s?\b|\brembourse(?:e?s?) par\b/,PASMOI=new RegExp(`\\blocataires?\\b.{0,40}?\\b(?:a|ont|m'a|m'ont|nous a|nous ont) ${AIT}|\\b(?:m'a|m'ont|nous a|nous ont) ${AIT}`),PAPIERRECU=/\b(?:factures?|avis|courriers?|lettre|devis|amendes?|convocation|colis|appel de (?:fonds|charges)|mise en demeure|echeancier|relance)\b/;
+ /* Un état n'est pas une dépense : ce qu'il y a sur un compte, le chiffre d'un compteur. Elle va dans À retenir, et la carte dit où le noter.
+    Dès qu'un verbe fait bouger l'argent (« mettre », « payer », « virement »), ou qu'une somme revient chaque mois, ce n'en est plus un */
+ const BOUGE=/\b(?:mett?re|met|mets|mis|verse[rz]?|versement|vire[rz]?|virements?|depose[rz]?|depot|transfer(?:er?|t)|retire[rz]?|retrait|paye[rz]?|regle[rz]?|frais|agios|preleve\w*|ouvrir|ferme[rz]?|clotur\w+|aliment\w+|place[rz]?|ajoute[rz]?|epargner|dois|doit|manque)\b/,GESTEC=/\b(?:relever|changer|reparer|remplacer|appeler|installer|demander|envoyer|verifier|ouvrir|fermer|prendre|noter|acheter|payer?|regler?)\b/,
+  TIRELIRE='(?:comptes?|livrets?(?! (?:de famille|scolaire))|epargne|pel|cel|ldds?|assurance[- ]vie)',DEV='(?:€|euros?|eur|dt|dinars?|d)(?![a-z])',
+  SOLDE=[`\\bsoldes? (?:du|de|des|sur)\\b.*\\b${TIRELIRE}\\b.*\\d`,`^(?:(?:le|la|mon|ma|notre|nos) |l')?${TIRELIRE}\\b[^,;]*? (?:est|sont) (?:a|de) \\d`,`\\b(?:il (?:y a|reste|me reste|nous reste)|j'ai|on a|nous avons) \\d[^;]*?${DEV}.*\\bsur (?:(?:le|la|les|mon|ma|mes|notre|nos) |l')${TIRELIRE}\\b`,
+   `^(?:(?:le|la|mon|ma|notre|nos) |l')?(?:comptes? (?:courants?|joints?|communs?|epargne|perso\\w*|pro|bancaires?|en \\S+|a \\S+)|livrets?(?! (?:de famille|scolaire))|epargne|pel|cel|ldds?)\\b[^,;\\d]*\\d[\\d \\u00a0\\u202f.,]*${DEV}$`].map(x=>new RegExp(x)),
+  COMPTEUR=/\b(?:compteurs?|index)\b.*\d|\breleves? (?:d'|de l'|de |du )?(?:eau|elec\w*|gaz|steg|sonede)\b.*\d/;
+ const etat=(t,m,rythme)=>!rythme&&!BOUGE.test(t)&&SOLDE.some(r=>r.test(m.trim()))?{sujet:'argent',pourquoi:'Pour changer un solde : la page Argent, « Mettre à jour les soldes ».'}:COMPTEUR.test(m)&&!SOMMEN.test(m)&&!GESTEC.test(t)?{sujet:'logement',pourquoi:'Pour noter un relevé : le Menu, « Compteurs ».'}:null;
+ /* « Le loyer du garage » : un seul de ses biens porte ce mot, c'est lui. Deux « villa », et on demande */
+ const parNom=(t,biens)=>{const l=biens.filter(b=>mots(b.nom).some(m=>m.length>3&&!/^(?:petite?|grande?|vieux|vieille|nouveau|nouvelle|premiere?|seconde?)$/.test(m)&&entier(t,m)));return l.length===1?l[0]:null};
+ const mots=n=>plat(n||'').split(/[^a-z0-9]+/).filter(m=>m.length>2&&!/^(ben|bent|bel|mme|monsieur|madame|ste|societe|sarl|suarl|les|des|entreprise|cabinet|famille)$/.test(m)),entier=(t,n)=>new RegExp('(^|[^a-z0-9])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(t);
+ /* Le mois qu'un loyer règle, quand il est dit à côté de la date : « reçu le 5 janvier le loyer de décembre ». Le plus proche de ce nom */
+ const moisLoyer=(t,jour)=>{const m=t.match(new RegExp('\\b('+MOIS.join('|')+')(?: (20\\d\\d)(?!\\s*(?:d\\b|dt|dinars?|€|eur)))?\\b'));if(!m)return '';const mo=p2(MOIS.indexOf(m[1])+1),loin=x=>Math.abs(Calc.ecartMois(jour.slice(0,7),x)),an=+jour.slice(0,4);return m[2]?m[2]+'-'+mo:[an-1,an,an+1].map(y=>y+'-'+mo).sort((a,b)=>loin(a)-loin(b))[0]};
 
  /* Une tâche qui demande une information : la fiche où cette information se range, ou une simple réponse à noter.
     « Noter l'assurance de la voiture » ouvre l'assurance de la voiture ; « Vérifier s'il y a un robinet » attend un oui ou un non */
@@ -375,16 +426,19 @@ const Vie=(()=>{
  const datees=(etapes,le,jour)=>{let k=0;return etapes.map(([t,n])=>{if(!le||n===null||n===undefined)return [t,''];const d=plusJours(le,-n);if(d>jour)return [t,d];const e=plusJours(jour,k++);return [t,e<le?e:jour<le?plusJours(le,-1):jour]})};
  /* « du 13 au 20 février » : le départ et le retour */
  function dates2(s,jour){
-  const m=plat(s).match(new RegExp('\\bdu (\\d{1,2})(?:er)?(?: ('+MOIS.join('|')+'))? au (\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'));if(!m)return null;
-  const fin=dateDe(`${m[3]} ${m[4]}${m[5]?' '+m[5]:''}`,jour).date;if(!fin)return null;let mo=m[2]?MOIS.indexOf(m[2])+1:+fin.slice(5,7),y=+fin.slice(0,4);if(!m[2]&&+m[1]>+m[3]){mo--;if(!mo){mo=12;y--}}else if(mo>+fin.slice(5,7))y--;
+  const m=plat(s).match(new RegExp('\\bdu (\\d{1,2})(?:er)?(?: ('+MOIS.join('|')+')(?: (\\d{4}))?)? au (\\d{1,2})(?:er)? ('+MOIS.join('|')+')(?: (\\d{4}))?\\b'));if(!m)return null;
+  const fin=dateDe(`${m[4]} ${m[5]}${m[6]?' '+m[6]:''}`,jour).date;if(!fin)return null;let mo=m[2]?MOIS.indexOf(m[2])+1:+fin.slice(5,7),y=+m[3]||+fin.slice(0,4);if(!m[2]&&+m[1]>+m[4]){mo--;if(!mo){mo=12;y--}}else if(!m[3]&&mo>+fin.slice(5,7))y--;
   const d=y+'-'+p2(mo)+'-'+p2(+m[1]);return d<=fin?{jour:d,retour:fin,trouve:m[0]}:null;
  }
+ /* La somme d'une phrase, une fois retirés le nom du bien, la date, et une année suivie d'un nombre : {montant, devise, trouve}, ou null */
+ const sans=(x,q)=>{const i=q?x.indexOf(q):-1;return i<0?x:x.slice(0,i)+' ; '+x.slice(i+q.length)},horsDate=(t,trouve)=>sans(t,trouve).replace(/\b(?:19|20)\d\d(?=\s+\d)/g,' ; ');
+ function sommeDe(s,jour){const t=plat(s),m=horsDate(t,jour?dateDe(s,jour).trouve:'').match(SOMMEN);return m?{montant:nombre(m[1]),devise:/^[€eb]/.test(m[2])?'€':'D',trouve:m[0]}:null}
  function lire(texte,jour,biens,projets=[]){
   const out=[];
-  for(const brut of texte.split(/\n+|\s*;\s*/)){
+  for(const brut of texte.normalize('NFC').split(/\n+|\s*;\s*/)){
    const s0=brut.replace(/^[\s\-•*]+/,'').trim();if(!s0)continue;
    const dit=plat(s0).match(/\b(urgente?|critique|importante?)\b/)?.[1],cr=dit?{crit:dit[0]==='i'?1:2}:{},s=dit?s0.replace(/[\s,:!]*\b(tr[eè]s )?(urgente?|critique|importante?)\b[\s,:!]*/i,' ').trim()||s0:s0;
-   const t=plat(s),{date,trouve}=dateDe(s,jour);
+   const t=plat(s),{date,trouve,voulu}=dateDe(s,jour),V=voulu?{voulu}:{};
    /* « Anniversaire de Karim le 12 mars 1990 », puis « Cadeau pour Karim : un carnet » */
    const an=t.match(/^(?:noter |ajouter )?(?:l')?anniv(?:ersaire)?s?\b\s*(?:de la |de l'|des |du |de |d'|:)?\s*/);
    if(an&&!/\b(organiser|preparer|fete)\b/.test(t)){let q=s.slice(an[0].length);if(trouve){const i=plat(q).indexOf(trouve);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+trouve.length)}
@@ -397,37 +451,65 @@ const Vie=(()=>{
    if(pj||lance&&mo){const b=t.match(/\bbudget (?:de )?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(?:€|euros?)?/),d2=dates2(s,jour);let q=s;for(const x of [d2?d2.trouve:trouve,b&&b[0]])if(x){const i=plat(q).indexOf(x);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+x.length)}
     q=q.replace(/^projet\s*:?\s*/i,'').replace(/^(préparer|preparer|organiser|planifier|lancer)\s+/i,'').replace(/^(les |nos |mes |le |la |l['’]|un |une |mon |ma |notre )/i,'').replace(/[\s,]*\b(le|du|au|avec un|avec|pour le|avant le|dès le)\s*$/i,'').replace(/\s+/g,' ').replace(/[\s,.:]+$/,'').trim();
     out.push({genre:'projet',titre:maj(q)||maj(s),jour:d2?d2.jour:date&&date>jour?date:'',retour:d2?d2.retour:'',budget:b?nombre(b[1]):null,modele:mo?mo.id:''});continue}
-   const bien=biens.filter(b=>new RegExp('(^|[^a-z0-9])'+plat(b.nom).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(t)).sort((a,b)=>b.nom.length-a.nom.length)[0];
-   const mt=(bien?t.replace(plat(bien.nom),' ; '):t).match(/(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(€|euros?|eur\b|dt\b|dinars?|d\b)/)||null,nu=mt?null:(bien?t.replace(plat(bien.nom),' ; '):t).match(/\b(?:paye|regle|achete|depense|recu|encaisse|touche)e?s?\b\D{0,14}?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)(?!\s*(?:mois|jours?|ans?|h\b|\/|%))/),montant=mt?nombre(mt[1]):nu?nombre(nu[1]):NaN,devise=nu?(bien?'D':'€'):mt?(/^(€|e)/.test(mt[2])?'€':'D'):'';
-   const rythme=/\b(par mois|chaque mois|tous les mois|mensuel|mensuelle|le mois)\b|\/ ?mois\b/.test(t)?1:/\b(par an|chaque annee|tous les ans|annuel|annuelle)\b|\/ ?an\b/.test(t)?12:0,sem=t.match(new RegExp('\\b(?:chaque|tous les) ('+JOURS.join('|')+')s?\\b'));
-   const passe=/\b(paye|payee|payes|regle|reglee|achete|achetee|depense|debourse|donne)\b/.test(t),recu=/\b(recu|recue|encaisse|touche|vire|virement recu)\b/.test(t),duu=/\b(payer|regler|facture|echeance|a payer|renouveler)\b/.test(t);
-   if(montant>0&&rythme&&!passe&&!recu){const ti=titreDe(s.replace(/\b(par mois|chaque mois|tous les mois|par an|chaque année|tous les ans)\b|\/ ?(mois|an)\b/gi,' '),[mt[0],trouve,devise==='D'&&bien&&bien.nom]);
-    out.push(devise==='D'?{genre:'avenir',titre:ti,montant,devise,date:date>jour?date:ajoutDate(jour.slice(0,8)+'01',1),bien:bien?bien.id:'',cat:catDe(t),freq:rythme}:{genre:'mensuel',titre:ti,montant,devise,sens:/\b(salaire|paie|prime|revenu|pension|allocation|caf)\b/.test(t)?'entree':'depense',freq:rythme});continue}
+   const rythme=/\b(par mois|chaque mois|tous les mois|mensuel|mensuelle|le mois|(?:tous les|chaque) \d{1,2}(?:er)? du mois)\b|\/ ?mois\b/.test(t)?1:/\b(par an|chaque annee|tous les ans|annuel|annuelle)\b|\/ ?an\b/.test(t)?12:0,ou=etat(t,horsDate(t,trouve),rythme);
+   if(ou){out.push({genre:'info',titre:maj(s),nom:maj(s),valeur:'',...ou});continue}
+   const parle=/\b(?:loyers?|locataires?)\b/.test(t),paieLui=new RegExp(`^(?:(?:le|la|les) |l')?(?:\\S+ ){1,3}a ${AIT}`).test(t),nomme=biens.filter(b=>entier(t,plat(b.nom))).sort((a,b)=>b.nom.length-a.nom.length)[0]||(parle||paieLui)&&parNom(t,biens)||undefined,rend=/\b(?:rembourse|rendu)/.test(t)&&!/\bloyers?\b/.test(t),loc=!nomme&&biens.find(b=>mots(b.locataire).some(m=>entier(t,m)))||null;
+   const tm=horsDate(nomme?sans(t,plat(nomme.nom)):t,trouve),mt=tm.match(SOMMEN),enE=!!mt&&/^[€eb]/.test(mt[2]);
+   const sem=t.match(new RegExp('\\b(?:chaque|tous les) ('+JOURS.join('|')+')s?\\b')),duu=/\b(payer|regler|facture|echeance|a payer|renouveler)\b/.test(t);
+   const recu=(RECU.test(t)&&!PAPIERRECU.test(t)&&!DEHORS.test(t))||PASMOI.test(t)||!!loc&&!/\b(?:j'ai|on a|nous avons)\b/.test(t)&&new RegExp('\\ba '+AIT).test(t)||!!nomme&&paieLui,loues=biens.filter(b=>(b.loyers||[]).some(p=>+p.montant>0));
+   /* « Loyer Lac 2 480 D » : pas de verbe, mais un de ses biens et une somme. C'est un loyer qui est rentré */
+   const entete=!!nomme&&/^loyers?\b/.test(t)&&!enE&&!duu&&!rythme,seul=entete&&!mt?tm.match(new RegExp(NB+'\\s*$')):null;
+   /* Un loyer : le bien est dit, ou c'est celui de ce locataire, ou un seul est loué, ou un seul attend cette somme */
+   const n0=mt?null:seul||tm.match(NU),nu=n0&&!(!seul&&nombre(n0[1])<=30&&/^\s+[a-z]{3,}[sx]\b/.test(tm.slice(n0.index+n0[0].length)))?n0:null,montant=mt?nombre(mt[1]):nu?nombre(nu[1]):NaN; // « Acheté 2 pneus » : on les compte, ce n'est pas un prix
+   const juste=b=>{const p=Calc.periode(b,jour.slice(0,7));return Math.abs(Calc.attenduP(b,p)-montant)<1},meme=loues.filter(juste),
+    loyerDe=recu&&!rend&&(parle||nomme&&paieLui||loc&&!enE&&!/\b(?:rembourse|rendu|prete)/.test(t))?nomme||loc||(enE?null:loues.length===1?loues[0]:meme.length===1?meme[0]:null):entete&&(mt||seul)?nomme:null,bien=nomme||loyerDe,devise=nu?(bien?'D':'€'):mt?(enE?'€':'D'):'';
+   /* Le projet nommé dans la phrase la suit. Avec un bien, non : la dépense sortirait du compte de ce bien */
+   const pr=projets.find(p=>plat(p.nom).length>3&&t.includes(plat(p.nom))),avecP=pr&&!bien?{projet:pr.id}:{};
+   const passe=!PASMOI.test(t)&&!((loc||nomme&&paieLui)&&recu)&&(/\b(?:paye|regle|achete|depense|debourse|donne)e?s?\b/.test(t)||DEHORS.test(t));
+   /* « Loyer Lac 2 480 D par mois » dit ce que vaut le loyer : ce n'est ni une dépense, ni un loyer reçu */
+   if(nomme&&rythme&&parle&&montant>0&&!enE&&!passe&&!recu){out.push({genre:'tache',titre:maj(s),date:'',projet:'',bien:nomme.id,sur:1,pourquoi:'Pour changer ce que vaut ce loyer, ouvre la fiche du bien.',...cr});continue}
+   /* « Nouveau locataire, 350 D par mois » : ce qui va rentrer, pas ce qu'on paie. Ça se range dans le bail */
+   if(rythme&&montant>0&&!passe&&!recu&&/\b(?:nouveau|nouvelle|le|la|mon|ma|un|une) locataires?\b/.test(t)&&!/\bassurance\b/.test(t)){out.push({genre:'tache',titre:maj(s),date:'',projet:'',...(nomme?{bien:nomme.id}:{}),sur:1,pourquoi:'Pour un nouveau locataire, ouvre la fiche du bien.',...cr});continue}
+   const epargne=/^(?:mettre|garder|epargner|economiser)\b/.test(t); // « Mettre 100 euros de côté chaque mois » : une habitude, pas un abonnement
+   if(montant>0&&rythme&&!passe&&!recu&&!epargne){const ti=titreDe(s,[mt?.[0],trouve,(t.match(/\b(?:par mois|chaque mois|tous les mois|par an|chaque annee|tous les ans)\b|\/ ?(?:mois|an)\b/)||[])[0],devise==='D'&&bien&&bien.nom]);
+    out.push(devise==='D'?{genre:'avenir',titre:ti,montant,devise,date:date>jour?date:ajoutDate(jour.slice(0,8)+'01',1),bien:bien?bien.id:'',cat:catDe(t),freq:rythme,...V}:{genre:'mensuel',titre:ti,montant,devise,sens:/\b(salaire|paie|prime|revenu|pension|allocation|caf)\b/.test(t)?'entree':'depense',freq:rythme});continue}
    if(date&&/\b(expire|valable|valide|jusqu'au|jusqu'a|se termine|validite)\b/.test(t)&&!(montant>0)){out.push({genre:'papier',titre:titreDe(s.replace(/\b(qui )?(expire|valable|valide|se termine|fin de validité)\b|\bjusqu['’]au?\b/gi,' '),[trouve]),fin:date,bien:bien?bien.id:''});continue}
+   /* Sans montant, c'est le loyer prévu. Sans mois, l'appli prend celui qui manque */
+   if(loyerDe&&!passe){out.push({genre:'loyer',bien:loyerDe.id,montant:montant>0&&devise!=='€'?montant:null,date:date&&date<=jour?date:jour,mois:moisLoyer(sans(t,trouve),jour),titre:'Loyer '+loyerDe.nom});continue}
+   if(recu&&rend&&parle&&!(montant>0)){out.push({genre:'tache',titre:maj(s),date:'',projet:'',...(nomme?{bien:nomme.id}:{}),sur:1,pourquoi:'Pour le noter : la page du bien, puis « Remboursé » à côté de la somme.',...cr});continue}
+   if(recu&&!rend&&!passe&&parle&&!enE&&loues.length>1){out.push({genre:'tache',titre:`Loyer reçu${montant>0?`, ${(mt||nu)[1].trim()} D`:''} : de quel bien ?`,date:'',projet:'',sur:1});continue}
    if(montant>0&&(passe||recu)&&!(duu&&!passe&&!recu)){
-    if(recu&&/\bloyers?\b/.test(t)&&bien){out.push({genre:'loyer',bien:bien.id,montant:devise==='€'?null:montant,date:date&&date<=jour?date:jour,mois:(date||jour).slice(0,7),titre:'Loyer '+bien.nom});continue}
-    out.push({genre:recu&&!passe?'entree':'depense',titre:titreDe(s,[mt?mt[0]:nu[1],trouve,bien&&bien.nom]),montant,devise,date:date||jour,bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t)});continue}
-   if(montant>0&&(duu||date>jour)){out.push({genre:'avenir',titre:titreDe(s,[mt?mt[0]:'',trouve]),montant,devise,date:date||plusJours(jour,30),bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t)});continue}
+    out.push({genre:recu&&!passe?'entree':'depense',titre:titreDe(s,[mt?mt[0]:nu[1],trouve,bien&&bien.nom]),montant,devise,date:!dates2(s,jour)&&date||jour,bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t),...avecP});continue}
+   if(montant>0&&(duu||date>jour)){out.push({genre:'avenir',titre:titreDe(s,[mt?mt[0]:'',trouve]).replace(/\s+(?:(?:est|sont|reste) )?à (?:payer|régler)$/i,''),montant,devise,date:date||plusJours(jour,30),bien:bien?bien.id:devise==='€'?'FR':'',cat:catDe(t),...avecP});continue}
    if(/^(idee|id)\b\s*:?/.test(t)){out.push({genre:'idee',titre:maj(s.replace(/^\S+\s*:?\s*/,''))});continue}
-   const pr=projets.find(p=>plat(p.nom).length>3&&t.includes(plat(p.nom)));
    const fq=sem||/\b(chaque semaine|toutes les semaines)\b/.test(t)?-7:rythme;let q=date;if(sem){const n=(JOURS.indexOf(sem[1])-lit(jour).getDay()+7)%7||7;q=plusJours(jour,n)}
-   out.push({genre:'tache',titre:titreDe(fq?s.replace(/\b(chaque|tous les|toutes les) [a-zéû]+\b/i,' '):s,[sem?'':trouve]),date:q||(fq?jour:''),projet:pr?pr.id:'',...(fq?{freq:fq}:{}),...cr});
+   out.push({genre:'tache',titre:titreDe(s,[sem?'':trouve,fq&&(t.match(/\b(?:chaque|tou(?:s|tes) les) [a-z]+\b/)||[])[0]]),date:q||(fq?jour:''),projet:pr?pr.id:'',...(bien?{bien:bien.id}:{}),...(fq?{freq:fq}:{}),...(fq>0?V:{}),...cr});
   }
   return out;
  }
  const maj=s=>s?s[0].toUpperCase()+s.slice(1):s;
- function titreDe(s,enleve){ // retire le montant et la date de la phrase
-  let r=s;for(const e of enleve)if(e){const i=plat(r).indexOf(plat(e));if(i>=0)r=r.slice(0,i)+' '+r.slice(i+e.length)}
-  r=r.replace(/\s+/g,' ').replace(/^(j'ai|j’ai|on a)\s+/i,'').replace(/^(payé|payée|réglé|réglée|reçu|acheté|dépensé)\s+/i,'').replace(/^(penser à|pense à|il faut|faut|je dois|rappelle-moi de|rappelle moi de|ne pas oublier de|ne pas oublier d')\s+/i,'')
-   .replace(/\s+(avant|pour|le|la|du|de|d'|d’|au|à|en|sur|dès|chez)(\s+(le|la|l'|l’|les))?\s*$/i,'').replace(/^(de|d'|d’|du|pour|le|la)\s+/i,'').replace(/[\s,.:]+$/,'').trim();
-  return maj(r)||maj(s);
+ /* Un verbe conjugué : la phrase garde son début, « Le petit a rendez-vous », « La voisine s'appelle Monique » */
+ const CONJ=/ (?:a|as|ai|ont|est|sont|etait|va|vont|doit|veut|peut|fait|part|passe|ferme|ouvre|tombe|commence|arrive|revient|vient|aime|ne|n'\S+|s'appelle)(?= |$)/;
+ /* Le nom de la chose : la phrase sans sa somme ni sa date, et sans le petit mot qui les annonçait (« avant le », « de ») */
+ const coupe=(r,e)=>{const i=e?plat(r).indexOf(plat(e)):-1;return i<0?null:[r.slice(0,i).replace(/(^|\s)(?:(?:avant|pour|dès|depuis|d['’]ici|jusqu['’]au?|à partir)(?:\s+(?:les?|la|du|au))?|du|de|d['’]|les?|la|au|à|en)\s*$/i,'$1').trim(),r.slice(i+e.length)]},
+  moment=m=>({midi:' à midi',matin:', le matin',soir:', le soir'})[m.trim().toLowerCase()]||', l’après-midi'; // « samedi soir » : le soir reste écrit
+ /* « Il faut que je rappelle », « j'ai oublié d'appeler », « penser à » : on garde le geste, pas le remords */
+ const geste=r=>r.replace(/^(?:il )?(?:faut|faudra|faudrait) que (?:je |j['’]|on |tu |nous )/i,'').replace(/^(?:j['’ ]ai |on a |ne pas |pas )?(?:encore )?oubli(?:é|er|e) (?:de |d['’ ])/i,'').replace(/^(?:(?:il )?(?:faut|faudra|faudrait) )?(?:penser|pense) (?:à la |à l['’]|à |aux? )/i,'')
+  .replace(/^(?:je dois|on doit|rappelle[- ]moi de)\s+|^rappelle[- ]moi d['’]/i,'').replace(/^(?:il )?(?:faut|faudra|faudrait) (?=(?:un|une|des) |[a-zà-ÿ]+(?:er|ir|re|oir)(?:\s|$))/i,'');
+ function titreDe(s,enleve){
+  let r=s;for(const e of enleve){const c=coupe(r,e);if(!c)continue;const [av,f]=c,h=f.match(/^\s+(matin|soir|après-midi|midi)(?![a-zà-ÿ])/i),q=h?moment(h[1]):'',ap=f.slice(h?h[0].length:0).trim();r=av?av+q+(/^[,.:;]/.test(ap)?'':' ')+ap:ap+q}
+  r=geste(r.replace(/\s+/g,' ').trim().replace(/[\s,.:;]+$/,'').replace(/^[\s,.:;]+/,'')).replace(/^(?:j['’ ]ai|on a)\s+/i,'').replace(/^(?:payé|réglé)e?\s+|^(?:reçu|acheté|dépensé)\s+|^mis (?=de |d['’])/i,'')
+   .replace(/(?<!(?:^|\s)(?:à|a|vers|dès|de|avant|après|pour)) (\d{1,2} ?h(?: ?\d\d)?)(?=$|[\s,])/i,' à $1')
+   .replace(/\s+c['’]est$/i,'').replace(/\s+(?:avant|pour|le|la|du|de|d['’]|au|à|en|sur|dès|chez)(?:\s+(?:le|la|l['’]|les))?\s*$/i,'');
+  if(!CONJ.test(plat(r)))r=r.replace(/^(?:de |d['’]|du |pour |les? |la )/i,'');
+  r=r.replace(/[\s,.:;]+$/,'').trim();return maj(r)||maj(s);
  }
  const CATS=[['Travaux',/plomb|peint|elec|travaux|macon|serrur|toit|repar|artisan|carrel/],['Syndic',/syndic/],['STEG',/\bsteg\b|electricite|\bgaz\b/],['SONEDE',/sonede|\beau\b/],['Internet',/internet|fibre|\bbox\b|forfait|telephone|mobile/],['Assurance',/assur/],['Impôts',/impot|taxe|fisc|amende/],['Banque',/banque|frais de compte|agios/],['Voiture',/voiture|garage|essence|gasoil|vidange|pneu|peage|parking/]];
  const catDe=t=>(CATS.find(c=>c[1].test(t))||['Autre'])[0];
  /* Des rendez-vous au format des calendriers : { t: titre, d: jour }, à 9 h, avec une sonnerie. an : toute la journée et chaque année, avec un second rappel « avant » jours plus tôt.
     L'identifiant dépend du titre et du jour : ajouter deux fois la même chose ne la double pas dans les calendriers qui savent faire */
  function ics(l,jour){
-  const tx=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n'),n=j=>j.replace(/-/g,''),poids=c=>{const x=c.codePointAt(0);return x<128?1:x<2048?2:x<65536?3:4},cle=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+  const tx=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\r\n?|\n/g,'\\n'),n=j=>j.replace(/-/g,''),poids=c=>{const x=c.codePointAt(0);return x<128?1:x<2048?2:x<65536?3:4},cle=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
   const pli=s=>{let o='',k=0;for(const c of s){const w=poids(c);if(k+w>74){o+='\r\n ';k=1}o+=c;k+=w}return o},L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mon cockpit//FR','CALSCALE:GREGORIAN'];
   for(const e of l){const sonne=q=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(e.t),'TRIGGER:'+q,'END:VALARM'];
    L.push('BEGIN:VEVENT',`UID:${n(e.d)}-${cle(e.t+(e.an?'|an':''))}@mon-cockpit`,`DTSTAMP:${n(jour)}T000000Z`,...(e.an?['DTSTART;VALUE=DATE:'+n(e.d),'DTEND;VALUE=DATE:'+n(plusJours(e.d,1)),'RRULE:FREQ=YEARLY','TRANSP:TRANSPARENT']:[`DTSTART:${n(e.d)}T090000`,`DTEND:${n(e.d)}T091500`]),
@@ -443,26 +525,33 @@ const Vie=(()=>{
   const m=Math.floor(n/1000),r=n%1000;return (m>1?lettres(m,1)+' ':'')+'mille'+(r?' '+lettres(r):'');
  }
  const enLettres=v=>{const e=Math.floor(v+1e-9),m=Math.round((v-e)*1000);return lettres(e)+(e>1?' dinars':' dinar')+(m?' et '+lettres(m)+(m>1?' millimes':' millime'):'')};
- return {iso,plusJours,ecart,lundi,avance,apres,focus,avenir,cleDe,objectif,lire,dateDe,plat,maj,catDe,AVANT,critTexte,critDe,critDu,lettres,enLettres,neLe,duree,prochaine,fete,AVANT_FETE,AUTO,releves,releverLe,conso,revision,presse,MODELES,modeleDe,datees,ics,remplir,dernierFait,SILENCE,loyersTard};
+ return {iso,plusJours,ecart,lundi,avance,apres,suivant,focus,avenir,cleDe,objectif,lire,dateDe,plat,maj,catDe,AVANT,critTexte,critDe,critDu,sommeDe,titreDe,geste,coupe,moment,CONJ,lettres,enLettres,neLe,duree,prochaine,fete,AVANT_FETE,AUTO,releves,releverLe,conso,revision,presse,MODELES,modeleDe,datees,ics,remplir,dernierFait,SILENCE,loyersTard};
 })();
 if(typeof module!=='undefined')module.exports={Calc,Vie};
 </script>
 <script>/* Six cartes, des questions posées dans l'ordre, le premier oui gagne */
 const classe=(()=>{
 // La méthode, troisième tour : la façon de parler d'une autre personne. « J'ai oublié de… », « faudrait… », « loyer 1200 », « qui garde le petit samedi ? »
-const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’]/g,"'").replace(/\b(j|d|l|n|s|c|qu) (?=[aeiouyh])/g,"$1'").replace(/\s+/g,' ').trim();
-const NOMS=/^(hier|loyer|dossier|premier|papier|cahier|courrier|calendrier|panier|metier|anniversaire|diner|dejeuner|gouter|souvenir|voir|facture|voiture|pointure|peinture|ceinture|ouverture|fermeture|mer|hiver|cher|lettre|livre|titre|octobre|novembre|decembre|septembre|notaire|centre|maire|salaire|horaire|formulaire|manoir|soir|espoir|cuir|avenir|plaisir|desir|affaire|frere|mere|pere|terre|guerre|chambre|nombre|ordre|autre|notre|votre|quatre|cadre|arbre)$/;
-const INF=/^(se |s'|le |la |les |l'|y |en |me |m')?([a-z]+(er|ir|re|oir))\b/;
+const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’]/g,"'").replace(/\b(j|d|l|n|s|c|qu) (?=[aeiouyh])/g,"$1'").replace(/\s+/g,' ').replace(/(?<!\d)(\d{1,3}) (?=\d{3}(?!\d))/g,'$1').trim(); // « 1 200 » est un seul nombre, « 2026 150 » en fait deux
+/* Un nom peut finir comme un verbe : plombier, pédiatre, Tunisair, Deezer. Les verbes en -re et en -ier se comptent : on les connaît, le reste est un nom.
+   Les autres sont trop nombreux. Alors, quand il n'y a qu'un mot ou deux avant un prix ou un jour, seul un verbe de tous les jours est une chose à faire */
+const NOMS=/^(hier|premier|loyer|foyer|conseiller|oreiller|hamster|uber|roller|voir|diner|dejeuner|souper|gouter|souvenir|mer|hiver|cher|fer|ver|enfer|boulanger|boucher|berger|potager|verger|danger|etranger|leger|plancher|clocher|rocher|passager|horloger|messager|scooter|burger|hamburger|poster|cancer|laser|master|super|hyper|mixer|freezer|container|designer|manager|leader|manoir|soir|espoir|miroir|tiroir|couloir|trottoir|comptoir|rasoir|mouchoir|arrosoir|reservoir|terroir|cuir|avenir|plaisir|desir|loisir|elixir|air|tir)$/,
+ VRE=/^((re|de|satis|contre|par)?faire|plaire|taire|(dis|ex|sous)traire|(re)?(mettre|battre|prendre|vendre|tendre|descendre|perdre|peindre|joindre|coudre|tordre|conduire|construire|lire|dire|ecrire|croire|suivre|vivre|cuire|produire|naitre|paraitre|connaitre|boire|rendre|tondre|fendre)|(per|pro|trans|ad|sou|com|o|e)mettre|(a|com|de)battre|(ap|com|entre|sur)prendre|(at|en|de|e|de|pre)tendre|etendre|attendre|entendre|defendre|suspendre|dependre|repondre|correspondre|fondre|confondre|pondre|mordre|moudre|resoudre|dissoudre|craindre|plaindre|contraindre|atteindre|eteindre|teindre|restreindre|feindre|rejoindre|rompre|interrompre|poursuivre|survivre|inscrire|decrire|prescrire|souscrire|reinscrire|transcrire|traduire|reduire|detruire|introduire|deduire|seduire|interdire|contredire|predire|elire|rire|sourire|suffire|conclure|inclure|exclure|vaincre|convaincre|(ap|dis|com)paraitre|accroitre|croitre)$/,
+ VIER=/^(oublier|confier|trier|plier|replier|deplier|crier|prier|marier|lier|relier|nier|scier|skier|parier|varier|envier|copier|recopier|photocopier|etudier|publier|expedier|remercier|resilier|negocier|associer|apprecier|licencier|initier|remedier|dedier|privilegier|multiplier|supplier|colorier|photographier|telegraphier|rapatrier|approprier|concilier|reconcilier|humilier|manier|balbutier|[a-z]+ifier)$/,
+ VERBES=/^(acheter|racheter|accrocher|aider|ajouter|aller|amener|annuler|apporter|appeler|approuver|arroser|arreter|assurer|attacher|avancer|avoir|balayer|bloquer|brancher|bricoler|caler|calculer|chercher|changer|charger|choisir|classer|coller|commander|commencer|comparer|completer|compter|confirmer|consulter|contacter|continuer|controler|convoquer|couper|courir|creer|cuisiner|debarrasser|deboucher|decaler|decider|declarer|degivrer|demander|demenager|demonter|deposer|depanner|deplacer|designer|dessiner|detartrer|distribuer|donner|dormir|echanger|emballer|emmener|emprunter|encaisser|enlever|enregistrer|entretenir|envoyer|essayer|etiqueter|evaluer|eviter|examiner|facturer|fermer|feter|filmer|finir|fixer|garder|gonfler|graisser|habiller|imprimer|informer|installer|inviter|isoler|jardiner|jeter|jouer|laver|liberer|livrer|louer|marquer|mesurer|modifier|monter|nettoyer|noter|nourrir|numeriser|obtenir|offrir|organiser|ouvrir|parler|partager|partir|passer|payer|penser|percer|peser|placer|planifier|planter|poncer|porter|poser|preparer|presenter|preter|prevenir|prevoir|programmer|promener|proposer|prolonger|purger|raccrocher|ramasser|ramener|ramoner|ranger|rappeler|rapporter|raser|recevoir|recharger|reclamer|recoller|recuperer|recycler|reflechir|regarder|regler|reinstaller|relancer|relever|rembourser|remplacer|remplir|rencontrer|renover|renouveler|renseigner|rentrer|renvoyer|reparer|repasser|reporter|reserver|restituer|retirer|retourner|retrouver|reunir|reveiller|reviser|revoir|sauvegarder|savoir|scanner|secher|semer|signaler|signer|sortir|souhaiter|stocker|supprimer|surveiller|telecharger|telephoner|tailler|tenir|tenter|terminer|tester|tirer|trancher|transferer|transformer|transmettre|transporter|travailler|trouver|valider|vacciner|venir|verifier|vernir|verser|vidanger|vider|virer|visiter|voter)$/;
+const INF=/^(se |s'|le |la |les |l'|y |en |me |m')?([a-z]{3,}(er|ir|re|oir))\b/;
+const verbe=m=>!NOMS.test(m)&&(/ier$/.test(m)?VIER.test(m):/re$/.test(m)?VRE.test(m):true);
 const debut=t=>t.replace(/^((ah|et|bon|du coup|alors|aussi|sinon|demain|ce soir|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|tn|fr)\b[ ,-]*)+/,'').replace(/^(ne pas oublier (de |d')|penser a )/,'faire ');
+const DATE=/\b(\d{1,2}(er)? (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)|(en|fin|debut|mi-?) ?(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|apres-demain|du \d+ au \d+|le \d{1,2}\b|(a|vers) \d{1,2} ?h|d'ici (un|une|deux|\d+)[a-z0-9 ]* (jours?|semaines?|mois|ans?)|dans (un|une|deux|trois|quatre|cinq|six|\d+) (jours?|semaines?|mois|ans?)\b)/;
+const nu=d=>{const r=d.replace(new RegExp(SOMME.source,'g'),' # ').replace(/^([^\d]{2,30}) \d{1,4}([.,]\d{1,2})?$/,'$1 #').replace(new RegExp(DATE.source,'g'),' # ').replace(/\b\d{1,2} ?h ?(\d\d)?\b/g,' # ');return r.includes('#')&&(r.match(/[a-z']{2,}/g)||[]).filter(m=>!/^(le|la|les|de|du|des|au|aux|en|pour|chez|avec|vers|matin|midi|soir)$/.test(m)).length<3}; // un mot ou deux, et un prix ou un jour
 // « le plombier est passé » : un article, un nom, un verbe conjugué. Ce n'est pas une action à faire
-const agir=t=>{const d=debut(t),m=d.match(INF);return !!m&&!NOMS.test(m[2])&&!/^(le |la |les |l')[a-z]+ (est|sont|a|ont|passe|arrive|vient|va|tombe|demande|dit)\b/.test(d)};
-const DATE=/\b(\d{1,2}(er)? (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)|(en|fin|debut|mi-?) ?(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|apres-demain|du \d+ au \d+|le \d{1,2}\b|(a|vers) \d{1,2} ?h|d'ici (un|une|deux|\d+)[a-z0-9 ]* (jours?|semaines?|mois|ans?))/;
-const SOMME=/\d+([.,]\d+)? ?(€|(euros?|balles|dinars?|dt)\b)|\d+([.,]\d+)? par (mois|an)\b|\b(paye|recu|encaisse|coute|demande)\b[^.]*\d|^\d+ (livret|actions|crypto|epargne|loyer|courses|essence|resto)\b/;
+const agir=t=>{const d=debut(t),m=d.match(INF);return !!m&&verbe(m[2])&&(!nu(d)||VERBES.test(m[2])||VRE.test(m[2])||VIER.test(m[2]))&&!/^(le |la |les |l')[a-z]+ (est|sont|a|ont|passe|arrive|vient|va|tombe|demande|dit)\b/.test(d)};
+const SOMME=/\d+([.,]\d+)? ?(€|(euros?|balles|dinars?|dt)\b|d(?!['a-z0-9]))|\d+([.,]\d+)? par (mois|an)\b|\b(paye|recu|encaisse|coute|demande)\b[^.]*\d|^\d+ (livret|actions|crypto|epargne|loyer|courses|essence|resto)\b/;
 // Ce qui se paie, suivi d'un nombre nu : « loyer 1200 ». Une année n'est pas un prix. Un nom suivi de « 11,99 », si
 const PRIX=/\b(loyer|nounou|creche|cantine|garderie|salaire|abonnements?|factures?|mutuelle|assurances?|credit|forfait|essence|electricite|gaz|eau|internet|telephone|impots?|taxe|charges|menage|cours|courses|restos?)\b[^\d]{0,14}(?!20[2-3]\d$)\d{2,5}([.,]\d{1,2})?$|^[^\d]{2,30} \d{1,4}[.,]\d{2}$/;
 const Q=[
  ['idee',  t=>/^idees?\b|\b(une idee|dans l'idee|et si|un jour|peut-etre|on (pourra|pourrait|fera|en fera)|ca serait|j'aimerais?|je voudrais|je me vois|un truc (qui|pour|avec|comme)|pourquoi pas|j'avais pense|j'ai pense a|genre)\b/.test(t)||/\best ce qu'(il|on)\b.*\b(faudrait|pourrait|peut)/.test(t)||/\?$/.test(t)&&!/\d{3}/.test(t)&&!DATE.test(t)||/\bfaut que ca\b/.test(t)],
- ['afaire',t=>/\b(il )?(faut|faudra|faudrait)\b|\b(je (veux|dois|vais)|on doit)\b|\bon va (?!dire|voir|rire)[a-z]+(er|ir|re)\b|\boublier? (de |d')|\ba (payer|renouveler|faire|rappeler|signer|envoyer|rendre)\b/.test(t)||/\?$/.test(t)&&DATE.test(t)||/^((les|liste (de|des)) )?courses?\b(?! ?\d)/.test(t)&&!SOMME.test(t)&&!PRIX.test(t)||(m=>!!m&&!NOMS.test(m[1]))(t.match(/\ba ([a-z]{3,}(?:er|ir|oir|re))$/))||agir(t)||(i=>i>0&&i<40&&agir(t.slice(i+1).trim()))(t.search(/[:\-]/))],
+ ['afaire',t=>/\b(il )?(faut|faudra|faudrait)\b|\b(je (veux|dois|vais)|on doit)\b|\bon va (?!dire|voir|rire)[a-z]+(er|ir|re)\b|\boublier? (de |d')|\ba (payer|renouveler|faire|rappeler|signer|envoyer|rendre)\b/.test(t)||/\?$/.test(t)&&DATE.test(t)||/^((les|liste (de|des)) )?courses?\b(?! ?\d)/.test(t)&&!SOMME.test(t)&&!PRIX.test(t)||(m=>!!m&&verbe(m[1]))(t.match(/\ba ([a-z]{3,}(?:er|ir|oir|re))$/))||agir(t)||(i=>i>0&&i<40&&agir(t.slice(i+1).trim()))(t.search(/[:\-]/))],
  ['argent',t=>SOMME.test(t)||PRIX.test(t)],
  ['papier',t=>/\b(passeport|permis|carte (grise|d'identite|vitale)|bail|contrat|garantie|facture|quittance|attestation|titre de|ordonnance|avis d'impot)\b/.test(t)],
  ['date',  t=>DATE.test(t)||/\banniversaire\b/.test(t)],
@@ -480,7 +569,7 @@ let AUJ='';const aujourdhui=()=>AUJ=(d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'
 /* Les six cartes, et « à trier » quand rien n'est sûr */
 const CARTE={idee:['Idée','#8a5cc2'],afaire:['À faire','#2f62bd'],argent:['Argent','#1f7a5c'],papier:['Papier','#b2542b'],date:['Date','#b3265e'],info:['Info','#3f5672'],'a trier':['À trier','#77829c']},ICC={papier:'papiers','a trier':'trier'};
 /* Six sujets au départ. Les autres attendent dans le Menu */
-const SUJ={papiers:'Papiers',argent:'Argent',logement:'Logement',famille:'Famille',projets:'Projets',voiture:'Voiture'},TOUS={...SUJ,sante:'Santé',animaux:'Animaux',loues:'Autres biens'},COURT={loues:'Biens'};
+const SUJ={papiers:'Papiers',argent:'Argent',logement:'Logement',famille:'Famille',projets:'Projets',voiture:'Voiture'},TOUS={__proto__:null,...SUJ,sante:'Santé',animaux:'Animaux',loues:'Autres biens'},COURT={loues:'Biens'};
 const BREF={papiers:['passeport','contrats'],argent:['abonnements','factures'],logement:['loyer','assurance'],famille:['école','anniversaires'],projets:['voyage','travaux'],voiture:['garage','assurance'],sante:['rendez-vous','mutuelle'],animaux:['vaccins','vétérinaire'],loues:['terrain','parking']};
 const GAIN={papiers:"Passeport, permis, contrats. Je garde leurs dates à l'œil.",argent:'Abonnements, factures, loyer. Je compte ce que ça fait par an.',logement:'Loyer, assurance, plombier, code de la cave. Tout au même endroit.',famille:'École, médecin, anniversaires. Les dates de chacun, au même endroit.',projets:'Un voyage, des travaux, une envie. Et la prochaine étape.',voiture:"Assurance, contrôle technique, garage. Je garde les dates à l'œil.",sante:'Rendez-vous, mutuelle, vaccins. Les dates, rien de plus.',animaux:'Vaccins, vétérinaire, croquettes. Plus rien à retenir de tête.',loues:'Un terrain, un parking, un logement loué. Chacun a ses questions.'};
 /* Ce qui manque le plus souvent, sujet par sujet : la question, puis où trouver la réponse */
@@ -495,7 +584,7 @@ const MANQUE={
  projets:[['Ta prochaine étape','Ton projet, c\'est quoi la toute prochaine étape ?','texte','Prends la plus simple : un appel, un mail.'],["Ta date d'arrivée",'Tu veux que ce soit fini pour quand ?','date','Une date approximative suffit.']]};
 /* Un bien n'est pas toujours un logement loué : les questions dépendent du genre */
 const BAIL=[['La fin du bail','Le bail de ton locataire, il finit quand ?','date','Dans le contrat, à la ligne « Durée ».'],['Le jour du loyer','Le loyer doit arriver quel jour du mois ?','jour','Dans le contrat, à la ligne « Loyer ».']],TITRE=['Le titre de propriété','Le titre de propriété, il est rangé où ?','texte',"Un tiroir, un classeur, un mail : l'endroit suffit."];
-const GENRES={'Logement loué':BAIL,'Local loué':BAIL,'Terrain':[TITRE,['La taxe du terrain','La taxe du terrain se paie quand ?','date',"Sur le dernier avis, ou auprès de la mairie."]],'Oliviers':[['La récolte','La prochaine récolte commence quand ?','date','Demande à celui qui récolte.'],["Qui s'en occupe","Qui s'occupe de tes oliviers ?",'texte','Un nom et un numéro suffisent.']],'Parking ou garage':[['Le jour du loyer','Le loyer du parking arrive quel jour du mois ?','jour','Dans le contrat, à la ligne « Loyer ».'],TITRE],'Autre':[["Ce que c'est","C'est quoi, en deux mots ?",'texte','Un nom que tu reconnaîtras.'],TITRE]};
+const GENRES={__proto__:null,'Logement loué':BAIL,'Local loué':BAIL,'Terrain':[TITRE,['La taxe du terrain','La taxe du terrain se paie quand ?','date',"Sur le dernier avis, ou auprès de la mairie."]],'Oliviers':[['La récolte','La prochaine récolte commence quand ?','date','Demande à celui qui récolte.'],["Qui s'en occupe","Qui s'occupe de tes oliviers ?",'texte','Un nom et un numéro suffisent.']],'Parking ou garage':[['Le jour du loyer','Le loyer du parking arrive quel jour du mois ?','jour','Dans le contrat, à la ligne « Loyer ».'],TITRE],'Autre':[["Ce que c'est","C'est quoi, en deux mots ?",'texte','Un nom que tu reconnaîtras.'],TITRE]};
 const MOISR=/\b((?:en|fin|debut|mi-?) ?(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)|(?:a|vers) \d{1,2} ?h(?:\d\d)?|dans \w+ (?:jours?|semaines?|mois|ans?)|le \d{1,2}\b)/;
 const jourDit=(d,an)=>{const x=new Date(d+'T12:00:00');return x.toLocaleDateString('fr-FR',{day:'numeric',month:'long',...(an||x.getFullYear()!==+AUJ.slice(0,4)&&Math.abs(x-new Date())>2e10?{year:'numeric'}:{})}).replace(/^1 /,'1er ')};
 const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})+' €';
@@ -504,15 +593,22 @@ const TIROIRS=[['Voiture',/\b(voitures?|garage|pneus?|carte grise|controle techn
 const VERSP={voiture:'voiture',famille:'famille',maison:'logement',logement:'logement',sante:'sante',animaux:'animaux',projets:'projets',biens:'loues','autres biens':'loues'},GP={papiers:'papier',argent:'argent',projets:'idee'},dans=(c,k)=>c.k===k||VERSP[plat(c.ou||'')]===k||GP[k]===c.g;
 function tiroir(s){const m=s.match(/^([^:\d]{2,24}?)\s*:\s+\S/);if(m)return maj(m[1].trim());const a=s.match(/anniversaire (?:de |d')(?:la |l'|mon |ma )?([A-ZÀ-Ý][\wà-ÿ-]+)/);if(a)return a[1];const t=plat(s);return (TIROIRS.find(x=>x[1].test(t))||['Quotidien'])[0]}
 const maj=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function decoupe(t){return t.split(/\n+|\s*;\s*|(?<=[.!?])\s+(?=\S)/).flatMap(x=>x.split(/\s*,?\s+(?:et puis|et aussi|ah et|et sinon|sinon)\s+/i)).flatMap(x=>/\d/.test(x)?[x]:x.split(/\s+et\s+(?=[a-zéèêç]{3,}(?:er|ir|oir|dre|tre|ire)\b)/i))}
-/* « le 15 », c'est le prochain 15. « Noël », c'est le 25 décembre */
-function dateLue(s){const r=Vie.dateDe(s,AUJ);if(r.date)return r;const t=plat(s),p=(a,m,j)=>{const x=new Date(a,m,j);return x.getDate()===j?jma(x):''},y=+AUJ.slice(0,4),mo=+AUJ.slice(5,7)-1;let m=t.match(/\ble (\d{1,2})(?:er)?(?=$|[ ,.]*$| (?:a|vers|matin|midi|soir|chez|avec|pour|au) )/);if(m&&+m[1]>=1&&+m[1]<=31){const j=+m[1];for(let i=0;i<4;i++){const d=p(y,mo+i,j);if(d&&d>=AUJ)return {date:d,trouve:m[0]}}}m=t.match(/\b(?:pour|a|avant|d'ici) noel\b/);if(m)return {date:(AUJ.slice(5)>'12-25'?y+1:y)+'-12-25',trouve:m[0]};return r}
+/* Une phrase par chose. Le point de « M. » ou de « av. » ne coupe pas, et le numéro d'une liste s'en va */
+/* « Ah et », « bon, sinon » : des mots pour démarrer. « Et si… » est une idée, « Bon de commande » un papier : on les laisse */
+const ENTAME=/^(?:(?:ah|sinon|alors|aussi|bon(?!\s+(?:de|d['’]|pour|plan|anniversaire))|et(?!\s+si\b))\b[\s,]+)+/i;
+const ABREGE=/(?:^|[\s('’])(?:mm?|mme|mlle|mr|dr|pr|me|ste?|av|bd|bld|art|ex|env|t[eé]l|n|cf|max|min)\.$/i;
+function decoupe(t){return t.split(/\n+|\s*;\s*/).map(x=>x.replace(/^\s*(?:[-•*]|\d{1,2}[.)])\s+/,'').trim().replace(ENTAME,'')).flatMap(x=>x.split(/(?<=[.!?])\s+(?=\S)/).reduce((L,p)=>{if(L.length&&ABREGE.test(L.at(-1)))L[L.length-1]+=' '+p;else L.push(p);return L},[])).flatMap(x=>x.split(/\s*,?\s+(?:et puis|et aussi|ah et|et sinon|sinon)\s+/i)).flatMap(x=>/\d/.test(x)?[x]:x.split(/\s+et\s+(?=[a-zéèêç]{3,}(?:er|ir|oir|dre|tre|ire)\b)/i))}
+const dateLue=s=>Vie.dateDe(s,AUJ);
+/* Un seul lecteur. Vie.lire (calculs.js) nomme ce qu'il reconnaît : une dépense, un loyer, ce qui revient, un papier qui finit, un anniversaire, un projet.
+   Le reste, la méthode le classe (classer/methode3.js). Le tunnel et le « + » passent par là tous les deux : une phrase va au même endroit, d'où qu'on l'écrive */
+const FAMILLE={depense:'argent',entree:'argent',loyer:'argent',mensuel:'argent',papier:'papier',fete:'date',cadeau:'idee',idee:'idee',projet:'afaire',info:'info'};
+const famille=s=>FAMILLE[Vie.lire(s,AUJ,[],[])[0]?.genre]||classe(s),NOMBRE=/(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?=\s*(?:par |\/|$))/;
 const DITE={'a faire':'afaire',idee:'idee',date:'date',argent:'argent',papier:'papier','a retenir':'info'};
-function carte(p){const id=DITE[plat(p.trim().match(/^(à faire|idée|date|argent|papier|à retenir) : /i)?.[1]||'')],s=(id?p.trim().replace(/^[^:]+: /,''):p.trim()).replace(/^[\s\-•*]+/,'').replace(/^(?:ah|et|bon|sinon|aussi|alors)\b[\s,]+/i,'').replace(/[\s.]+$/,'');if(s.length<2)return null;
- const t=plat(s),g=id||classe(s),d=dateLue(s),m=s.match(/(\d[\d \u202f]*(?:[.,]\d+)?)\s*(?:€|euros?\b|balles\b)/i)||g==='argent'&&!/dinars?|\bdt\b/i.test(s)&&s.match(/(\d[\d \u202f]*(?:[.,]\d{1,2})?)(?=\s*(?:par |\/|$))/)||null,v=m?+m[1].replace(/[ \u202f]/g,'').replace(',','.'):0,an=/(par|chaque|tous les|\/) ?mois\b/.test(t)?12:/(par|chaque|tous les|\/) ?ans?\b/.test(t)?1:0;
- return {t:maj(s),g:g==='a trier'&&d.date>AUJ?'date':g,d:d.date||'',dit:d.date?jourDit(d.date):(t.match(MOISR)||[''])[0].replace('fevrier','février').replace('aout','août').replace('decembre','décembre').replace('debut','début'),v,an,som:m?m[0]:'',mot:d.date?d.trouve:(t.match(MOISR)||[''])[0],ou:tiroir(s),src:''}}
+function carte(p){p=p.normalize('NFC');const id=DITE[plat(p.trim().match(/^(à faire|idée|date|argent|papier|à retenir) : /i)?.[1]||'')],s=(id?p.trim().replace(/^[^:]+: /,''):p.trim()).replace(/^[\s\-•*]+/,'').replace(ENTAME,'').replace(/[\s.]+$/,'');if(s.length<2)return null;
+ const t=plat(s),g=id||famille(s),d=dateLue(s),q=Vie.sommeDe(s,AUJ),b=!q&&g==='argent'&&s.match(NOMBRE),m=q?q.devise==='€'&&[q.trouve]:b,v=q?q.devise==='€'?q.montant:0:b?+b[1].replace(/[ \u00a0\u202f]/g,'').replace(',','.'):0,an=/(par|chaque|tous les|\/) ?mois\b/.test(t)?12:/(par|chaque|tous les|\/) ?ans?\b/.test(t)?1:0;
+ return {t:maj(s),g:g==='a trier'&&d.date>AUJ?'date':g,d:d.date||'',dit:d.date?jourDit(d.date):(t.match(MOISR)||[''])[0].replace(/^a (?=\d)/,'à ').replace('fevrier','février').replace('aout','août').replace('decembre','décembre').replace('debut','début'),v,an,som:m?m[0]:'',mot:d.date?d.trouve:(t.match(MOISR)||[''])[0],ou:tiroir(s),src:''}}
 /* La réponse de son Claude. On lit même une réponse de travers, on n'exécute rien, et les numéros secrets restent dehors */
-const VERS={'a faire':'afaire',afaire:'afaire',tache:'afaire',todo:'afaire',projet:'afaire',argent:'argent',depense:'argent',mensuel:'argent',abonnement:'argent',papier:'papier',document:'papier',date:'date',fete:'date',anniversaire:'date','rendez-vous':'date',evenement:'date',info:'info',information:'info',idee:'idee'};
+const VERS={__proto__:null,'a faire':'afaire',afaire:'afaire',tache:'afaire',todo:'afaire',projet:'afaire',argent:'argent',depense:'argent',mensuel:'argent',abonnement:'argent',papier:'papier',document:'papier',date:'date',fete:'date',anniversaire:'date','rendez-vous':'date',evenement:'date',info:'info',information:'info',idee:'idee'};
 /* Les caractères invisibles servent à cacher des ordres : ils partent les premiers */
 const propre=(s,n=140)=>String(s??'').replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n);
 const luhn=c=>{let s=0;[...c].reverse().forEach((x,i)=>{let n=+x;if(i%2){n*=2;if(n>9)n-=9}s+=n});return s%10===0};
@@ -572,19 +668,19 @@ function boum(C,doute){if(doute!==undefined)return doute?{g:'date',t:'Une date �
  return C.some(c=>c.g==='papier'&&!c.d)?{g:'papier',t:'Il manque le jour',d:'Avec le jour exact, je te préviens à temps.'}:null}
 /* Le nom d'un côté, la valeur de l'autre */
 const GROUPES=[['afaire','À faire'],['date','Dates'],['argent','Argent'],['papier','Papiers'],['idee','Idées'],['info','À retenir'],['a trier','À trier']],NOMG=Object.fromEntries(GROUPES);
-const SOMME=/(\d[\d \u202f\u00a0]*(?:[.,]\d+)?)\s*(?:€|euros?\b|balles\b)/i,RYTHME=/\s*(?:par|chaque|tous les|\/)\s?(?:mois|ans?)\b/i,QUEUE=/[\s,;:]+(?:le|la|les|en|à|a|au|aux|avant|pour|du|de|dès|vers|par|jusqu'au|tous|chaque)\s*$/i;
+const SOMME=/(?<![\d.,])(\d{1,3}(?:[ \u202f\u00a0]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)\s*(?:€|euros?\b|balles\b)/i,RYTHME=/\s*(?:par|chaque|tous les|\/)\s?(?:mois|ans?)\b/i,QUEUE=/[\s,;:]+(?:le|la|les|en|à|a|au|aux|avant|pour|du|de|dès|vers|par|jusqu'au|tous|chaque)\s*$/i;
 const jourC=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',...(d.slice(0,4)!==AUJ.slice(0,4)&&d>plusJ(AUJ,300)?{year:'numeric',weekday:undefined}:{})});
 const accents=t=>t.replace('fevrier','février').replace('aout','août').replace('decembre','décembre').replace('debut','début').replace('apres','après').replace('noel','Noël');
-const VERBE=/\s(?:a|as|ai|est|va|doit|ont|sont|veut|fait|part|commence|ne|n'\S+)\s/i,nu=t=>VERBE.test(t)?t:t.replace(/^(?:l'|(?:le|la|les|mon|ma|mes|notre|nos)\s+)(?=.{3})/i,'').replace(/\s+(?:expire|finit|se termine|est)$/i,'');
+const nu=t=>{t=t.replace(/\s+(?:expire|finit|se termine|est)$/i,'');return Vie.CONJ.test(plat(t))?t:t.replace(/^(?:l'|(?:le|la|les|mon|ma|mes|notre|nos)\s+)(?=.{3})/i,'')};
 const RYT={52:' par semaine',12:' par mois',4:' par trimestre',1:' par an'},HEURE=/\s(?:à |a |vers )?(\d{1,2} ?h(?: ?\d\d)?|midi|matin|soir|après-midi)(?=$|\s)/i;
 function net(c){let t=c.t,v='',s=c.ou&&c.ou!=='Quotidien'?c.ou:'',h='';
  /* « J'ai oublié d'appeler » devient « Appeler » : on garde le geste, pas le remords */
- if(c.g==='afaire')t=t.replace(/^(?:j['’ ]ai |on a |ne pas |pas )?(?:encore )?oubli(?:é|er|e) (?:de |d['’ ])/i,'').replace(/^(?:il )?(?:(?:faut|faudra|faudrait) )?penser (?:à |a |aux? )/i,'').replace(/^(?:il )?(?:faut|faudra|faudrait) (?=[a-zà-ÿ]+(?:er|ir|re|oir)\s)/i,'').replace(/^(?:je dois|on doit) /i,'');
- const ote=m=>{const p=plat(t),i=m?p.indexOf(plat(m)):-1;if(i>=0&&p.length===t.length)t=t.slice(0,i)+' '+t.slice(i+m.length)};
+ if(c.g==='afaire')t=Vie.geste(t);
+ const ote=m=>{const x=Vie.coupe(t,m);if(x)t=x.join(' ')};
  const k=c.g!=='idee'&&t.match(/^(.{2,70}?)(?:\s: | c['’ ]est | = )(.+)$/i);if(k&&c.g!=='afaire'&&k[2].length<27)return [nu(k[1]),c.v?eur(c.v)+(RYT[c.an]||''):k[2],[plat(s)!==plat(nu(k[1]))&&s,c.d&&!k[2].includes(c.dit)&&jourC(c.d)].filter(Boolean).join(', '),''];
- const m=c.v&&t.match(SOMME);if(c.v){v=eur(c.v)+(RYT[c.an]||'');t=t.replace(RYTHME,'');ote(m?m[0]:c.som)}ote(c.mot);if(c.d){const x=t.match(HEURE);if(x){h=(/\d/.test(x[1])?' à ':' ')+x[1].toLowerCase();t=t.replace(HEURE,'')}}
+ const m=c.v&&t.match(SOMME);if(c.v){v=eur(c.v)+(RYT[c.an]||'');t=t.replace(RYTHME,'');ote(m?m[0]:c.som);t=t.replace(/[\s,]*\b(?:max(?:imum)?|en tout|au total)\s*$/i,'')}ote(c.mot);if(c.d){const x=t.match(HEURE);if(x){h=(/\d/.test(x[1])?' à ':' ')+x[1].toLowerCase();t=t.replace(HEURE,'')}}
  const quand=c.d?jourC(c.d)+h:(c.dit||'').replace(/^en /,'');if(v)s=[s,quand].filter(Boolean).join(', ');else v=quand;
- t=t.replace(/^(?:j'(?:avais|ai|aurais) )?(?:dans l'|une |l')?idée\s*(?:de |d'|:)\s*/i,'').replace(/\s{2,}/g,' ').trim();for(let i=0;i<3;i++)t=t.replace(QUEUE,'').trim();t=nu(t);return t.length<3?[c.t,'',s,'']:[t,v,s,h]}
+ t=t.replace(/^(?:j'(?:avais|ai|aurais) )?(?:dans l'|une |l')?idée\s*(?:de |d'|:)\s*/i,'').replace(/\s{2,}/g,' ').trim();for(let i=0;i<3;i++)t=t.replace(QUEUE,'').trim();if(c.g==='info')t=t.replace(/^(?:j['’ ]ai|on a|nous avons|il y a|il (?:me |nous )?reste)\s+(?=sur\s)/i,'');t=t.replace(/[\s,;:]+$/,'');t=nu(c.g==='argent'?Vie.titreDe(t,[]):t);return t.length<3?[c.t,'',s,'']:[t,v,s,h]}
 /* À côté du rond : une chose, on la dit avec ses mots ; plusieurs, on les nomme */
 const COMMUN=/^(?:r?appeler|r?acheter|payer|r?envoyer|aller|re?faire|(?:re)?prendre|reserver|ecrire|demander|verifier|noter|louer|ajouter|chercher|changer|ranger|reparer|deposer|rendre|commander|repondre|preparer|poster|signer|finir|remplir|choisir|ouvrir|voir|re?lire|rediger|declarer|resilier|nettoyer|tondre|laver|couper|recuperer|r?emmener|r?amener|inscrire|guetter|passer|poser|mettre|r?trouver|tester|installer|regarder|contacter|confirmer|annuler|repeindre|organiser|trier|classer|imprimer|renouveler|souscrire|apprendre|assurances?|mutuelle|factures?|loyer|passeport|cartes?|contrat|rendez-vous|courses|abonnements?|impots?|taxe|visite|controle|revision|anniversaire|compteurs?|codes?|numeros?|bail|credit|electricite|gaz|eau|telephone|forfait|cantine|creche|piscine|cours|salle|idee|voyage|cadeau|fin|debut|declaration|titre|un|une|des|le|la|les|mon|ma|mes)\b/;
 const court=(t,n=46)=>t.length<=n?t:t.slice(0,n).replace(/[\s,;:]+\S*$/,'')+'…';
@@ -651,7 +747,7 @@ Voilà ce que je vois, et quand. Sers-t'en pour choisir tes dates.
 - Un anniversaire se montre trois semaines avant, un papier deux mois avant sa fin.
 - Un projet montre ce qui est fait, ce qui reste et sa prochaine étape.
 - Chaque semaine, je fais le point. Au début du mois, je vois le bilan du mois passé.
-- Ce que SofAI ne fait pas : elle ne sonne pas, elle ne t'envoie rien, et elle ne voit pas cette conversation. Mais elle reconnaît une chose que tu m'as déjà donnée, si tu reprends exactement le même titre : elle corrige sa date, ajoute les étapes qui manquent, et coche ce qui porte "fait":true.
+- Ce que SofAI ne fait pas : elle ne sonne pas, elle ne t'envoie rien, et elle ne voit pas cette conversation. Mais elle reconnaît une chose que tu m'as déjà donnée, si tu reprends exactement le même titre : elle corrige sa date ou son montant, ajoute les étapes qui manquent, et coche ce qui porte "fait":true.
 - Tu ne sais donc pas ce que j'ai gardé, refusé ou fait. Quand tu en as besoin, demande-moi une capture de mon accueil ou de mes projets, et repars de là.
 
 COMMENT SOFAI RANGE
@@ -687,7 +783,89 @@ return {aujourdhui,jour:()=>AUJ,fin,esc,plat,p2,CARTE,ICC,SUJ,TOUS,COURT,BREF,GA
 })();
 if(typeof module!=='undefined')module.exports=Lire;
 </script>
-<script>/* Version locale. Tout reste dans le navigateur de cet appareil : les lignes et les fichiers vont dans IndexedDB.
+<script>/* Le tamis : ce qui a le droit d'entrer par un fichier. Une copie de secours, une mise à jour, la copie d'un cockpit passent toutes par ici, dans l'appli comme dans le tunnel.
+   Chaque champ connu a sa forme : un nombre est un nombre, une date une date, une liste une liste. Ce qui n'a pas la bonne forme reste dehors, champ par champ ; la ligne, elle, entre.
+   Un texte reste un texte, quoi qu'il contienne : c'est esc(), à l'affichage, qui le rend inoffensif.
+   Ce qu'il ne connaît pas (la copie d'une version plus récente) entre tel quel : l'appli d'ici ne l'affiche nulle part, et il repartira dans la prochaine copie. Rien ne se perd. Seule limite : pas plus de huit étages.
+   Un champ nouveau se déclare ici aussi : essais/piege.py le réclame. */
+const Tamis=(()=>{
+ const DEHORS=Symbol('dehors'),vide=v=>v===''||v===null||v===false||v===undefined,LONG=100000;let n=0,ou1=new Set();const note=(c='')=>{n++;if(c)ou1.add(c)};
+ const jour=(a,m,j)=>+a>1899&&+a<2201&&+m>0&&+m<13&&+j>0&&+j<=new Date(+a,+m,0).getDate(),bonne=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return !!m&&jour(m[1],m[2],m[3])};
+ /* Les formes. T : un texte. I : un mot du programme ou un numéro, sans rien qui puisse ouvrir une balise. D, M, S : un jour, un mois, un instant. A : un anniversaire, « 03-14 ». N : un montant. R : un rang, c'est l'heure en millièmes de seconde, bien plus grand qu'un montant */
+ const T=v=>typeof v==='string'?v.length>LONG?(note('texte coupé'),v.slice(0,LONG)):v:typeof v==='number'||v===true?String(v):DEHORS,
+  I=v=>typeof v==='number'?String(v):typeof v==='string'&&v.length<200&&!/[<>"&`\u0000-\u001f]/.test(v)&&!(v in {})?v:DEHORS, // « constructor » n'est pas un dessin : toute table y répond, et la page tombe
+ 
+  D=v=>typeof v==='string'&&bonne(v)?v:DEHORS,M=v=>typeof v==='string'&&bonne(v+'-01')?v:DEHORS,A=v=>typeof v==='string'&&bonne('2000-'+v)?v:DEHORS,
+  S=v=>typeof v==='string'&&bonne(v.slice(0,10))&&/^(T\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)?)?$/.test(v.slice(10))?v:DEHORS,
+  PH=v=>typeof v==='string'&&bonne(v.slice(0,10))&&/^T\d\d:\d\d-\d{1,3}$/.test(v.slice(10))?v:DEHORS, // l'heure d'une photo et son rang, « 2027-01-10T15:05-01 »
+  E=(a,z)=>v=>{const n=v===true?1:typeof v==='string'&&/^\s*-?\d{1,15}([.,]\d+)?\s*$/.test(v)?+v.replace(',','.'):v;return typeof n==='number'&&n>=a&&n<=z?n:DEHORS}, // « 300 » écrit en lettres redevient un nombre
+  Z=(a,z)=>{const f=E(a,z);return v=>{const n=f(v);return n!==DEHORS&&Number.isInteger(n)?n:DEHORS}}, // un nombre entier : rien ne revient « tous les 0,5 mois »
+  PARMI=(...l)=>v=>l.includes(+v)?+v:DEHORS,
+  N=E(-1e12,1e12),R=E(-1e15,1e15),P=Z(-400,400),B=v=>v===true||v===1||v===0?v:DEHORS,
+  ou=(...f)=>v=>{for(const x of f){const r=passe(x,v);if(r!==DEHORS)return r}return DEHORS},
+  IMG=v=>typeof v==='string'&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)?v:DEHORS;
+ const bail={locataire:T,tel:T,bailDebut:D,bailFin:D,caution:N,paye:I,note:T,jour:Z(1,31)},repete={freq:P,voulu:Z(29,31)},range={projet:I,bien:I,sujet:I,voiture:I,litige:I};
+ /* IL_FAUT : ce sans quoi une ligne ne veut rien dire, et ferait tomber un écran. Elle reste dehors en entier */
+ const IL_FAUT=Symbol('il faut');
+ const FORME={
+  biens:{[IL_FAUT]:['nom'],nom:T,forme:I,usage:I,loyers:[{[IL_FAUT]:['depuis'],depuis:M,montant:N}],part:E(0,100),retenue:E(0,100),rythme:PARMI(1,3,12),terme:{debut:M,du:D},valeur:N,tib:I,adresse:T,...bail,anciens:[{...bail,fin:D,loyer:N}],sans:[I],revu:D,ordre:R},
+  mouvements:{[IL_FAUT]:['type','date'],type:I,cat:T,montant:N,date:D,note:T,mois:M,nb:Z(1,120),pays:I,km:N,taxe:I,pot:Z(1900,2200),quittance:ou(D,B),charge:I,rendu:D,retenue:N,...range},
+  echeances:{[IL_FAUT]:['date'],type:I,cat:T,montant:N,date:D,note:T,pays:I,km:N,charge:I,...repete,...range},
+  taches:{[IL_FAUT]:['titre'],titre:T,date:D,note:T,rang:R,cree:D,fait:D,semaine:D,dernier:D,crit:Z(0,2),qui:T,rep:T,...repete,...range},
+  projets:{[IL_FAUT]:['nom'],nom:T,but:T,etat:I,ordre:R,touche:D,cible:N,mis:N,parMois:N,forme:I,domaine:I,icone:I,jour:D,retour:D,budget:N,valises:[{[IL_FAUT]:['t'],t:T,ok:Z(0,1)}],modele:I,contexte:{t:T,src:T,le:S},serie:Z(0,1),sujet:I},
+  papiers:{[IL_FAUT]:['nom'],nom:T,fin:D,ou:T,note:T,fichier:I,type:I,piece:I,pour:I,salle:T,prise:ou(S,PH),mvt:I,jour:D,...range},
+  comptes:{[IL_FAUT]:['nom'],nom:T,solde:N,devise:I,dette:B,projet:I,maj:D,ordre:R},
+  releves:{[IL_FAUT]:['total'],total:N},
+  mensuel:{[IL_FAUT]:['nom'],nom:T,sens:I,montant:N,devise:I,freq:P,jour:Z(1,31),sujet:I,ordre:R},
+  boite:{[IL_FAUT]:['genre'],genre:I,titre:T,pourquoi:T,source:T,rang:R,date:D,mois:M,nb:Z(1,120),fin:D,montant:N,devise:I,cat:T,pays:I,note:T,qui:T,crit:Z(0,2),fait:Z(0,1),but:T,etapes:[ou(v=>typeof v==='string'?T(v):DEHORS,v=>Array.isArray(v)&&typeof v[0]==='string'?[T(v[0]),bonne(v[1]||'')?v[1]:'',v[2]?1:0]:DEHORS)],
+   etat:I,jour:ou(D,A),retour:D,annee:Z(1800,2200),pour:T,valeur:T,sens:I,ou:T,prevenir:Z(0,400),budget:N,modele:I,domaine:I,icone:I,serie:Z(0,1),parmi:Z(1,2),fichier:I,type:I,...repete,...range},
+  mots:{[IL_FAUT]:['texte'],cle:I,nom:T,texte:T,le:S,rang:R,lu:S},
+  suivis:{[IL_FAUT]:['cle'],cle:I,jusque:D,qui:T,fois:Z(0,1e6)},
+  fetes:{[IL_FAUT]:['nom'],nom:T,jour:A,annee:Z(1800,2200),avant:Z(0,400),idees:T,offerts:[{an:Z(1800,2200),quoi:T}],pret:D,vu:D},
+  voitures:{[IL_FAUT]:['nom'],nom:T,pays:I,km:N,kmLe:D,ct:D,assurance:D,revision:D,assureur:T,assistance:T,note:T,entretien:[{[IL_FAUT]:['date'],date:D,quoi:T,km:N}],ordre:R},
+  compteurs:{[IL_FAUT]:['nom'],nom:T,genre:I,lieu:I,prix:N,abo:N,tous:Z(0,120),releves:[{[IL_FAUT]:['d','v'],d:D,v:N}],ordre:R},
+  litiges:{[IL_FAUT]:['nom','depuis'],nom:T,bien:I,avec:I,qui:T,depuis:D,but:T,etat:I,fin:D,issue:T,ordre:R,cree:D},
+  faits:{[IL_FAUT]:['texte','jour'],litige:I,bien:I,jour:D,genre:I,texte:T,rang:R,avec:I,fichier:I,type:I},
+  infos:{[IL_FAUT]:['nom'],nom:T,valeur:T,sujet:I,cree:D},
+  reglages:{taux:E(.01,1e6),debut:M,sujets:[I],depart:D,regles:Z(1900,2200),point:D,copie:D,recus:[I],nom:T,signature:IMG,pastille:B,ia:D,mois:M,quitt:B},
+  _:{le:D}
+ };
+ const a=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),simple=v=>!!v&&typeof v==='object'&&!Array.isArray(v),MAUVAIS=/^(__proto__|constructor|prototype)$/,PORTE=Symbol('porte');
+ /* Cent mille listes l'une dans l'autre feraient tomber le rangement du téléphone */
+ const plate=(v,e=0)=>v===null||typeof v!=='object'||e<8&&Object.values(v).every(x=>plate(x,e+1));
+ const entier=(f,o)=>(f[IL_FAUT]||[]).every(k=>!vide(o[k]));
+ /* c : où on en est, « taches.date ». Il ne sert qu'à dire ce qui est resté dehors. sale : prévenu du nom d'un champ dont quelque chose est resté dehors */
+ function passe(f,v,c,sale){
+  if(vide(v))return typeof f==='function'||v===null||v===undefined?v:DEHORS;
+  if(typeof f==='function')return f(v);
+  if(Array.isArray(f))return Array.isArray(v)?v.map(x=>vide(x)?DEHORS:passe(f[0],x,c)).filter(x=>x!==DEHORS||void note(c)):DEHORS;
+  if(!simple(v))return DEHORS;
+  const o={},n0=n;for(const [k,x] of Object.entries(v)){if(MAUVAIS.test(k)){note(c);continue}const q=n,r=a(f,k)?passe(f[k],x,c+'.'+k):plate(x)?x:DEHORS;r===DEHORS?note(c+'.'+k):o[k]=r;if(n>q)sale?.(k)}
+  if(entier(f,o))return o;n=n0;return DEHORS} // refusée en entier : elle compte pour une, pas pour chacun de ses champs
+ /* Des lignes « collection/numéro ». Une ligne mal nommée, ou qui n'en est pas une, reste dehors ; un relevé porte le nom de son jour */
+ const ligne=(p,v,sale)=>{const m=/^([a-z]{1,20}|_)\/([^<>"&`/\u0000-\u001f]{1,120})$/.exec(p);if(!m||!simple(v)||m[1]==='releves'&&!bonne(m[2]))return DEHORS;return a(FORME,m[1])?passe(FORME[m[1]],v,m[1],sale):plate(v)?v:DEHORS};
+ const lignes=(o,sale)=>{const r={};for(const [p,v] of Object.entries(simple(o)?o:{})){const x=ligne(p,v,k=>sale?.(p,k)),c=p.slice(0,p.indexOf('/'));if(x===DEHORS){note(a(FORME,c)?c:'lignes');sale?.(p)}else r[p]=x}return r};
+ /* Une photo ou un PDF, rien d'autre : le reste garde son contenu, mais ne s'ouvrira jamais comme une page. « b64 » : en lettres ; « lit » : à la demande */
+ const fichiers=o=>{const r={};for(const [i,x] of Object.entries(simple(o)?o:{}))if(/^[^<>"&`\u0000-\u001f]{1,200}$/.test(i)&&!MAUVAIS.test(i)&&simple(x)&&(typeof x.lit==='function'||typeof x.b64==='string'))r[i]={type:/^(image\/(?!svg)[\w.+-]{1,40}|application\/pdf)$/.test(x.type)?x.type:'application/octet-stream',...(typeof x.lit==='function'?{lit:x.lit}:{b64:x.b64})};else note('fichiers');return r};
+ return {FORME,lignes,
+  /* Le fichier entier. Ce qui est resté à la porte se demande avec « dehors » : un fichier ne peut pas le dire à sa place */
+  copie(d){n=0;ou1=new Set();const sales=[],o={...d,date:typeof d.date==='string'&&!Number.isNaN(Date.parse(d.date))&&bonne(d.date.slice(0,10))?d.date:'',lignes:lignes(d.lignes,(p,k)=>sales.push([p,k])),fichiers:fichiers(d.fichiers)},avant=d[PORTE]||{n:0,ou:[]};
+   o[PORTE]={n:avant.n+n,ou:[...new Set([...avant.ou,...ou1])]};
+   for(const k of ['mot','retrait','id'])if(k in o)o[k]=typeof o[k]==='string'?o[k].slice(0,300):'';
+   if(o.base)o.base=lignes(o.base);if(o.bases)o.bases=(Array.isArray(o.bases)?o.bases:[]).filter(simple).map(b=>({id:String(b.id||''),lignes:lignes(b.lignes)}));
+   /* Une mise à jour compare ce qu'elle apporte à ce qu'elle apportait avant. Ce qui est resté dehors ne doit rien effacer : une date mal écrite n'est pas une date retirée */
+   const B=[o.base,...(o.bases||[]).map(b=>b.lignes)].filter(Boolean);
+   for(const [p,k] of sales)if(B.some(b=>a(b,p)))for(const b of [o.lignes,...B])if(a(b,p)){if(k===undefined)delete b[p];else delete b[p][k]}
+   return o},
+  dehors:d=>d?.[PORTE]||{n:0,ou:[]},
+  /* Une ligne déjà rangée a-t-elle ce qu'il lui faut pour s'afficher ? Un mouvement sans son sens, lui, s'affiche : on ne cache pas une ligne d'argent */
+  entiere:(c,o)=>!FORME[c]||FORME[c][IL_FAUT].every(k=>k==='type'||!vide(o[k])),
+  /* Pour les essais : les champs qu'une ligne porte et que le tamis ne connaît pas */
+  inconnus:o=>Object.entries(o).flatMap(([p,v])=>{const c=p.slice(0,p.indexOf('/')),f=FORME[c];return f?Object.keys(v).filter(k=>!a(f,k)).map(k=>c+'.'+k):[c]})}
+})();
+if(typeof module!=='undefined')module.exports=Tamis;
+
+/* Version locale. Tout reste dans le navigateur de cet appareil : les lignes et les fichiers vont dans IndexedDB.
    SofAI a son propre rangement : la base, le canal et la clé s'appellent « sofai ». Le cockpit, à la même adresse de site, garde les siens
    (« mon-cockpit ») : l'une ne peut pas écrire chez l'autre. Ce nom ne change plus jamais, même si l'appli change de nom : sinon elle ne retrouverait pas ses données.
    La petite SofAI d'avant gardait ses cartes dans localStorage sous « sofai » : cette clé-là ne sert qu'à les reprendre, on n'y écrit pas.
@@ -727,7 +905,12 @@ window.COCKPIT_LOCAL=true;
   try{if(secours)lsGarde();else await avec(b=>{const tx=b.transaction('lignes','readwrite'),st=tx.objectStore('lignes');for(const [p,v] of l)v===null?st.delete(p):st.put(copie(v),p);return fini(tx)});marque();for(const [p] of l)canal?.postMessage(p)}
   catch(e){for(const [p,v] of anc)v===undefined?mem.delete(p):mem.set(p,v);prevenir();throw {code:'unavailable',message:String(e)}}
  }
- async function menage(){if(!bd)return;const vus=new Set([...mem.values()].map(v=>v.fichier).filter(Boolean)),k=await rend(bd.transaction('fichiers').objectStore('fichiers').getAllKeys()),m=k.filter(x=>!vus.has(x));if(m.length){const tx=bd.transaction('fichiers','readwrite');m.forEach(x=>tx.objectStore('fichiers').delete(x));await fini(tx)}}
+ /* Le ménage du démarrage : une photo que plus rien ne cite s'en va. Deux garde-fous. Celles des quinze derniers changements restent : annuler le lendemain rend la fiche avec sa photo.
+    Et on ne l'ôte qu'à la deuxième fois qu'on la voit toute seule : une autre fenêtre est peut-être en train de la ranger */
+ async function menage(){if(!bd)return;const vus=new Set([...mem.values()].map(v=>v.fichier).filter(Boolean));for(const [,i] of (note('sofai-journal')||'').matchAll(/"fichier":"([^"]+)"/g))vus.add(i);
+  const k=await rend(bd.transaction('fichiers').objectStore('fichiers').getAllKeys()),m=k.filter(x=>!vus.has(x)),deja=(note('sofai-seules')||'').split(' '),ote=m.filter(x=>deja.includes(x)),reste=m.filter(x=>!deja.includes(x));
+  if(ote.length){const tx=bd.transaction('fichiers','readwrite');ote.forEach(x=>tx.objectStore('fichiers').delete(x));await fini(tx)}
+  try{reste.length?localStorage.setItem('sofai-seules',reste.join(' ')):localStorage.removeItem('sofai-seules')}catch{}}
  const vue=p=>({id:p.split('/').pop(),exists:mem.has(p),data:()=>mem.has(p)?copie(mem.get(p)):undefined,metadata:{fromCache:false,hasPendingWrites:false}});
  const ecoute=f=>{ecoutes.add(f);setTimeout(f,0);return ()=>ecoutes.delete(f)};
  const doc=p=>({id:p.split('/').pop(),path:p,get:async()=>vue(p),set:v=>poser([[p,v]]),delete:()=>poser([[p,null]]),onSnapshot:f=>ecoute(()=>f(vue(p)))});
@@ -742,10 +925,25 @@ window.COCKPIT_LOCAL=true;
   muette:()=>muette,
   use:async n=>{try{await entre()}catch{return null}return {db,assets:bd||demo?assets:null,downloads}[n]??null},
   async fichier(i){if(demo)return sacs.get(i)||null;const f=bd&&await avec(b=>rend(b.transaction('fichiers').objectStore('fichiers').get(i)));return f?new Blob([f.data],{type:f.type}):null},
+  /* Les lignes seules, sans les fichiers */
+  async lignes(){await entre();return copie(Object.fromEntries(mem))},
   async copie(){const fichiers={};if(bd){const [k,v]=await avec(b=>{const st=b.transaction('fichiers').objectStore('fichiers');return Promise.all([rend(st.getAllKeys()),rend(st.getAll())])});k.forEach((x,i)=>fichiers[x]={type:v[i].type,b64:b64(v[i].data)})}return JSON.stringify({cockpit:1,date:new Date().toISOString(),lignes:Object.fromEntries(mem),fichiers})},
+  /* De quoi faire une copie sans tout tenir en mémoire : les lignes, la liste des fichiers, et chacun à la demande */
+  async tranches(){await entre();const cles=bd?await avec(b=>rend(b.transaction('fichiers').objectStore('fichiers').getAllKeys())):[];return {cockpit:1,date:new Date().toISOString(),lignes:copie(Object.fromEntries(mem)),cles,lit:i=>avec(b=>rend(b.transaction('fichiers').objectStore('fichiers').get(i)))}},
+  /* La copie lisible : le même JSON que « copie », écrit morceau par morceau dans un fichier, sans jamais le tenir en entier */
+  async copieFichier(){const t=await this.tranches(),L=[JSON.stringify({cockpit:t.cockpit,date:t.date,lignes:t.lignes}).slice(0,-1)+',"fichiers":{'];let n=0;
+   for(const i of t.cles){const f=await t.lit(i);if(f)L.push(new Blob([(n++?',':'')+JSON.stringify(i)+':{"type":'+JSON.stringify(f.type)+',"b64":"'+b64(f.data)+'"}']))}L.push('}}');return new Blob(L,{type:'application/json'})},
+  /* Recharger, en deux temps. Les fichiers entrent un par un à côté de ceux d'avant : si l'un est abîmé, on s'arrête, et rien n'a bougé. Puis tout bascule d'un coup.
+     Un fichier est en lettres (b64), ou se lit à la demande (lit) */
   async recharge(o){if(![1,2,3].includes(o?.cockpit)||!o.lignes||typeof o.lignes!=='object')throw 'pas une copie';
-   if(demo)throw 'demo';const F=Object.entries(o.fichiers||{}).map(([i,x])=>[i,{type:x.type,data:deB64(x.b64)}]); // tout est décodé avant d'ouvrir la base : une copie abîmée est refusée sans rien effacer
-   if(bd)await avec(b=>{const tx=b.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers');l.clear();f.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const [i,x] of F)f.put(x,i);return fini(tx)});
+   o=Tamis.copie(o);if(!Object.keys(o.lignes).length)throw 'rien dedans'; // ce qui n'a pas la bonne forme reste dehors, d'où qu'il vienne
+   if(demo)throw 'demo';await entre();const F=Object.entries(o.fichiers||{}),K=new Set(F.map(([i])=>i)),la=bd?new Set(await avec(b=>rend(b.transaction('fichiers').objectStore('fichiers').getAllKeys()))):K;
+   const retire=L=>avec(b=>{const tx=b.transaction('fichiers','readwrite');for(const i of L)tx.objectStore('fichiers').delete(i);return fini(tx)}),poses=[];
+   if(bd){try{for(const [i,x] of F){const data=x.lit?await x.lit():deB64(x.b64);if(la.has(i))continue;poses.push(i);await avec(b=>{const tx=b.transaction('fichiers','readwrite');tx.objectStore('fichiers').put({type:x.type,data},i);return fini(tx)})}}
+    catch(e){await retire(poses).catch(()=>{});throw e}
+    await avec(b=>{const tx=b.transaction(['lignes','fichiers'],'readwrite'),l=tx.objectStore('lignes'),f=tx.objectStore('fichiers'),q=f.getAllKeys();
+     q.onsuccess=()=>{const ici=new Set(q.result);if([...K].some(i=>!ici.has(i)))return tx.abort();l.clear();for(const [p,v] of Object.entries(o.lignes))l.put(v,p);for(const i of ici)if(!K.has(i))f.delete(i)};return fini(tx)})}
+   try{localStorage.removeItem('sofai-journal')}catch{} // « les derniers changements » parlaient d'avant : en annuler un rendrait une fiche sans sa photo
    mem.clear();for(const [p,v] of Object.entries(o.lignes))mem.set(p,v);if(secours)lsGarde();prevenir();canal?.postMessage('*')},
   /* Y a-t-il déjà quelque chose de rangé ? Le tunnel d'accueil le demande avant de s'ouvrir */
   async plein(){try{await entre()}catch{return false}return [...mem.keys()].some(k=>!/^(_|reglages)\//.test(k))},
@@ -885,8 +1083,8 @@ async function porte(){if(demo)return null;let o;try{o=await range('readonly',s=
 const posePorte=async o=>{if(!o){await range('readwrite',s=>s.delete('porte'));return localStorage.removeItem(MARQUEP)}await range('readwrite',s=>s.put(o,'porte'));localStorage.setItem(MARQUEP,'1')};
 const oublieTout=async()=>{vive=null;if(demo)return;await range('readwrite',s=>s.clear());for(const k of [MARQUE,MARQUEP])localStorage.removeItem(k)};
 
-/* ---- Fermer une copie, et la rouvrir ---- */
-const ferme1=o=>o?.sofai==='copie'&&o.v===1&&[o.sel,o.grain,o.iv,o.d].every(x=>typeof x==='string')&&o.tours>=100000&&o.tours<=5000000;
+/* ---- La copie d'un seul bloc, celle des 9.4 à 9.6. On ne l'écrit plus, on sait toujours l'ouvrir. ferme ne sert plus qu'aux essais ---- */
+const ferme1=o=>o?.sofai==='copie'&&(o.v===1&&[o.sel,o.grain,o.iv,o.d].every(x=>typeof x==='string')||o.v===2&&typeof o.sel==='string'&&!!o.fichier)&&o.tours>=100000&&o.tours<=5000000;
 async function ferme(texte,k){
  const o={sofai:'copie',v:1,date:new Date().toISOString(),aide:'Une copie de secours de SofAI. Elle se recharge dans SofAI, avec les six mots.',tours:k.tours,sel:b64(k.sel),grain:b64(hasard(32)),iv:b64(hasard(12)),d:''},c=await cle(k.maitre,de64(o.grain),'copie');
  o.d=b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:de64(o.iv),additionalData:entete(o)},c,enc.encode(texte)));
@@ -894,11 +1092,39 @@ async function ferme(texte,k){
  return JSON.stringify(o)}
 async function rouvre(o,m){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de64(o.iv),additionalData:entete(o)},await cle(m,de64(o.grain),'copie'),de64(o.d)))}
 /* Avec la clé de ce téléphone, si c'est la même : null sinon. Avec six mots : la copie, et de quoi garder ces mots sur un téléphone neuf */
-async function ouvreIci(o){const k=await etat();if(!k?.maitre||b64(k.sel)!==o.sel)return null;try{return JSON.parse(await rouvre(o,k.maitre))}catch{return null}}
-async function ouvreMots(o,mots){const sel=de64(o.sel),m=await maitre(mots,sel,o.tours);return {copie:JSON.parse(await rouvre(o,m)),cle:{mots,sel,tours:o.tours,maitre:m}}}
+async function ouvreIci(o){const k=await etat();if(!k?.maitre||b64(k.sel)!==o.sel)return null;try{return await deplie(o,k.maitre)}catch{return null}}
+async function ouvreMots(o,mots){const sel=de64(o.sel),m=await maitre(mots,sel,o.tours);return {copie:await deplie(o,m),cle:{mots,sel,tours:o.tours,maitre:m}}}
+const deplie=async(o,m)=>o.v===2?ouvreTranches(o,m):JSON.parse(await rouvre(o,m));
+
+/* ---- La copie par tranches, depuis la 9.7 : une photo à la fois, des octets et pas des lettres. Un fichier, dans l'ordre :
+   une ligne lisible (la date, le sel, les tours, et un numéro tiré au hasard), les photos, le sommaire, puis seize octets qui disent où est le sommaire.
+   Le sommaire contient les lignes et, pour chaque photo, sa nature et sa place. Chaque paquet a sa propre clé, et il est scellé avec la première ligne et son nom :
+   déplacé, échangé ou pris dans une autre copie, il ne s'ouvre plus. C'est le paquet de essais/deux-cadenas.mjs. Le nom finit toujours par .json : le téléphone sait le proposer et le reprendre ---- */
+const SOMMAIRE=1,PHOTO=2,ROND=32768,FIN='SofAIfin',tete=t=>Uint8Array.of(83,111,102,65,73,0,2,t);
+const scelle=(t,ligne,nom)=>{const a=enc.encode(ligne+'\n'+nom),u=new Uint8Array(8+a.length);u.set(tete(t));u.set(a,8);return u};
+/* La taille est arrondie à 32 Ko : elle ne dit pas de quel papier il s'agit. Chaque paquet est rouvert avant d'être gardé */
+async function emballe(m,t,ligne,nom,x){
+ const u=new Uint8Array(Math.ceil((x.byteLength+4)/ROND)*ROND),grain=hasard(32),iv=hasard(12),k=await cle(m,grain,'2 paquet '+t),a={name:'AES-GCM',iv,additionalData:scelle(t,ligne,nom)};new DataView(u.buffer).setUint32(0,x.byteLength);u.set(new Uint8Array(x),4);
+ const d=await crypto.subtle.encrypt(a,k,u),v=new Uint8Array(await crypto.subtle.decrypt(a,k,d));if(v.length!==u.length||v.some((y,i)=>y!==u[i]))throw 'illisible';
+ return new Blob([tete(t),grain,iv,d])}
+async function deballe(m,t,ligne,nom,o){
+ const u=new Uint8Array(o);if(u.length<68+ROND||tete(t).some((x,i)=>x!==u[i]))throw 'pas un paquet';
+ const v=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(40,52),additionalData:scelle(t,ligne,nom)},await cle(m,u.slice(8,40),'2 paquet '+t),u.subarray(52))),n=new DataView(v.buffer).getUint32(0);if(n>v.length-4)throw 'abîmé';return v.buffer.slice(4,4+n)}
+/* t : ce que rend claude.tranches(). avance(faites, en tout) : pour le dire à l'écran */
+async function fermeTranches(t,k,avance){
+ const ligne=JSON.stringify({sofai:'copie',v:2,date:t.date,aide:'Une copie de secours de SofAI. Elle se recharge dans SofAI, avec les six mots.',tours:k.tours,sel:b64(k.sel),numero:b64(hasard(16))}),L=[ligne+'\n'],fichiers=[];let ou=enc.encode(ligne).length+1,n=0;
+ for(const i of t.cles){avance?.(n++,t.cles.length);const f=await t.lit(i);if(!f)continue;const p=await emballe(k.maitre,PHOTO,ligne,i,f.data);fichiers.push([i,f.type,ou,p.size]);ou+=p.size;L.push(p)}
+ const s=await emballe(k.maitre,SOMMAIRE,ligne,'',enc.encode(JSON.stringify({cockpit:t.cockpit,lignes:t.lignes,fichiers})).buffer),fin=new Uint8Array(16);fin.set(enc.encode(FIN));new DataView(fin.buffer).setFloat64(8,ou);L.push(s,fin);
+ return {fichier:new Blob(L,{type:'application/json'}),apercu:b64(await s.slice(52,112).arrayBuffer())}}
+/* Lire un fichier choisi : sa première ligne seulement si c'est une copie par tranches, tout le reste sinon */
+async function lit(f){const t=await f.slice(0,2048).text(),n=t.indexOf('\n');if(n>0&&t.startsWith('{"sofai":"copie","v":2,')){const o=JSON.parse(t.slice(0,n));if(await f.slice(f.size-16,f.size-8).text()!==FIN)throw 'coupée';return {...o,ligne:t.slice(0,n),fichier:f}}return JSON.parse(await f.text())}
+async function ouvreTranches(o,m){
+ const f=o.fichier,d=await f.slice(f.size-16).arrayBuffer();if(new TextDecoder().decode(d.slice(0,8))!==FIN)throw 'coupée';const ou=new DataView(d).getFloat64(8);if(!(ou>0&&ou<f.size))throw 'abîmée';
+ const s=JSON.parse(new TextDecoder().decode(await deballe(m,SOMMAIRE,o.ligne,'',await f.slice(ou,f.size-16).arrayBuffer())));
+ return {cockpit:s.cockpit,date:o.date,lignes:s.lignes,fichiers:Object.fromEntries(s.fichiers.map(([i,type,a,n])=>[i,{type,lit:async()=>deballe(m,PHOTO,o.ligne,i,await f.slice(a,a+n).arrayBuffer())}]))}}
 /* Ce qu'il y a à corriger dans six mots recopiés, ou rien */
 function corrige(t){const L=lis(t),x=L.find(m=>!connu(m));if(x){const p=proche(x);return `«\u00a0${x}\u00a0» n’est pas dans la liste.${p?` C’est peut-être «\u00a0${p}\u00a0».`:' Regarde ton papier.'}`}return L.length===6?'':L.length<6?`Il en faut six, dans l’ordre. J’en vois ${L.length||'zéro'}.`:`Il en faut six. J’en vois ${L.length}.`}
-return {MOTS,TOURS,possible,tire,lis,connu,proche,corrige,etat,pose,adopte,lesMots,vu,oublie,oublieTout,lisible,bons,porte,posePorte,est:ferme1,ferme,ouvreIci,ouvreMots};
+return {MOTS,TOURS,possible,tire,lis,connu,proche,corrige,etat,pose,adopte,lesMots,vu,oublie,oublieTout,lisible,bons,porte,posePorte,est:ferme1,ferme,fermeTranches,lit,ouvreIci,ouvreMots};
 })();
 </script>
 <script>/* Le tunnel d'accueil de SofAI : la porte, les sujets, vider son sac, le camembert, les ronds dorés, fermer la porte.
@@ -980,7 +1206,7 @@ let finB=0;function dire(t,ms=2600){const b=$('bulle');b.textContent=fin(t);b.cl
 function feuille(h,k='',t='SofAI'){$('fe').innerHTML=`<div class="fe"><div class="tete">${k?`<i class="pt">${ic(k)}</i>`:''}<span>${fin(t)}</span><button type="button" class="x" data-x aria-label="Fermer">${ic('x')}</button></div>${fin(h)}</div>`;$('fe').className=/<textarea|type="te(?:xt|l)"/.test(h)?'haut':'';if(!$('fe').open)$('fe').showModal();$('fe').scrollTop=0;$('fe').querySelector('h2').focus({preventScroll:true})}
 
 /* ---- Reprendre une copie du cockpit : elle se range tout de suite dans ce téléphone, en entier, puis on montre ce qu'on y a retrouvé. Rien ne part ---- */
-async function reprend(f){let d=null;try{d=JSON.parse(await f.text())}catch{}$('fc').value='';
+async function reprend(f){let d=null;try{d=await Coffre.lit(f)}catch{}$('fc').value='';
  if(!Coffre.est(d))return retrouve(d);if(!Coffre.possible())return void($('fcx').textContent='Ce téléphone ne sait pas ouvrir une copie fermée.');const c=await Coffre.ouvreIci(d);if(c)return retrouve(c);
  feuille(`<h2 tabindex="-1">Tes six mots</h2><p class="note">Cette copie est fermée. Recopie les mots de ton papier, dans l'ordre.</p><textarea id="six" aria-label="Tes six mots, dans l'ordre" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Le premier, le deuxième…"></textarea><p class="err" id="er6" role="alert" hidden></p><button type="button" class="go bleu" id="o6">Ouvrir la copie</button>`);S.fermee=d}
 async function ouvre6(){const b=$('o6'),d=S.fermee,t=$('six').value,mal=x=>{$('er6').hidden=false;$('er6').textContent=x},faux=Coffre.corrige(t);if(!d||b.disabled)return;if(faux)return mal(faux);
