@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>SofAI</title>
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vdEKuw5dEBXGxeDiVZXz6cP1DHUyNcOKTDVdUpmoiY=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-EWC8bngjHUl0aUXTvSQN7lPaxyJpXybXvSdMxbeG+8I=' 'sha256-TlIEcsHKUYoKupj92smLN2ijg3+sX/zraT+T4MjbQ2A=' 'sha256-UR5ehKjXNqW/TIsqNM9KAmrJkhqm5ZNYHJazgEPc+X4=' 'sha256-eYdTiTkXd03UXkHm3ZSCKnmJ6D11gQWk8ZGMflBSPc8=' 'sha256-twRE+EC5Cp+ykWdyUh/a1QPvx9JNFSQPZe7AI7Y1chM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vdEKuw5dEBXGxeDiVZXz6cP1DHUyNcOKTDVdUpmoiY=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-EWC8bngjHUl0aUXTvSQN7lPaxyJpXybXvSdMxbeG+8I=' 'sha256-TlIEcsHKUYoKupj92smLN2ijg3+sX/zraT+T4MjbQ2A=' 'sha256-eYdTiTkXd03UXkHm3ZSCKnmJ6D11gQWk8ZGMflBSPc8=' 'sha256-tfo2S9oQhScaaZbMVmQ82KWO/veCZTqYNNRWOnwtLCI=' 'sha256-wVGNjL77QEzKfvllhxA70ojjhoTeYFqoP3kluqcO4sg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="description" content="SofAI range une vie : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1c42">
@@ -631,6 +631,12 @@ function lisIA(t){const o=lisTab(t);let L=[],dehors=0;
  else L=String(t).split(/\n+/).map(x=>propre(x.replace(/^[\s>#*•\-–|]+|^\s*\d+[.)]\s+/g,'').replace(/\*\*|`/g,''),400)).filter(x=>/\S \S/.test(x)&&x.length<140&&!/[:?]$/.test(x)&&!/^(voici|voila|bien sur|d'accord|parfait|je |si tu|n'hesite|dis-moi|tu |j'ai )/.test(plat(x))).filter(x=>!secret(x)||!++dehors).map(carte).filter(Boolean).slice(0,40);
  const vu=new Set();L=L.filter(c=>{const k=plat(c.t)+c.d+c.v;return !vu.has(k)&&vu.add(k)});
  return {C:L.slice(0,40),dehors,coupe:!!o?.coupe,questions:!o&&L.length<2&&(String(t).match(/\?/g)||[]).length>1}}
+/* Une copie de SofAI collée, au lieu d'être choisie : par message, c'est plus simple qu'un fichier. Rend la copie, 'coupée' s'il en manque un bout, ou null si ce n'en est pas une.
+   En passant par un message, des espaces deviennent insécables, des guillemets s'arrondissent, une ligne se coupe : on essaie tel quel d'abord, puis réparé */
+function copieCollee(t){t=String(t??'');if(!/[{,]\s*["\u201c\u201d\u201e](?:cockpit["\u201c\u201d]\s*:\s*[1-9]|sofai["\u201c\u201d]\s*:\s*["\u201c\u201d\u201e]copie)/.test(t))return null;
+ const a=t.indexOf('{'),z=t.lastIndexOf('}'),x=t.slice(a,z+1),y=x.replace(/[\u200b-\u200f\u2060\ufeff]/g,'').replace(/[\u00a0\u202f]/g,' ').replace(/\s*[\r\n]+\s*/g,' ');
+ for(const s of [x,y,y.replace(/[\u201c\u201d\u201e]/g,'"')])try{const o=JSON.parse(s);if(o&&typeof o==='object')return o}catch{}
+ return 'coupée'}
 /* ---- Reprendre une copie du cockpit : ce qui est rempli, et ce qui manque, le plus risqué d'abord. Tout se lit ici, rien ne part ---- */
 const mini=t=>t.charAt(0).toLowerCase()+t.slice(1),nb=n=>(+n||0).toLocaleString('fr-FR',{maximumFractionDigits:2}),jma=x=>x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()),plusJ=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return jma(x)},vraieDate=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return !!m&&jma(new Date(+m[1],m[2]-1,+m[3]))===s};
 function lisCopie(L){const C=[],M=[];let plein=0;
@@ -778,7 +784,7 @@ jour, retour et budget : seulement si je te les ai donnés. freq : 1 tous les mo
 pourquoi : d'où ça vient, ou « proposé ». Je le lirai avant de dire oui.`;
 /* Tout ce qu'une réponse contient, à plat : un numéro secret peut se cacher dans une étape */
 const toutTexte=o=>o&&typeof o==='object'?Object.values(o).map(toutTexte).join(' ; '):String(o??'');
-return {aujourdhui,jour:()=>AUJ,fin,esc,plat,p2,CARTE,ICC,SUJ,TOUS,COURT,BREF,GAIN,MANQUE,BAIL,TITRE,GENRES,MOISR,jourDit,eur,TIROIRS,VERSP,GP,dans,tiroir,maj,decoupe,dateLue,carte,propre,secret,lisTab,lisJour,lisPrix,lisRythme,lisIA,mini,nb,jma,plusJ,vraieDate,lisCopie,boum,
+return {aujourdhui,jour:()=>AUJ,fin,esc,plat,p2,CARTE,ICC,SUJ,TOUS,COURT,BREF,GAIN,MANQUE,BAIL,TITRE,GENRES,MOISR,jourDit,eur,TIROIRS,VERSP,GP,dans,tiroir,maj,decoupe,dateLue,carte,propre,secret,lisTab,lisJour,lisPrix,lisRythme,lisIA,copieCollee,mini,nb,jma,plusJ,vraieDate,lisCopie,boum,
  GROUPES,NOMG,jourC,accents,net,court,resume,vif,JOURN,quandC,TETE,lettre,lisRep,DIT,ERR,ORDRES,UNBLOC,texteIA,toutTexte};
 })();
 if(typeof module!=='undefined')module.exports=Lire;
@@ -1131,7 +1137,7 @@ return {MOTS,TOURS,possible,tire,lis,connu,proche,corrige,etat,pose,adopte,lesMo
    Il lit et il montre, on corrige, puis il rend ses cartes à l'appli (parts/069-depart.js) : c'est elle qui les range dans ses collections.
    La lecture des phrases est dans lire.js, commun aux deux pages. Tant qu'on n'est pas au bout, rien n'est rangé : l'état du tunnel attend sous « sofai-tunnel ». */
 {
-const {fin,esc,plat,CARTE,ICC,SUJ,TOUS,COURT,BREF,GAIN,maj,decoupe,carte,lisIA,lisCopie,boum,GROUPES,NOMG,net,court,resume,vif,texteIA,jourC,eur}=Lire;
+const {fin,esc,plat,CARTE,ICC,SUJ,TOUS,COURT,BREF,GAIN,maj,decoupe,carte,lisIA,copieCollee,lisCopie,boum,GROUPES,NOMG,net,court,resume,vif,texteIA,jourC,eur}=Lire;
 const $=i=>document.getElementById(i),CALME=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Une visite (depart.html#visite, depuis les réglages) : tout reste en mémoire, rien n'est lu ni écrit, et la sortie rend l'appli telle qu'elle était */
 const VISITE=location.hash==='#visite',sacV=new Map();
@@ -1206,25 +1212,30 @@ let finB=0;function dire(t,ms=2600){const b=$('bulle');b.textContent=fin(t);b.cl
 function feuille(h,k='',t='SofAI'){$('fe').innerHTML=`<div class="fe"><div class="tete">${k?`<i class="pt">${ic(k)}</i>`:''}<span>${fin(t)}</span><button type="button" class="x" data-x aria-label="Fermer">${ic('x')}</button></div>${fin(h)}</div>`;$('fe').className=/<textarea|type="te(?:xt|l)"/.test(h)?'haut':'';if(!$('fe').open)$('fe').showModal();$('fe').scrollTop=0;$('fe').querySelector('h2').focus({preventScroll:true})}
 
 /* ---- Reprendre une copie du cockpit : elle se range tout de suite dans ce téléphone, en entier, puis on montre ce qu'on y a retrouvé. Rien ne part ---- */
-async function reprend(f){let d=null;try{d=await Coffre.lit(f)}catch{}$('fc').value='';
- if(!Coffre.est(d))return retrouve(d);if(!Coffre.possible())return void($('fcx').textContent='Ce téléphone ne sait pas ouvrir une copie fermée.');const c=await Coffre.ouvreIci(d);if(c)return retrouve(c);
+/* Ce qui bloque se dit là où il est : dans la feuille ouverte, sur la première page, ou en bulle */
+const ditC=t=>{const e=$('er');if(e&&$('fe').open){e.hidden=false;e.textContent=t}else if(S.e===0)$('fcx').textContent=t;else dire(t,6000)};
+/* Collée dans « Vide ton sac » ou chez son IA, une copie rentre comme le fichier. Vrai si c'en était une */
+function colle(t){const d=copieCollee(t);if(!d)return false;if(VISITE)ditC("Une visite : rien n'est enregistré. Une copie se colle dans le +.");else if(d==='coupée')ditC("Il manque un bout de la copie. Copie tout le message, du début à la fin.");else reprise(d);return true}
+async function reprend(f){let d=null;try{d=await Coffre.lit(f)}catch{}$('fc').value='';return reprise(d)}
+async function reprise(d){
+ if(!Coffre.est(d))return retrouve(d);if(!Coffre.possible())return ditC('Ce téléphone ne sait pas ouvrir une copie fermée.');const c=await Coffre.ouvreIci(d);if(c)return retrouve(c);
  feuille(`<h2 tabindex="-1">Tes six mots</h2><p class="note">Cette copie est fermée. Recopie les mots de ton papier, dans l'ordre.</p><textarea id="six" aria-label="Tes six mots, dans l'ordre" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Le premier, le deuxième…"></textarea><p class="err" id="er6" role="alert" hidden></p><button type="button" class="go bleu" id="o6">Ouvrir la copie</button>`);S.fermee=d}
 async function ouvre6(){const b=$('o6'),d=S.fermee,t=$('six').value,mal=x=>{$('er6').hidden=false;$('er6').textContent=x},faux=Coffre.corrige(t);if(!d||b.disabled)return;if(faux)return mal(faux);
  b.disabled=true;b.textContent='J\'ouvre…';let r=null;try{r=await Coffre.ouvreMots(d,Coffre.lis(t))}catch{}
  if(!b.isConnected||!$('fe').open)return;if(!r){b.disabled=false;b.textContent='Ouvrir la copie';return mal("Ces six mots n'ouvrent pas cette copie. Vérifie leur ordre, ou cherche un autre papier.")}
  S.fermee=null;$('fe').close();return retrouve(r.copie,r.cle)}
 /* Une copie ouverte avec six mots : ce téléphone les garde, sauf s'il en a déjà */
-async function retrouve(d,cle){const L=d?.lignes,non=t=>{$('fcx').textContent=t};
+async function retrouve(d,cle){const L=d?.lignes,non=ditC;
  if(![1,2,3].includes(d?.cockpit)||!L||typeof L!=='object'||d.base||d.bases)return non("Ce fichier n'est pas une copie de secours.");
  const r=lisCopie(L);if(!r.C.length)return non('Cette copie est vide.');
  non('Je la range dans ce téléphone…');
  try{if(!(await window.claude.use('db')))throw 0;await window.claude.recharge(d)}catch{return non("Je n'arrive pas à la ranger ici. Ferme l'appli, rouvre-la, et recommence.")}
  if(cle)try{const k=await Coffre.etat();if(!k||k==='perdu')await Coffre.adopte(cle,Lire.aujourdhui())}catch{}
- S={...NEUF(),copie:1,manq:r.M,sujets:['projets',...r.portes.filter(k=>k!=='projets')].slice(0,3)};non('Une minute. Pas de compte, pas de mail.');range(r.C,'copie')}
+ if($('fe').open)$('fe').close();$('sac').value='';$('g2').disabled=true;S={...NEUF(),copie:1,manq:r.M,sujets:['projets',...r.portes.filter(k=>k!=='projets')].slice(0,3)};$('fcx').textContent='Une minute. Pas de compte, pas de mail.';range(r.C,'copie')}
 
 /* ---- Avec son Claude ---- */
 /* Collée, la réponse part toute seule au rangement. Sinon, on dit ce qui bloque */
-function recoit(auto){const r=lisIA($('ia').value);if(!r.C.length){if(auto&&!r.questions&&!r.dehors)return;$('er').hidden=false;$('er').textContent=r.questions?'Il te pose des questions. Réponds-lui, puis copie le bloc qu\'il te donne.':r.dehors?'Je n\'ai trouvé que des numéros secrets. Ils n\'ont rien à faire ici.':'Je ne trouve rien à ranger. Copie toute sa réponse.';return}
+function recoit(auto){if(colle($('ia').value))return;const r=lisIA($('ia').value);if(!r.C.length){if(auto&&!r.questions&&!r.dehors)return;$('er').hidden=false;$('er').textContent=r.questions?'Il te pose des questions. Réponds-lui, puis copie le bloc qu\'il te donne.':r.dehors?'Je n\'ai trouvé que des numéros secrets. Ils n\'ont rien à faire ici.':'Je ne trouve rien à ranger. Copie toute sa réponse.';return}
  $('fe').close();S.mot=[r.dehors&&(r.dehors>1?`J'ai laissé ${r.dehors} lignes dehors : des numéros secrets.`:"J'ai laissé une ligne dehors : un numéro secret."),r.coupe&&`Sa réponse était coupée. J'ai gardé ce qui était complet.`].filter(Boolean).join(' ');range(r.C,'ia')}
 document.addEventListener('paste',e=>{if(e.target.id==='ia')setTimeout(()=>{if(!$('ia'))return;if($('ria'))recoit(1)},60)});
 function monClaude(){const x=texteIA();feuille(`<h2 tabindex="-1">Avec ton IA</h2><p class="note">Elle te connaît peut-être déjà. SofAI ne lui envoie rien : c'est toi qui fais le passage.</p><ol><li>Copie le texte. Il lui dit qui fait quoi, et comment SofAI range.</li><li>Colle-le chez elle, Claude ou une autre, dans une nouvelle conversation que tu gardes. Elle te parle d'abord de toi, et te pose quelques questions.</li><li>Quand elle te donne son bloc, copie-le et colle-le en dessous. Rien n'entre sans ton oui.</li></ol><button type="button" class="go bleu" id="cop">Copier le texte</button><a class="go creux" href="https://claude.ai/new" target="_blank" rel="noopener">Ouvrir Claude</a><textarea id="ia" aria-label="La réponse de ton IA" placeholder="Colle son bloc ici"></textarea><p class="err" id="er" hidden></p><button type="button" class="go bleu" id="ria">Ranger</button>`);S.dem=x}
@@ -1233,7 +1244,7 @@ function monClaude(){const x=texteIA();feuille(`<h2 tabindex="-1">Avec ton IA</h
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,[data-i]');if(!b)return;const d=b.dataset;
  if(b.id==='ret')return va(S.e===4?2:S.e-1);if(d.va==='1'&&!CALME){$('ville').classList.remove('ferme');$('ville').classList.add('entre');setTimeout(()=>{if(S.e===0)va(1)},620);return}if(d.va)return va(+d.va);if(d.k)return choisit(b);if('x' in d)return $('fe').close();
  if(d.gr){S.modif=-1;return dedans(d.gr)}
- if(b.id==='g2'){const C=decoupe($('sac').value).map(carte).filter(Boolean).slice(0,30);return C.length&&range(C,'sac')}
+ if(b.id==='g2'){if(colle($('sac').value))return;const C=decoupe($('sac').value).map(carte).filter(Boolean).slice(0,30);return C.length&&range(C,'sac')}
  if(b.matches('#fe a.go')&&S.dem)navigator.clipboard?.writeText(S.dem).catch(()=>{});
  if(b.id==='ex'){const z=$('sac');z.value='';z.blur();let i=0;const T=EXEMPLE;$('ex').disabled=true;const f=()=>{i=CALME?T.length:Math.min(T.length,i+4);z.value=T.slice(0,i);grandit();z.scrollTop=1e4;$('g2').disabled=false;if(i<T.length)setTimeout(f,26);else $('ex').disabled=false};return f()}
  if(b.id==='cl')return monClaude();

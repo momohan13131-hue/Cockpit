@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-5N6FIfYKlXFvqeHgDnVQDFVvlFgeZjWndMfagTg+6N8=' 'sha256-HtrwjjPRmnPBGae+j88Yl5XAfk1rg+RWcuK3CagRgUo=' 'sha256-OKCoVbnvF3Bbotvuos/zvFDKvHX6o5c+gFf/5fmeX7E=' 'sha256-SeVCT+pSCkhqgvp83s4zVd68UIItFHdtmxNBQmxz0L8=' 'sha256-TWzJapCcvVeyfGHt1LrxN+KBQt82mSOb06SMHsGgquM=' 'sha256-ZwARwHsQNg2m4/lv5KWPoH6XwKkvJJ/8OmmGDVYxF4Y=' 'sha256-dsPSmoK2Kwb1fWjIXgkb0antH9+6AD9rutSSFzUZny8=' 'sha256-fLQ0Hy74ARGGyP8Avkh2AjAWUAvBHYLaKaaPcC5dImM=' 'sha256-mw2Cobt6oYsK+pq9/qM796zZcxxp3qOIiN8fqbSeBcM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-5N6FIfYKlXFvqeHgDnVQDFVvlFgeZjWndMfagTg+6N8=' 'sha256-DqjwpVpvZRHCGKfXJUWjTdjIGW3M8gKr7XKQyqXU49s=' 'sha256-HtrwjjPRmnPBGae+j88Yl5XAfk1rg+RWcuK3CagRgUo=' 'sha256-OKCoVbnvF3Bbotvuos/zvFDKvHX6o5c+gFf/5fmeX7E=' 'sha256-SeVCT+pSCkhqgvp83s4zVd68UIItFHdtmxNBQmxz0L8=' 'sha256-TWzJapCcvVeyfGHt1LrxN+KBQt82mSOb06SMHsGgquM=' 'sha256-dsPSmoK2Kwb1fWjIXgkb0antH9+6AD9rutSSFzUZny8=' 'sha256-fLQ0Hy74ARGGyP8Avkh2AjAWUAvBHYLaKaaPcC5dImM=' 'sha256-t1dVOuqXwYSlD2AYEDBVoVH8UIDByRjIF2LEkEeSO6E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SofAI</title>
 <meta name="description" content="SofAI range une vie : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
@@ -1559,6 +1559,12 @@ function lisIA(t){const o=lisTab(t);let L=[],dehors=0;
  else L=String(t).split(/\n+/).map(x=>propre(x.replace(/^[\s>#*•\-–|]+|^\s*\d+[.)]\s+/g,'').replace(/\*\*|`/g,''),400)).filter(x=>/\S \S/.test(x)&&x.length<140&&!/[:?]$/.test(x)&&!/^(voici|voila|bien sur|d'accord|parfait|je |si tu|n'hesite|dis-moi|tu |j'ai )/.test(plat(x))).filter(x=>!secret(x)||!++dehors).map(carte).filter(Boolean).slice(0,40);
  const vu=new Set();L=L.filter(c=>{const k=plat(c.t)+c.d+c.v;return !vu.has(k)&&vu.add(k)});
  return {C:L.slice(0,40),dehors,coupe:!!o?.coupe,questions:!o&&L.length<2&&(String(t).match(/\?/g)||[]).length>1}}
+/* Une copie de SofAI collée, au lieu d'être choisie : par message, c'est plus simple qu'un fichier. Rend la copie, 'coupée' s'il en manque un bout, ou null si ce n'en est pas une.
+   En passant par un message, des espaces deviennent insécables, des guillemets s'arrondissent, une ligne se coupe : on essaie tel quel d'abord, puis réparé */
+function copieCollee(t){t=String(t??'');if(!/[{,]\s*["\u201c\u201d\u201e](?:cockpit["\u201c\u201d]\s*:\s*[1-9]|sofai["\u201c\u201d]\s*:\s*["\u201c\u201d\u201e]copie)/.test(t))return null;
+ const a=t.indexOf('{'),z=t.lastIndexOf('}'),x=t.slice(a,z+1),y=x.replace(/[\u200b-\u200f\u2060\ufeff]/g,'').replace(/[\u00a0\u202f]/g,' ').replace(/\s*[\r\n]+\s*/g,' ');
+ for(const s of [x,y,y.replace(/[\u201c\u201d\u201e]/g,'"')])try{const o=JSON.parse(s);if(o&&typeof o==='object')return o}catch{}
+ return 'coupée'}
 /* ---- Reprendre une copie du cockpit : ce qui est rempli, et ce qui manque, le plus risqué d'abord. Tout se lit ici, rien ne part ---- */
 const mini=t=>t.charAt(0).toLowerCase()+t.slice(1),nb=n=>(+n||0).toLocaleString('fr-FR',{maximumFractionDigits:2}),jma=x=>x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()),plusJ=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return jma(x)},vraieDate=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return !!m&&jma(new Date(+m[1],m[2]-1,+m[3]))===s};
 function lisCopie(L){const C=[],M=[];let plein=0;
@@ -1706,7 +1712,7 @@ jour, retour et budget : seulement si je te les ai donnés. freq : 1 tous les mo
 pourquoi : d'où ça vient, ou « proposé ». Je le lirai avant de dire oui.`;
 /* Tout ce qu'une réponse contient, à plat : un numéro secret peut se cacher dans une étape */
 const toutTexte=o=>o&&typeof o==='object'?Object.values(o).map(toutTexte).join(' ; '):String(o??'');
-return {aujourdhui,jour:()=>AUJ,fin,esc,plat,p2,CARTE,ICC,SUJ,TOUS,COURT,BREF,GAIN,MANQUE,BAIL,TITRE,GENRES,MOISR,jourDit,eur,TIROIRS,VERSP,GP,dans,tiroir,maj,decoupe,dateLue,carte,propre,secret,lisTab,lisJour,lisPrix,lisRythme,lisIA,mini,nb,jma,plusJ,vraieDate,lisCopie,boum,
+return {aujourdhui,jour:()=>AUJ,fin,esc,plat,p2,CARTE,ICC,SUJ,TOUS,COURT,BREF,GAIN,MANQUE,BAIL,TITRE,GENRES,MOISR,jourDit,eur,TIROIRS,VERSP,GP,dans,tiroir,maj,decoupe,dateLue,carte,propre,secret,lisTab,lisJour,lisPrix,lisRythme,lisIA,copieCollee,mini,nb,jma,plusJ,vraieDate,lisCopie,boum,
  GROUPES,NOMG,jourC,accents,net,court,resume,vif,JOURN,quandC,TETE,lettre,lisRep,DIT,ERR,ORDRES,UNBLOC,texteIA,toutTexte};
 })();
 if(typeof module!=='undefined')module.exports=Lire;
@@ -3778,7 +3784,11 @@ const ditBrouillon=()=>{const n=brou.fichiers.length;if(n||brou.texte.trim())toa
 const rondsPose=()=>[['dtache','valider','Tâche'],S.biens.length&&['dloyer','cle','Loyer'],['dmvt','monnaie','Dépense'],['dpapier','papiers','Papier'],['idee','ampoule','Idée'],['info','info','À retenir']].filter(Boolean);
 /* Ce que le « + » rangerait, sans rien ranger : la même lecture que ranger() */
 function comprendre(t){
- t=(t||'').trim();if(t.length<6)return [];const colle=reponseIA(t);return (colle?colle.slice(0,60):lisTexte(t).items).map(propre).filter(Boolean)}
+ t=(t||'').trim();if(t.length<6||Lire.copieCollee(t))return [];const colle=reponseIA(t);return (colle?colle.slice(0,60):lisTexte(t).items).map(propre).filter(Boolean)}
+/* Une copie collée, ici ou chez son IA, s'ouvre comme un fichier : vide, l'appli la prend ; sinon elle demande avant de tout remplacer. Vrai si c'en était une */
+async function colleCopie(t){
+ const d=Lire.copieCollee(t);if(!d)return false;if(d==='coupée'){erreur('Il manque un bout de la copie. Copie tout le message, du début à la fin.','depot');return true}
+ if(S.form?.genre==='depot'){brou.texte='';poseBrouillon()}await charger(d);return true}
 const bref=o=>[GENRES[o.genre],o.montant?brut(o.montant,o.devise):'',o.genre==='loyer'?nomsP(bienDe(o.bien),poseCarte(o).map(x=>x[0])):'',o.date?quand(o.date):'',o.fin?'jusqu’au '+date(o.fin,1):'',o.genre==='fete'&&o.jour?jourFete(o.jour):'',o.genre==='projet'&&o.etapes?.length?pl(o.etapes.length,'étape','étapes'):'',esc(o.valeur||'')].filter(Boolean).join(', ');
 const ditCompris=L=>L.length?`<p class="gris">Je comprends ça :</p><ul class="compris1">${L.slice(0,3).map(o=>`<li>${pastille(deCarte(o))}<span><b>${joli(o.titre)}</b><small>${bref(o)}</small></span></li>`).join('')}</ul>${L.length>3?`<p class="gris">Et ${pl(L.length-3,'autre','autres')}.</p>`:''}`:'';
 function saisiePose(f){
@@ -3801,7 +3811,7 @@ function saisieIA(f){
  <div class="actions"><button class="btn plein">Ranger</button></div>
  <details class="lire1"><summary>Lire le texte avant de le donner</summary><pre>${esc(texteIA())}</pre></details></form>`;
 }
-const VALIDEK={ia:async f=>{const t=(f.v.texte||'').trim();if(!t)return erreur('Colle d’abord sa réponse.','depot');if(!reponseIA(t))return erreur(/\?/.test(t)?'Elle te parle encore. Réponds-lui, puis colle le bloc qu’elle te donne.':'Je ne trouve pas son bloc. Copie-le en entier, du premier crochet au dernier.','depot');S.form={genre:'depot',ia:1,ecrit:1,v:{texte:t},fichiers:[]};await ranger();if(S.form?.ids)reglage({ia:auj()})}};
+const VALIDEK={ia:async f=>{const t=(f.v.texte||'').trim();if(!t)return erreur('Colle d’abord sa réponse.','depot');if(await colleCopie(t))return;if(!reponseIA(t))return erreur(/\?/.test(t)?'Elle te parle encore. Réponds-lui, puis colle le bloc qu’elle te donne.':'Je ne trouve pas son bloc. Copie-le en entier, du premier crochet au dernier.','depot');S.form={genre:'depot',ia:1,ecrit:1,v:{texte:t},fichiers:[]};await ranger();if(S.form?.ids)reglage({ia:auj()})}};
 const ACTK={
  monia:()=>ouvrir({genre:'ia',v:{}}),
  copieia:async()=>{releve();const ok=await copieTexte(texteIA());if(!ok)return erreur('Le téléphone n’a pas voulu copier. Touche encore une fois.','depot');S.form.copie=1;dessineForm()}
@@ -4066,7 +4076,7 @@ const saisieReg=f=>`<form id="f" novalidate>${tetef('Réglages')}
  ${pastillePossible()?`<div class="bloc petitb"><ul class="menu" style="margin:0"><li><button type="button" data-act="pastille" aria-pressed="${!!S.reg.pastille}"><span><b>Pastille rouge sur l’icône</b><small>${S.reg.pastille?'Activée : elle compte tes choses critiques':'Le nombre de choses critiques, à jour chaque fois que tu ouvres l’appli'}</small></span><em>${S.reg.pastille?'Enlever':'Activer'}</em></button></li></ul></div>`:''}
  <div class="bloc petitb"><h3>Tes données</h3><p class="gris">Elles sont dans cette appli, sur cet appareil. Si tu supprimes l’appli, elles partent avec elle : garde une copie.</p><p class="gris">La sauvegarde iCloud de l’iPhone emporte aussi cette appli. Pour qu’Apple n’en ait pas la clé : Réglages de l’iPhone, ton nom, iCloud, Protection avancée des données.</p>
  <ul class="menu"><li><button type="button" data-act="sauver"><span><b>Faire une copie de secours</b></span>${fleche}</button></li><li><button type="button" data-act="secu"><span><b>Sécurité</b><small>${coffreOk()?'Tes copies sont illisibles sans tes six mots':S.coffre==='muet'?'Ta clé ne répond pas : ferme l’appli et rouvre-la':S.coffre?'Ta clé n’est plus là : refais tes six mots':'Tes copies se lisent sans mot de passe'}</small></span>${fleche}</button></li><li><label class="fich"><span><b>Charger un fichier</b><small>Une mise à jour ou une copie</small></span>${fleche}<input type="file" id="frecharge" accept=".json,.txt,application/json,text/plain"></label></li><li><button type="button" data-act="histoire"><span><b>Revenir sur un changement</b><small>Les quinze derniers</small></span>${fleche}</button></li><li><button type="button" data-act="gestes"><span><b>Revoir les gestes</b><small>Le bouton +, la carte du jour, la question</small></span>${fleche}</button></li>${DEMO?'':`<li><button type="button" data-act="revoir"><span><b>Revoir le tunnel</b><small>Une visite : rien n’est enregistré, rien n’est effacé</small></span>${fleche}</button></li>`}${DEMO?'':`<li><button type="button" data-act="toutoter"><span><b class="rose">Tout effacer</b><small>Repartir de zéro sur ce téléphone</small></span>${fleche}</button></li>`}</ul></div>
- ${abimees()?`<p class="gris petit">${abimees()>1?`${abimees()} lignes abîmées ne s’affichent pas. Elles restent dans tes copies.`:'Une ligne abîmée ne s’affiche pas. Elle reste dans tes copies.'}</p>`:''}<p class="gris petit">Version 9.9, du 1er janvier 2027</p></form>`;
+ ${abimees()?`<p class="gris petit">${abimees()>1?`${abimees()} lignes abîmées ne s’affichent pas. Elles restent dans tes copies.`:'Une ligne abîmée ne s’affiche pas. Elle reste dans tes copies.'}</p>`:''}<p class="gris petit">Version 9.10, du 2 janvier 2027</p></form>`;
 /* Ce que le tamis a laissé à la porte d'un fichier : on le dit, et de quel côté chercher */
 const ditDehors=d=>{const {n,ou}=Tamis.dehors(d),l=[...new Set(ou.map(c=>NOMSC[c.split('.')[0]]?.[1]).filter(Boolean))];return n?(n>1?`${n} choses mal formées sont restées dehors`:'Une chose mal formée est restée dehors')+(l.length?` (${l.slice(0,4).join(', ')}${l.length>4?'…':''}).`:'.'):''};
 const saisieRecharge=f=>`<form id="f" novalidate>${tetef('Reprendre une copie')}<p>Copie ${f.data.date?`du ${date(f.data.date.slice(0,10),1)}`:'sans date'} : ${pl(Object.keys(f.data.lignes).length,'ligne','lignes')}, ${pl(Object.keys(f.data.fichiers||{}).length,'fichier','fichiers')}.</p><p class="gris">Elle remplace tout ce qui est dans SofAI aujourd’hui.</p>${ditDehors(f.data)?`<p class="gris">${esc(ditDehors(f.data))}</p>`:''}${erreurP}<div class="actions"><button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="recharger">Tout remplacer</button></div></form>`;
@@ -4176,6 +4186,7 @@ function reponseIA(t){const a=t.indexOf('['),z=t.lastIndexOf(']');if(a<0||z<a||!
 async function ranger(){
  releve();const f=S.form,txt=(f.v.texte||'').trim(),fs=f.fichiers||[];if(!txt&&!fs.length)return erreur('Écris quelque chose, ou ajoute une photo.','depot');
  if(!db)return erreur('L’appli n’est pas encore ouverte. Réessaie dans un instant.','depot');
+ if(txt&&await colleCopie(txt))return;
  f.lit=1;dessineForm();let items=[],note='';
  for(const x of fs)if(x.json){try{const o=JSON.parse(x.json);items.push(...(Array.isArray(o)?o:o.items||[]).slice(0,60).map(i=>({source:'fichier',...i})))}catch{note='Un fichier n’est pas lisible.'}}
  let dehors=0;const docs=fs.filter(x=>x.blob),colle=reponseIA(txt);if(colle)items.push(...colle.slice(0,60).map(x=>{const E=Array.isArray(x.etapes)?x.etapes.filter(e=>!Lire.secret(Lire.toutTexte(e))||!++dehors):0;return {...x,...(E?{etapes:E}:{}),source:'ia'}}).filter(x=>!Lire.secret(Lire.toutTexte(x))||!++dehors).reverse()); // la première ligne sera la première carte
