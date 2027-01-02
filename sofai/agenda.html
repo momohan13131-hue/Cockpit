@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fLQ0Hy74ARGGyP8Avkh2AjAWUAvBHYLaKaaPcC5dImM=' 'sha256-kt9OLPswpOzjHFL799M+Nu+4T6c1lYtafhwiT3ff7cg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kt9OLPswpOzjHFL799M+Nu+4T6c1lYtafhwiT3ff7cg=' 'sha256-tLPSHEXSnqlL+ja5Pb1hHJzC4I92rbF8rzlgElw9HWA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dans ton Calendrier</title>
 <meta name="robots" content="noindex">
@@ -351,7 +351,31 @@ const Vie=(()=>{
  /* La somme d'une phrase, une fois retirés le nom du bien, la date, et une année suivie d'un nombre : {montant, devise, trouve}, ou null */
  const sans=(x,q)=>{const i=q?x.indexOf(q):-1;return i<0?x:x.slice(0,i)+' ; '+x.slice(i+q.length)},horsDate=(t,trouve)=>sans(t,trouve).replace(/\b(?:19|20)\d\d(?=\s+\d)/g,' ; ');
  function sommeDe(s,jour){const t=plat(s),m=horsDate(t,jour?dateDe(s,jour).trouve:'').match(SOMMEN);return m?{montant:nombre(m[1]),devise:/^[€eb]/.test(m[2])?'€':'D',trouve:m[0]}:null}
- function lire(texte,jour,biens,projets=[]){
+ /* L'argent prêté, dans les deux sens : « Prêté 500 € à Karim, il me rend en mars », « Sami me doit 50 € », « Je dois 200 € à tonton Hugo », « Karim m'a rendu 200 € ».
+    Le prénom garde ses majuscules : on le prend dans la phrase, à la même place que dans sa version sans accents. « Je dois 80 € à la cantine » ou « à EDF » est une facture, pas un prêt.
+    Rendu : seulement si ce prêt est déjà noté, sinon c'est une entrée ou une dépense comme avant */
+ const SOM="(\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)\\s*(€|euros?\\b|eur\\b|balles\\b|dt\\b|dinars?\\b|d\\b(?!'))?",AVOIR="(?:j'ai |on a |nous avons |je lui ai )?",
+  PRETS=[['du',RegExp('^'+AVOIR+'prete '+SOM+' (a |aux? )(.+)$'),1,4,2],['du',RegExp('^'+AVOIR+'prete (a |aux? )(.+?) '+SOM+'(.*)$'),3,2,4],['dois',RegExp("^(.+?) (?:m'a|nous a) prete "+SOM+'(.*)$'),2,1,3],['dois',RegExp('^'+AVOIR+'emprunte '+SOM+' (a |aux? )(.+)$'),1,4,2],
+   ['du',RegExp('^(.+?) (?:(?:me|nous) doi(?:t|vent)(?: encore)?|doi(?:t|vent) (?:encore )?(?:me|nous) (?:rendre|rembourser)) (?:encore )?'+SOM+'(.*)$'),2,1,3],['dois',RegExp('^(?:je dois|on doit|nous devons) (?:encore |rendre |rembourser )*'+SOM+' (a )(.+)$'),1,4,2],
+   ['dois',RegExp('^(?:je dois|on doit|nous devons) (?:encore |rendre |rembourser )*(a )(.+?) '+SOM+'(.*)$'),3,2,4]],
+  RENDUS=[['du',RegExp("^(.+?) (?:m'a|nous a|vient de me) (?:deja |bien )?(?:rend(?:u|re)|rembourser?) "+SOM+'(.*)$'),2,1,3],['dois',RegExp('^'+AVOIR+'(?:rendu|rembourse) '+SOM+' (a |aux? )(.+)$'),1,4,2],['dois',RegExp('^'+AVOIR+'(?:rendu|rembourse) (a |aux? )(.+?) '+SOM+'(.*)$'),3,2,4]],
+  FINNOM=/[,;:(.!]| (?:il|elle|ils|elles|on|je|qui|qu'|pour|jusqu|en|le|au plus|avant|rendus?|a rendre|a rembourser|hier|ce|cet|cette|aujourd|depuis|dans|fin|debut)\b/;
+ function lisPret(s,t,jour,date,prets){
+  const tf=t.replace(/[\s.!]+$/,''),cherche=L=>{for(const [sens,r,a,b,c] of L){const m=tf.match(r);if(m)return {sens,m,a,b,c}}return null};
+  const credit=t.match(/^(?:nouveau |mon |le |un )?(?:credit|pret|emprunt)\b/)&&!/\b(?:rendez-vous|dossier|demande)\b/.test(t)&&t.match(RegExp(SOM+'\\s*(?:par mois|/ ?mois|chaque mois|tous les mois)')),bout=t.match(RegExp("\\bjusqu'(?:en|au|a) (?:fin |debut )?(?:\\d{1,2}(?:er)? )?("+MOIS.join('|')+') (\\d{4})'));
+  if(credit&&bout){const nom=s.slice(0,t.indexOf(credit[0])).replace(/[\s,:]+(?:de|à)?\s*$/,'').trim(),q=bout[2]+'-'+p2(MOIS.indexOf(bout[1])+1);return {genre:'pret',sens:'dois',titre:maj(nom),parMois:nombre(credit[1]),devise:/^d/.test(credit[2]||'')?'D':'€',date:'',fin:date.slice(0,7)===q?date:q+'-'+p2(new Date(+bout[2],MOIS.indexOf(bout[1])+1,0).getDate())}}
+  if(/\b(?:loyers?|locataires?|proprietaire)\b/.test(t))return null;
+  const x=cherche(PRETS),y=x?null:cherche(RENDUS),z=x||y;if(!z)return null;
+  const g=z.m[z.b],i=tf.indexOf(g,z.b>z.a?tf.indexOf(z.m[z.a])+1:0),cut=g.search(FINNOM),brut=s.slice(i,i+(cut<0?g.length:cut)).trim(),nom=brut.replace(/^(?:la |le |l['’]|les )/i,'');
+  if(!nom||/\d/.test(nom)||nom.split(/\s+/).length>4||/^(?:moi|toi|lui|qui|combien|il|elle|on|ca|cela|qu)$/.test(plat(nom)))return null;
+  if(z.sens==='dois'&&!y&&/^(?:je dois|on doit|nous devons)/.test(t)&&(brut!==nom||/^[A-ZÀ-Ý]{2,}$/.test(nom)))return null;
+  const montant=nombre(z.m[z.a]),devise=/^d/.test(z.m[z.a+1]||'')?'D':'€';if(!(montant>0))return null;
+  /* « il me rend en mars » : la fin de ce mois-là, le prochain */
+  const mo=t.match(RegExp('\\b(?:en|pour|debut|courant|avant) ('+MOIS.join('|')+')(?: (\\d{4}))?\\b')),finDu=(a,m)=>a+'-'+p2(m)+'-'+p2(new Date(a,m,0).getDate());let fin=date>jour?date:'';
+  if(!date&&mo){const m=MOIS.indexOf(mo[1])+1;let a=mo[2]?+mo[2]:+jour.slice(0,4);if(!mo[2]&&finDu(a,m)<jour)a++;fin=finDu(a,m)}
+  if(y){const q=prets.find(p=>plat(p.nom)===plat(nom)&&(p.sens||'du')===z.sens&&!(p.parMois>0)&&(p.devise||'€')===devise&&(p.rendus||[]).reduce((s,r)=>s+r.montant,0)<(p.montant||0));return q?{genre:'pret',rendu:1,sens:z.sens,titre:q.nom,montant,devise,date:date&&date<=jour?date:jour}:null}
+  return {genre:'pret',sens:z.sens,titre:maj(nom),montant,devise,date:date&&date<=jour?date:/prete|emprunte/.test(t)&&!date?jour:/prete|emprunte/.test(t)?jour:'',fin}}
+ function lire(texte,jour,biens,projets=[],prets=[]){
   const out=[];
   for(const brut of texte.normalize('NFC').split(/\n+|\s*;\s*/)){
    const s0=brut.replace(/^[\s\-•*]+/,'').trim();if(!s0)continue;
@@ -364,6 +388,7 @@ const Vie=(()=>{
     if(q){out.push({genre:'fete',titre:maj(q),jour:date?date.slice(5):'',annee:date&&date<jour?+date.slice(0,4):null});continue}}
    const ca=s.match(/^(?:id[ée]es?\s+)?(?:de\s+)?cadeaux?\s+(?:pour\s+|de\s+|d['’])?(.+?)\s*:\s*(.+)$/i);
    if(ca){out.push({genre:'cadeau',titre:maj(ca[2].trim()),pour:maj(ca[1].trim())});continue}
+   const pret=lisPret(s,t,jour,date,prets);if(pret&&!(pret.devise==='D'&&biens.some(b=>mots(b.locataire).some(m=>entier(plat(pret.titre),m))))){out.push(pret);continue}
    /* « Préparer les vacances de février » : un projet, avec ses étapes. « Préparer le dîner » reste une chose à faire */
    const mo=modeleDe(s),pj=/^projet\b/.test(t),lance=/^(preparer|organiser|planifier|lancer) /.test(t)||/^((les|nos|mes) )?(vacances|voyage|week-?end|demenagement|travaux)\b/.test(t)&&!/[:,;]/.test(s.replace(/,?\s*budget.*$/i,''))&&!/\b(appeler|reserver|acheter|payer|demander|voir|prendre|envoyer|relancer|chercher|trouver|verifier|choisir|recu|paye|regle)\b/.test(t);
    if(pj||lance&&mo){const b=t.match(/\bbudget (?:de )?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(?:€|euros?)?/),d2=dates2(s,jour);let q=s;for(const x of [d2?d2.trouve:trouve,b&&b[0]])if(x){const i=plat(q).indexOf(x);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+x.length)}
