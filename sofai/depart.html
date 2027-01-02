@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>SofAI</title>
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vdEKuw5dEBXGxeDiVZXz6cP1DHUyNcOKTDVdUpmoiY=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-EWC8bngjHUl0aUXTvSQN7lPaxyJpXybXvSdMxbeG+8I=' 'sha256-TlIEcsHKUYoKupj92smLN2ijg3+sX/zraT+T4MjbQ2A=' 'sha256-eYdTiTkXd03UXkHm3ZSCKnmJ6D11gQWk8ZGMflBSPc8=' 'sha256-tfo2S9oQhScaaZbMVmQ82KWO/veCZTqYNNRWOnwtLCI=' 'sha256-wVGNjL77QEzKfvllhxA70ojjhoTeYFqoP3kluqcO4sg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-EWC8bngjHUl0aUXTvSQN7lPaxyJpXybXvSdMxbeG+8I=' 'sha256-TlIEcsHKUYoKupj92smLN2ijg3+sX/zraT+T4MjbQ2A=' 'sha256-Uu/o16Dov8WGYCFs+TyDD7nlPKP+VqppvZxf+RSr2ug=' 'sha256-jszdxi5OZM/P7YTJA4qz15mY/ehdm8IGRgq+UOKPiAw=' 'sha256-oPnbZScEGnojl/NvLDNp4CUrxB4xzaOLsQBFmp6/yAQ=' 'sha256-tfo2S9oQhScaaZbMVmQ82KWO/veCZTqYNNRWOnwtLCI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="description" content="SofAI range une vie : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1c42">
@@ -433,7 +433,31 @@ const Vie=(()=>{
  /* La somme d'une phrase, une fois retirés le nom du bien, la date, et une année suivie d'un nombre : {montant, devise, trouve}, ou null */
  const sans=(x,q)=>{const i=q?x.indexOf(q):-1;return i<0?x:x.slice(0,i)+' ; '+x.slice(i+q.length)},horsDate=(t,trouve)=>sans(t,trouve).replace(/\b(?:19|20)\d\d(?=\s+\d)/g,' ; ');
  function sommeDe(s,jour){const t=plat(s),m=horsDate(t,jour?dateDe(s,jour).trouve:'').match(SOMMEN);return m?{montant:nombre(m[1]),devise:/^[€eb]/.test(m[2])?'€':'D',trouve:m[0]}:null}
- function lire(texte,jour,biens,projets=[]){
+ /* L'argent prêté, dans les deux sens : « Prêté 500 € à Karim, il me rend en mars », « Sami me doit 50 € », « Je dois 200 € à tonton Hugo », « Karim m'a rendu 200 € ».
+    Le prénom garde ses majuscules : on le prend dans la phrase, à la même place que dans sa version sans accents. « Je dois 80 € à la cantine » ou « à EDF » est une facture, pas un prêt.
+    Rendu : seulement si ce prêt est déjà noté, sinon c'est une entrée ou une dépense comme avant */
+ const SOM="(\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)\\s*(€|euros?\\b|eur\\b|balles\\b|dt\\b|dinars?\\b|d\\b(?!'))?",AVOIR="(?:j'ai |on a |nous avons |je lui ai )?",
+  PRETS=[['du',RegExp('^'+AVOIR+'prete '+SOM+' (a |aux? )(.+)$'),1,4,2],['du',RegExp('^'+AVOIR+'prete (a |aux? )(.+?) '+SOM+'(.*)$'),3,2,4],['dois',RegExp("^(.+?) (?:m'a|nous a) prete "+SOM+'(.*)$'),2,1,3],['dois',RegExp('^'+AVOIR+'emprunte '+SOM+' (a |aux? )(.+)$'),1,4,2],
+   ['du',RegExp('^(.+?) (?:(?:me|nous) doi(?:t|vent)(?: encore)?|doi(?:t|vent) (?:encore )?(?:me|nous) (?:rendre|rembourser)) (?:encore )?'+SOM+'(.*)$'),2,1,3],['dois',RegExp('^(?:je dois|on doit|nous devons) (?:encore |rendre |rembourser )*'+SOM+' (a )(.+)$'),1,4,2],
+   ['dois',RegExp('^(?:je dois|on doit|nous devons) (?:encore |rendre |rembourser )*(a )(.+?) '+SOM+'(.*)$'),3,2,4]],
+  RENDUS=[['du',RegExp("^(.+?) (?:m'a|nous a|vient de me) (?:deja |bien )?(?:rend(?:u|re)|rembourser?) "+SOM+'(.*)$'),2,1,3],['dois',RegExp('^'+AVOIR+'(?:rendu|rembourse) '+SOM+' (a |aux? )(.+)$'),1,4,2],['dois',RegExp('^'+AVOIR+'(?:rendu|rembourse) (a |aux? )(.+?) '+SOM+'(.*)$'),3,2,4]],
+  FINNOM=/[,;:(.!]| (?:il|elle|ils|elles|on|je|qui|qu'|pour|jusqu|en|le|au plus|avant|rendus?|a rendre|a rembourser|hier|ce|cet|cette|aujourd|depuis|dans|fin|debut)\b/;
+ function lisPret(s,t,jour,date,prets){
+  const tf=t.replace(/[\s.!]+$/,''),cherche=L=>{for(const [sens,r,a,b,c] of L){const m=tf.match(r);if(m)return {sens,m,a,b,c}}return null};
+  const credit=t.match(/^(?:nouveau |mon |le |un )?(?:credit|pret|emprunt)\b/)&&!/\b(?:rendez-vous|dossier|demande)\b/.test(t)&&t.match(RegExp(SOM+'\\s*(?:par mois|/ ?mois|chaque mois|tous les mois)')),bout=t.match(RegExp("\\bjusqu'(?:en|au|a) (?:fin |debut )?(?:\\d{1,2}(?:er)? )?("+MOIS.join('|')+') (\\d{4})'));
+  if(credit&&bout){const nom=s.slice(0,t.indexOf(credit[0])).replace(/[\s,:]+(?:de|à)?\s*$/,'').trim(),q=bout[2]+'-'+p2(MOIS.indexOf(bout[1])+1);return {genre:'pret',sens:'dois',titre:maj(nom),parMois:nombre(credit[1]),devise:/^d/.test(credit[2]||'')?'D':'€',date:'',fin:date.slice(0,7)===q?date:q+'-'+p2(new Date(+bout[2],MOIS.indexOf(bout[1])+1,0).getDate())}}
+  if(/\b(?:loyers?|locataires?|proprietaire)\b/.test(t))return null;
+  const x=cherche(PRETS),y=x?null:cherche(RENDUS),z=x||y;if(!z)return null;
+  const g=z.m[z.b],i=tf.indexOf(g,z.b>z.a?tf.indexOf(z.m[z.a])+1:0),cut=g.search(FINNOM),brut=s.slice(i,i+(cut<0?g.length:cut)).trim(),nom=brut.replace(/^(?:la |le |l['’]|les )/i,'');
+  if(!nom||/\d/.test(nom)||nom.split(/\s+/).length>4||/^(?:moi|toi|lui|qui|combien|il|elle|on|ca|cela|qu)$/.test(plat(nom)))return null;
+  if(z.sens==='dois'&&!y&&/^(?:je dois|on doit|nous devons)/.test(t)&&(brut!==nom||/^[A-ZÀ-Ý]{2,}$/.test(nom)))return null;
+  const montant=nombre(z.m[z.a]),devise=/^d/.test(z.m[z.a+1]||'')?'D':'€';if(!(montant>0))return null;
+  /* « il me rend en mars » : la fin de ce mois-là, le prochain */
+  const mo=t.match(RegExp('\\b(?:en|pour|debut|courant|avant) ('+MOIS.join('|')+')(?: (\\d{4}))?\\b')),finDu=(a,m)=>a+'-'+p2(m)+'-'+p2(new Date(a,m,0).getDate());let fin=date>jour?date:'';
+  if(!date&&mo){const m=MOIS.indexOf(mo[1])+1;let a=mo[2]?+mo[2]:+jour.slice(0,4);if(!mo[2]&&finDu(a,m)<jour)a++;fin=finDu(a,m)}
+  if(y){const q=prets.find(p=>plat(p.nom)===plat(nom)&&(p.sens||'du')===z.sens&&!(p.parMois>0)&&(p.devise||'€')===devise&&(p.rendus||[]).reduce((s,r)=>s+r.montant,0)<(p.montant||0));return q?{genre:'pret',rendu:1,sens:z.sens,titre:q.nom,montant,devise,date:date&&date<=jour?date:jour}:null}
+  return {genre:'pret',sens:z.sens,titre:maj(nom),montant,devise,date:date&&date<=jour?date:/prete|emprunte/.test(t)&&!date?jour:/prete|emprunte/.test(t)?jour:'',fin}}
+ function lire(texte,jour,biens,projets=[],prets=[]){
   const out=[];
   for(const brut of texte.normalize('NFC').split(/\n+|\s*;\s*/)){
    const s0=brut.replace(/^[\s\-•*]+/,'').trim();if(!s0)continue;
@@ -446,6 +470,7 @@ const Vie=(()=>{
     if(q){out.push({genre:'fete',titre:maj(q),jour:date?date.slice(5):'',annee:date&&date<jour?+date.slice(0,4):null});continue}}
    const ca=s.match(/^(?:id[ée]es?\s+)?(?:de\s+)?cadeaux?\s+(?:pour\s+|de\s+|d['’])?(.+?)\s*:\s*(.+)$/i);
    if(ca){out.push({genre:'cadeau',titre:maj(ca[2].trim()),pour:maj(ca[1].trim())});continue}
+   const pret=lisPret(s,t,jour,date,prets);if(pret&&!(pret.devise==='D'&&biens.some(b=>mots(b.locataire).some(m=>entier(plat(pret.titre),m))))){out.push(pret);continue}
    /* « Préparer les vacances de février » : un projet, avec ses étapes. « Préparer le dîner » reste une chose à faire */
    const mo=modeleDe(s),pj=/^projet\b/.test(t),lance=/^(preparer|organiser|planifier|lancer) /.test(t)||/^((les|nos|mes) )?(vacances|voyage|week-?end|demenagement|travaux)\b/.test(t)&&!/[:,;]/.test(s.replace(/,?\s*budget.*$/i,''))&&!/\b(appeler|reserver|acheter|payer|demander|voir|prendre|envoyer|relancer|chercher|trouver|verifier|choisir|recu|paye|regle)\b/.test(t);
    if(pj||lance&&mo){const b=t.match(/\bbudget (?:de )?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(?:€|euros?)?/),d2=dates2(s,jour);let q=s;for(const x of [d2?d2.trouve:trouve,b&&b[0]])if(x){const i=plat(q).indexOf(x);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+x.length)}
@@ -601,14 +626,14 @@ function decoupe(t){return t.split(/\n+|\s*;\s*/).map(x=>x.replace(/^\s*(?:[-•
 const dateLue=s=>Vie.dateDe(s,AUJ);
 /* Un seul lecteur. Vie.lire (calculs.js) nomme ce qu'il reconnaît : une dépense, un loyer, ce qui revient, un papier qui finit, un anniversaire, un projet.
    Le reste, la méthode le classe (classer/methode3.js). Le tunnel et le « + » passent par là tous les deux : une phrase va au même endroit, d'où qu'on l'écrive */
-const FAMILLE={depense:'argent',entree:'argent',loyer:'argent',mensuel:'argent',papier:'papier',fete:'date',cadeau:'idee',idee:'idee',projet:'afaire',info:'info'};
+const FAMILLE={depense:'argent',entree:'argent',loyer:'argent',mensuel:'argent',papier:'papier',fete:'date',cadeau:'idee',idee:'idee',projet:'afaire',info:'info',pret:'argent'};
 const famille=s=>FAMILLE[Vie.lire(s,AUJ,[],[])[0]?.genre]||classe(s),NOMBRE=/(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?=\s*(?:par |\/|$))/;
 const DITE={'a faire':'afaire',idee:'idee',date:'date',argent:'argent',papier:'papier','a retenir':'info'};
 function carte(p){p=p.normalize('NFC');const id=DITE[plat(p.trim().match(/^(à faire|idée|date|argent|papier|à retenir) : /i)?.[1]||'')],s=(id?p.trim().replace(/^[^:]+: /,''):p.trim()).replace(/^[\s\-•*]+/,'').replace(ENTAME,'').replace(/[\s.]+$/,'');if(s.length<2)return null;
  const t=plat(s),g=id||famille(s),d=dateLue(s),q=Vie.sommeDe(s,AUJ),b=!q&&g==='argent'&&s.match(NOMBRE),m=q?q.devise==='€'&&[q.trouve]:b,v=q?q.devise==='€'?q.montant:0:b?+b[1].replace(/[ \u00a0\u202f]/g,'').replace(',','.'):0,an=/(par|chaque|tous les|\/) ?mois\b/.test(t)?12:/(par|chaque|tous les|\/) ?ans?\b/.test(t)?1:0;
  return {t:maj(s),g:g==='a trier'&&d.date>AUJ?'date':g,d:d.date||'',dit:d.date?jourDit(d.date):(t.match(MOISR)||[''])[0].replace(/^a (?=\d)/,'à ').replace('fevrier','février').replace('aout','août').replace('decembre','décembre').replace('debut','début'),v,an,som:m?m[0]:'',mot:d.date?d.trouve:(t.match(MOISR)||[''])[0],ou:tiroir(s),src:''}}
 /* La réponse de son Claude. On lit même une réponse de travers, on n'exécute rien, et les numéros secrets restent dehors */
-const VERS={__proto__:null,'a faire':'afaire',afaire:'afaire',tache:'afaire',todo:'afaire',projet:'afaire',argent:'argent',depense:'argent',mensuel:'argent',abonnement:'argent',papier:'papier',document:'papier',date:'date',fete:'date',anniversaire:'date','rendez-vous':'date',evenement:'date',info:'info',information:'info',idee:'idee'};
+const VERS={__proto__:null,'a faire':'afaire',afaire:'afaire',tache:'afaire',todo:'afaire',projet:'afaire',argent:'argent',depense:'argent',mensuel:'argent',abonnement:'argent',papier:'papier',document:'papier',date:'date',fete:'date',anniversaire:'date','rendez-vous':'date',evenement:'date',info:'info',information:'info',idee:'idee',pret:'argent',credit:'argent'};
 /* Les caractères invisibles servent à cacher des ordres : ils partent les premiers */
 const propre=(s,n=140)=>String(s??'').replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n);
 const luhn=c=>{let s=0;[...c].reverse().forEach((x,i)=>{let n=+x;if(i%2){n*=2;if(n>9)n-=9}s+=n});return s%10===0};
@@ -625,8 +650,8 @@ const lisRythme=s=>{s=plat(propre(s,30));return /semaine|hebdo/.test(s)?52:/trim
 const MODELE=/^exemple (?:assurance|cantine)$/i;
 function lisIA(t){const o=lisTab(t);let L=[],dehors=0;
  if(o)L=o.slice(0,60).map(x=>{if(!x||typeof x!=='object')return null;const tx=propre(champ(x,'texte','titre','nom','label'));if(tx.length<2||MODELE.test(tx))return null;if(secret(toutTexte(x))){dehors++;return null}
-  const jour=champ(x,'date','jour','echeance','fin'),d=lisJour(jour),mots=propre(champ(x,'quand'),40)||(d||/^\d/.test(jour)?'':propre(jour,40)),v=lisPrix(champ(x,'montant','prix','somme')),n=maj(tx.replace(/^exemple /i,''));
-  return {t:n,g:VERS[plat(propre(champ(x,'carte','genre','type','categorie')))]||classe(tx),d,dit:d?jourDit(d):mots,v,an:v?lisRythme(champ(x,'rythme','frequence')):0,som:'',mot:'',ou:maj(propre(champ(x,'sujet','tiroir'),24)||tiroir(tx)),src:propre(champ(x,'source','pourquoi'),60),...(typeof x.genre==='string'?{brut:x}:{})}}).filter(Boolean);
+  const jour=champ(x,'date','jour','echeance','fin'),d=lisJour(jour),mots=propre(champ(x,'quand'),40)||(d||/^\d/.test(jour)?'':propre(jour,40)),pm=x.genre==='pret'&&lisPrix(champ(x,'par_mois','parMois')),v=pm||lisPrix(champ(x,'montant','prix','somme')),n0=maj(tx.replace(/^exemple /i,'')),n=x.genre==='pret'&&!pm?/^on |me doi/.test(plat(propre(champ(x,'sens'))))?n0+' te doit':'Tu dois à '+n0:n0;
+  return {t:n,g:VERS[plat(propre(champ(x,'carte','genre','type','categorie')))]||classe(tx),d,dit:d?jourDit(d):mots,v,an:pm?12:v?lisRythme(champ(x,'rythme','frequence')):0,som:'',mot:'',ou:maj(propre(champ(x,'sujet','tiroir'),24)||tiroir(tx)),src:propre(champ(x,'source','pourquoi'),60),...(typeof x.genre==='string'?{brut:x}:{})}}).filter(Boolean);
  /* Pas de tableau : il a répondu avec des phrases. Chaque puce devient une ligne, triée comme les tiennes */
  else L=String(t).split(/\n+/).map(x=>propre(x.replace(/^[\s>#*•\-–|]+|^\s*\d+[.)]\s+/g,'').replace(/\*\*|`/g,''),400)).filter(x=>/\S \S/.test(x)&&x.length<140&&!/[:?]$/.test(x)&&!/^(voici|voila|bien sur|d'accord|parfait|je |si tu|n'hesite|dis-moi|tu |j'ai )/.test(plat(x))).filter(x=>!secret(x)||!++dehors).map(carte).filter(Boolean).slice(0,40);
  const vu=new Set();L=L.filter(c=>{const k=plat(c.t)+c.d+c.v;return !vu.has(k)&&vu.add(k)});
@@ -763,6 +788,7 @@ Le projet est au centre : il dit pourquoi, et il rassemble ses étapes. Ce qui f
 - papier : un document et sa date de fin.
 - mensuel : une somme qui revient.
 - avenir : une somme à payer un jour précis.
+- pret : de l'argent prêté, dans un sens ou dans l'autre. Un crédit aussi : il est un pret, pas un mensuel.
 - info : ce qu'on cherche toujours au mauvais moment. Un code de portail, une taille.
 - idee : une envie, sans date. Trois au plus, le reste dans ton carnet.
 
@@ -775,12 +801,15 @@ Un seul bloc de code, sans fichier. C'est un tableau JSON, une ligne par chose, 
 {"genre":"papier","titre":"Assurance auto","fin":"2027-06-30"},
 {"genre":"mensuel","titre":"Cantine","montant":62.5,"devise":"€","sens":"depense","freq":1},
 {"genre":"avenir","titre":"Acompte du traiteur","montant":300,"devise":"€","bien":"FR","date":"2027-02-01"},
+{"genre":"pret","titre":"Karim","sens":"on me doit","montant":300,"devise":"€","fin":"2027-03-01"},
+{"genre":"pret","titre":"Crédit voiture","sens":"je dois","par_mois":210,"devise":"€","fin":"2028-06-05"},
 {"genre":"info","titre":"Code du portail","valeur":"12B4"},
 {"genre":"idee","titre":"Apprendre la photo"}
 ]
 Les dates s'écrivent AAAA-MM-JJ. Une date limite que tu ne connais pas ne s'invente pas : l'étape devient « Demander la date limite ». Un anniversaire s'écrit MM-JJ.
 but : pourquoi, puis où j'en suis, en 140 caractères au plus. domaine : maison, famille ou perso.
 jour, retour et budget : seulement si je te les ai donnés. freq : 1 tous les mois, 3 tous les trimestres, 12 tous les ans. sens : depense ou entree.
+pret : montant est ce qui reste à rendre, fin le jour promis ou le dernier versement. sens : « on me doit » ou « je dois ».
 pourquoi : d'où ça vient, ou « proposé ». Je le lirai avant de dire oui.`;
 /* Tout ce qu'une réponse contient, à plat : un numéro secret peut se cacher dans une étape */
 const toutTexte=o=>o&&typeof o==='object'?Object.values(o).map(toutTexte).join(' ; '):String(o??'');
@@ -806,7 +835,7 @@ const Tamis=(()=>{
   PH=v=>typeof v==='string'&&bonne(v.slice(0,10))&&/^T\d\d:\d\d-\d{1,3}$/.test(v.slice(10))?v:DEHORS, // l'heure d'une photo et son rang, « 2027-01-10T15:05-01 »
   E=(a,z)=>v=>{const n=v===true?1:typeof v==='string'&&/^\s*-?\d{1,15}([.,]\d+)?\s*$/.test(v)?+v.replace(',','.'):v;return typeof n==='number'&&n>=a&&n<=z?n:DEHORS}, // « 300 » écrit en lettres redevient un nombre
   Z=(a,z)=>{const f=E(a,z);return v=>{const n=f(v);return n!==DEHORS&&Number.isInteger(n)?n:DEHORS}}, // un nombre entier : rien ne revient « tous les 0,5 mois »
-  PARMI=(...l)=>v=>l.includes(+v)?+v:DEHORS,
+  PARMI=(...l)=>v=>l.includes(+v)?+v:DEHORS,PARLE=(...l)=>v=>l.includes(v)?v:DEHORS,
   N=E(-1e12,1e12),Q=E(0,1e9),R=E(-1e15,1e15),P=Z(-400,400),B=v=>v===true||v===1||v===0?v:DEHORS,
   ou=(...f)=>v=>{for(const x of f){const r=passe(x,v);if(r!==DEHORS)return r}return DEHORS},
   IMG=v=>typeof v==='string'&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)?v:DEHORS;
@@ -819,12 +848,12 @@ const Tamis=(()=>{
   echeances:{[IL_FAUT]:['date'],type:I,cat:T,montant:N,date:D,note:T,pays:I,km:N,charge:I,...repete,...range},
   taches:{[IL_FAUT]:['titre'],titre:T,date:D,note:T,rang:R,cree:D,fait:D,semaine:D,dernier:D,crit:Z(0,2),qui:T,rep:T,...repete,...range},
   projets:{[IL_FAUT]:['nom'],nom:T,but:T,etat:I,ordre:R,touche:D,cible:N,mis:N,parMois:N,forme:I,domaine:I,icone:I,jour:D,retour:D,budget:N,valises:[{[IL_FAUT]:['t'],t:T,ok:Z(0,1)}],modele:I,contexte:{t:T,src:T,le:S},serie:Z(0,1),sujet:I},
-  papiers:{[IL_FAUT]:['nom'],nom:T,fin:D,ou:T,note:T,fichier:I,type:I,piece:I,pour:I,salle:T,prise:ou(S,PH),mvt:I,jour:D,...range},
+  papiers:{[IL_FAUT]:['nom'],nom:T,fin:D,ou:T,note:T,fichier:I,type:I,piece:I,pour:I,salle:T,prise:ou(S,PH),mvt:I,jour:D,pret:I,...range},
   comptes:{[IL_FAUT]:['nom'],nom:T,solde:N,devise:I,dette:B,projet:I,maj:D,ordre:R},
   releves:{[IL_FAUT]:['total'],total:N},
   mensuel:{[IL_FAUT]:['nom'],nom:T,sens:I,montant:N,devise:I,freq:P,jour:Z(1,31),sujet:I,ordre:R},
   boite:{[IL_FAUT]:['genre'],genre:I,titre:T,pourquoi:T,source:T,rang:R,date:D,mois:M,nb:Z(1,120),fin:D,montant:N,devise:I,cat:T,pays:I,note:T,qui:T,crit:Z(0,2),fait:Z(0,1),but:T,etapes:[ou(v=>typeof v==='string'?T(v):DEHORS,v=>Array.isArray(v)&&typeof v[0]==='string'?[T(v[0]),bonne(v[1]||'')?v[1]:'',v[2]?1:0]:DEHORS)],
-   etat:I,jour:ou(D,A),retour:D,annee:Z(1800,2200),pour:T,valeur:T,sens:I,ou:T,prevenir:Z(0,400),budget:N,modele:I,domaine:I,icone:I,serie:Z(0,1),parmi:Z(1,2),fichier:I,type:I,...repete,...range},
+   etat:I,jour:ou(D,A),retour:D,annee:Z(1800,2200),pour:T,valeur:T,sens:I,ou:T,prevenir:Z(0,400),budget:N,modele:I,domaine:I,icone:I,serie:Z(0,1),parmi:Z(1,2),parMois:N,rendu:Z(0,1),fichier:I,type:I,...repete,...range},
   mots:{[IL_FAUT]:['texte'],cle:I,nom:T,texte:T,le:S,rang:R,lu:S},
   suivis:{[IL_FAUT]:['cle'],cle:I,jusque:D,qui:T,fois:Z(0,1e6)},
   fetes:{[IL_FAUT]:['nom'],nom:T,jour:A,annee:Z(1800,2200),avant:Z(0,400),idees:T,offerts:[{an:Z(1800,2200),quoi:T}],pret:D,vu:D},
@@ -833,6 +862,7 @@ const Tamis=(()=>{
   litiges:{[IL_FAUT]:['nom','depuis'],nom:T,bien:I,avec:I,qui:T,depuis:D,but:T,etat:I,fin:D,issue:T,ordre:R,cree:D},
   faits:{[IL_FAUT]:['texte','jour'],litige:I,bien:I,jour:D,genre:I,texte:T,rang:R,avec:I,fichier:I,type:I},
   infos:{[IL_FAUT]:['nom'],nom:T,valeur:T,sujet:I,cree:D},
+  prets:{[IL_FAUT]:['nom'],nom:T,sens:PARLE('du','dois'),montant:N,parMois:N,devise:I,le:D,fin:D,rendus:[{[IL_FAUT]:['le','montant'],le:D,montant:N}],note:T,mensuel:I,cree:D,ordre:R},
   reglages:{taux:E(.01,1e6),debut:M,sujets:[I],depart:D,regles:Z(1900,2200),point:D,copie:D,recus:[I],nom:T,signature:IMG,pastille:B,ia:D,mois:M,quitt:B},
   _:{le:D}
  };

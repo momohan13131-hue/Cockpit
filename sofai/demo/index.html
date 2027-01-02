@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- L'appli ne peut rien envoyer : connect-src 'none' le lui interdit. Les données restent sur l'appareil. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Jg7fylDjlvtpfbeOf+oCsYsPkvydo54AWy8f1mFncQ=' 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-DqjwpVpvZRHCGKfXJUWjTdjIGW3M8gKr7XKQyqXU49s=' 'sha256-HtrwjjPRmnPBGae+j88Yl5XAfk1rg+RWcuK3CagRgUo=' 'sha256-OKCoVbnvF3Bbotvuos/zvFDKvHX6o5c+gFf/5fmeX7E=' 'sha256-SeVCT+pSCkhqgvp83s4zVd68UIItFHdtmxNBQmxz0L8=' 'sha256-TWzJapCcvVeyfGHt1LrxN+KBQt82mSOb06SMHsGgquM=' 'sha256-dsPSmoK2Kwb1fWjIXgkb0antH9+6AD9rutSSFzUZny8=' 'sha256-fLQ0Hy74ARGGyP8Avkh2AjAWUAvBHYLaKaaPcC5dImM=' 'sha256-t1dVOuqXwYSlD2AYEDBVoVH8UIDByRjIF2LEkEeSO6E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4hUiAfvhMiQ1RdGrTeVAqUtqUQ/6VTo6D98VBUpTcqA=' 'sha256-BMXZg505v7vN8Dsu0PCj7RRium3GVuGDkrP2snJPqok=' 'sha256-HtrwjjPRmnPBGae+j88Yl5XAfk1rg+RWcuK3CagRgUo=' 'sha256-SeVCT+pSCkhqgvp83s4zVd68UIItFHdtmxNBQmxz0L8=' 'sha256-TWzJapCcvVeyfGHt1LrxN+KBQt82mSOb06SMHsGgquM=' 'sha256-bZ8VzcSgz54p6ch7bnntY7Dwc+MDs8aHKOGgSDok1d0=' 'sha256-dlTkGDQLdMSetBoBF7YcKiGnhZgEX6lrR9FudogEwBg=' 'sha256-dsPSmoK2Kwb1fWjIXgkb0antH9+6AD9rutSSFzUZny8=' 'sha256-tIqgKlEowwEQZ/Jkm19vU99tQ8gcoAzo5zj+xv3j0f0=' 'sha256-tLPSHEXSnqlL+ja5Pb1hHJzC4I92rbF8rzlgElw9HWA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SofAI</title>
 <meta name="description" content="SofAI, la démo : ce qu'il y a à faire, les projets, l'argent, les papiers. Tout reste sur l'appareil.">
@@ -599,6 +599,7 @@ dialog:is([data-g=porte],[data-g=mots],[data-g=copie],[data-g=secu]) .hc{padding
 .lire1{margin-top:16px;border-top:1px solid var(--trait);padding-top:6px}.lire1 summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:16.5px;cursor:pointer}.lire1 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;line-height:1.45;color:var(--gris,#4f5f7c)}
 .hgr{margin:20px 2px 0;font-size:17px;font-weight:700}.hgr+.hch{margin-top:9px}.idees1{margin-top:6px}
 /* La récolte d'un terrain : une barre par année, la meilleure fait toute la largeur */
+.deuxs{display:flex;flex-wrap:wrap;gap:10px 34px;margin:8px 0 6px}.deuxs span{color:var(--gris);font-size:16px}.deuxs .gros{margin-top:2px;white-space:nowrap}.colonne{flex-direction:column;gap:12px;margin-top:16px}.colonne .btn{width:100%;min-height:50px}.jpret{height:14px;border-radius:7px}.jpret i{background:var(--bleu);border-radius:7px}div.corpsl{cursor:default}
 .mrec{display:block;width:100%;text-align:left;padding:11px 0}.mrec+.mrec{border-top:1px solid var(--trait)}.mrec span{display:flex;justify-content:space-between;align-items:baseline}.mrec em{font:700 17.5px/1.2 var(--titre)}.mrec i{display:block;height:12px;border-radius:6px;background:var(--voile);margin:8px 0 3px;overflow:hidden}.mrec u{display:block;height:100%;border-radius:6px;background:#8a9a3c}.mrec small{color:var(--gris);font-size:14.5px}
 </style>
 </head>
@@ -671,6 +672,7 @@ window.COCKPIT_DEMO=()=>{
  [['cc','Compte courant',2140,'€',0],['la','Livret A',6400,'€',0],['ev','Épargne vacances',900,'€',0],['tn','Compte à Tunis',5200,'D',0]].forEach(([i,nom,solde,devise,dette])=>met('comptes',i,{nom,solde,devise,dette,projet:'',maj:J(-3)}));
  [8650,8900,9120,9060,9480,9790,10240].forEach((total,i)=>met('releves',J(-180+i*29),{total}));
  [['Les salaires','entree',4300],['Le loyer','depense',1150],['La crèche','depense',420],['Électricité','depense',95],['Internet et téléphones','depense',62],['Abonnements','depense',28]].forEach(([nom,sens,montant],i)=>met('mensuel','m'+i,{nom,sens,montant,devise:'€',freq:1,jour:5}));
+ met('prets','pk',{nom:'Karim',sens:'du',montant:500,devise:'€',le:J(-80),fin:J(60),note:'',rendus:[{le:J(-26),montant:200}],cree:J(-80),ordre:1});met('prets','ph',{nom:'Tonton Hugo',sens:'dois',montant:200,devise:'€',le:J(-40),fin:'',note:'',rendus:[],cree:J(-40),ordre:2});
  return L;
 };
 </script>
@@ -1046,7 +1048,31 @@ const Vie=(()=>{
  /* La somme d'une phrase, une fois retirés le nom du bien, la date, et une année suivie d'un nombre : {montant, devise, trouve}, ou null */
  const sans=(x,q)=>{const i=q?x.indexOf(q):-1;return i<0?x:x.slice(0,i)+' ; '+x.slice(i+q.length)},horsDate=(t,trouve)=>sans(t,trouve).replace(/\b(?:19|20)\d\d(?=\s+\d)/g,' ; ');
  function sommeDe(s,jour){const t=plat(s),m=horsDate(t,jour?dateDe(s,jour).trouve:'').match(SOMMEN);return m?{montant:nombre(m[1]),devise:/^[€eb]/.test(m[2])?'€':'D',trouve:m[0]}:null}
- function lire(texte,jour,biens,projets=[]){
+ /* L'argent prêté, dans les deux sens : « Prêté 500 € à Karim, il me rend en mars », « Sami me doit 50 € », « Je dois 200 € à tonton Hugo », « Karim m'a rendu 200 € ».
+    Le prénom garde ses majuscules : on le prend dans la phrase, à la même place que dans sa version sans accents. « Je dois 80 € à la cantine » ou « à EDF » est une facture, pas un prêt.
+    Rendu : seulement si ce prêt est déjà noté, sinon c'est une entrée ou une dépense comme avant */
+ const SOM="(\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)\\s*(€|euros?\\b|eur\\b|balles\\b|dt\\b|dinars?\\b|d\\b(?!'))?",AVOIR="(?:j'ai |on a |nous avons |je lui ai )?",
+  PRETS=[['du',RegExp('^'+AVOIR+'prete '+SOM+' (a |aux? )(.+)$'),1,4,2],['du',RegExp('^'+AVOIR+'prete (a |aux? )(.+?) '+SOM+'(.*)$'),3,2,4],['dois',RegExp("^(.+?) (?:m'a|nous a) prete "+SOM+'(.*)$'),2,1,3],['dois',RegExp('^'+AVOIR+'emprunte '+SOM+' (a |aux? )(.+)$'),1,4,2],
+   ['du',RegExp('^(.+?) (?:(?:me|nous) doi(?:t|vent)(?: encore)?|doi(?:t|vent) (?:encore )?(?:me|nous) (?:rendre|rembourser)) (?:encore )?'+SOM+'(.*)$'),2,1,3],['dois',RegExp('^(?:je dois|on doit|nous devons) (?:encore |rendre |rembourser )*'+SOM+' (a )(.+)$'),1,4,2],
+   ['dois',RegExp('^(?:je dois|on doit|nous devons) (?:encore |rendre |rembourser )*(a )(.+?) '+SOM+'(.*)$'),3,2,4]],
+  RENDUS=[['du',RegExp("^(.+?) (?:m'a|nous a|vient de me) (?:deja |bien )?(?:rend(?:u|re)|rembourser?) "+SOM+'(.*)$'),2,1,3],['dois',RegExp('^'+AVOIR+'(?:rendu|rembourse) '+SOM+' (a |aux? )(.+)$'),1,4,2],['dois',RegExp('^'+AVOIR+'(?:rendu|rembourse) (a |aux? )(.+?) '+SOM+'(.*)$'),3,2,4]],
+  FINNOM=/[,;:(.!]| (?:il|elle|ils|elles|on|je|qui|qu'|pour|jusqu|en|le|au plus|avant|rendus?|a rendre|a rembourser|hier|ce|cet|cette|aujourd|depuis|dans|fin|debut)\b/;
+ function lisPret(s,t,jour,date,prets){
+  const tf=t.replace(/[\s.!]+$/,''),cherche=L=>{for(const [sens,r,a,b,c] of L){const m=tf.match(r);if(m)return {sens,m,a,b,c}}return null};
+  const credit=t.match(/^(?:nouveau |mon |le |un )?(?:credit|pret|emprunt)\b/)&&!/\b(?:rendez-vous|dossier|demande)\b/.test(t)&&t.match(RegExp(SOM+'\\s*(?:par mois|/ ?mois|chaque mois|tous les mois)')),bout=t.match(RegExp("\\bjusqu'(?:en|au|a) (?:fin |debut )?(?:\\d{1,2}(?:er)? )?("+MOIS.join('|')+') (\\d{4})'));
+  if(credit&&bout){const nom=s.slice(0,t.indexOf(credit[0])).replace(/[\s,:]+(?:de|à)?\s*$/,'').trim(),q=bout[2]+'-'+p2(MOIS.indexOf(bout[1])+1);return {genre:'pret',sens:'dois',titre:maj(nom),parMois:nombre(credit[1]),devise:/^d/.test(credit[2]||'')?'D':'€',date:'',fin:date.slice(0,7)===q?date:q+'-'+p2(new Date(+bout[2],MOIS.indexOf(bout[1])+1,0).getDate())}}
+  if(/\b(?:loyers?|locataires?|proprietaire)\b/.test(t))return null;
+  const x=cherche(PRETS),y=x?null:cherche(RENDUS),z=x||y;if(!z)return null;
+  const g=z.m[z.b],i=tf.indexOf(g,z.b>z.a?tf.indexOf(z.m[z.a])+1:0),cut=g.search(FINNOM),brut=s.slice(i,i+(cut<0?g.length:cut)).trim(),nom=brut.replace(/^(?:la |le |l['’]|les )/i,'');
+  if(!nom||/\d/.test(nom)||nom.split(/\s+/).length>4||/^(?:moi|toi|lui|qui|combien|il|elle|on|ca|cela|qu)$/.test(plat(nom)))return null;
+  if(z.sens==='dois'&&!y&&/^(?:je dois|on doit|nous devons)/.test(t)&&(brut!==nom||/^[A-ZÀ-Ý]{2,}$/.test(nom)))return null;
+  const montant=nombre(z.m[z.a]),devise=/^d/.test(z.m[z.a+1]||'')?'D':'€';if(!(montant>0))return null;
+  /* « il me rend en mars » : la fin de ce mois-là, le prochain */
+  const mo=t.match(RegExp('\\b(?:en|pour|debut|courant|avant) ('+MOIS.join('|')+')(?: (\\d{4}))?\\b')),finDu=(a,m)=>a+'-'+p2(m)+'-'+p2(new Date(a,m,0).getDate());let fin=date>jour?date:'';
+  if(!date&&mo){const m=MOIS.indexOf(mo[1])+1;let a=mo[2]?+mo[2]:+jour.slice(0,4);if(!mo[2]&&finDu(a,m)<jour)a++;fin=finDu(a,m)}
+  if(y){const q=prets.find(p=>plat(p.nom)===plat(nom)&&(p.sens||'du')===z.sens&&!(p.parMois>0)&&(p.devise||'€')===devise&&(p.rendus||[]).reduce((s,r)=>s+r.montant,0)<(p.montant||0));return q?{genre:'pret',rendu:1,sens:z.sens,titre:q.nom,montant,devise,date:date&&date<=jour?date:jour}:null}
+  return {genre:'pret',sens:z.sens,titre:maj(nom),montant,devise,date:date&&date<=jour?date:/prete|emprunte/.test(t)&&!date?jour:/prete|emprunte/.test(t)?jour:'',fin}}
+ function lire(texte,jour,biens,projets=[],prets=[]){
   const out=[];
   for(const brut of texte.normalize('NFC').split(/\n+|\s*;\s*/)){
    const s0=brut.replace(/^[\s\-•*]+/,'').trim();if(!s0)continue;
@@ -1059,6 +1085,7 @@ const Vie=(()=>{
     if(q){out.push({genre:'fete',titre:maj(q),jour:date?date.slice(5):'',annee:date&&date<jour?+date.slice(0,4):null});continue}}
    const ca=s.match(/^(?:id[ée]es?\s+)?(?:de\s+)?cadeaux?\s+(?:pour\s+|de\s+|d['’])?(.+?)\s*:\s*(.+)$/i);
    if(ca){out.push({genre:'cadeau',titre:maj(ca[2].trim()),pour:maj(ca[1].trim())});continue}
+   const pret=lisPret(s,t,jour,date,prets);if(pret&&!(pret.devise==='D'&&biens.some(b=>mots(b.locataire).some(m=>entier(plat(pret.titre),m))))){out.push(pret);continue}
    /* « Préparer les vacances de février » : un projet, avec ses étapes. « Préparer le dîner » reste une chose à faire */
    const mo=modeleDe(s),pj=/^projet\b/.test(t),lance=/^(preparer|organiser|planifier|lancer) /.test(t)||/^((les|nos|mes) )?(vacances|voyage|week-?end|demenagement|travaux)\b/.test(t)&&!/[:,;]/.test(s.replace(/,?\s*budget.*$/i,''))&&!/\b(appeler|reserver|acheter|payer|demander|voir|prendre|envoyer|relancer|chercher|trouver|verifier|choisir|recu|paye|regle)\b/.test(t);
    if(pj||lance&&mo){const b=t.match(/\bbudget (?:de )?(\d[\d \u00a0\u202f]*(?:[.,]\d+)?)\s*(?:€|euros?)?/),d2=dates2(s,jour);let q=s;for(const x of [d2?d2.trouve:trouve,b&&b[0]])if(x){const i=plat(q).indexOf(x);if(i>=0)q=q.slice(0,i)+' '+q.slice(i+x.length)}
@@ -1160,7 +1187,7 @@ const Tamis=(()=>{
   PH=v=>typeof v==='string'&&bonne(v.slice(0,10))&&/^T\d\d:\d\d-\d{1,3}$/.test(v.slice(10))?v:DEHORS, // l'heure d'une photo et son rang, « 2027-01-10T15:05-01 »
   E=(a,z)=>v=>{const n=v===true?1:typeof v==='string'&&/^\s*-?\d{1,15}([.,]\d+)?\s*$/.test(v)?+v.replace(',','.'):v;return typeof n==='number'&&n>=a&&n<=z?n:DEHORS}, // « 300 » écrit en lettres redevient un nombre
   Z=(a,z)=>{const f=E(a,z);return v=>{const n=f(v);return n!==DEHORS&&Number.isInteger(n)?n:DEHORS}}, // un nombre entier : rien ne revient « tous les 0,5 mois »
-  PARMI=(...l)=>v=>l.includes(+v)?+v:DEHORS,
+  PARMI=(...l)=>v=>l.includes(+v)?+v:DEHORS,PARLE=(...l)=>v=>l.includes(v)?v:DEHORS,
   N=E(-1e12,1e12),Q=E(0,1e9),R=E(-1e15,1e15),P=Z(-400,400),B=v=>v===true||v===1||v===0?v:DEHORS,
   ou=(...f)=>v=>{for(const x of f){const r=passe(x,v);if(r!==DEHORS)return r}return DEHORS},
   IMG=v=>typeof v==='string'&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)?v:DEHORS;
@@ -1173,12 +1200,12 @@ const Tamis=(()=>{
   echeances:{[IL_FAUT]:['date'],type:I,cat:T,montant:N,date:D,note:T,pays:I,km:N,charge:I,...repete,...range},
   taches:{[IL_FAUT]:['titre'],titre:T,date:D,note:T,rang:R,cree:D,fait:D,semaine:D,dernier:D,crit:Z(0,2),qui:T,rep:T,...repete,...range},
   projets:{[IL_FAUT]:['nom'],nom:T,but:T,etat:I,ordre:R,touche:D,cible:N,mis:N,parMois:N,forme:I,domaine:I,icone:I,jour:D,retour:D,budget:N,valises:[{[IL_FAUT]:['t'],t:T,ok:Z(0,1)}],modele:I,contexte:{t:T,src:T,le:S},serie:Z(0,1),sujet:I},
-  papiers:{[IL_FAUT]:['nom'],nom:T,fin:D,ou:T,note:T,fichier:I,type:I,piece:I,pour:I,salle:T,prise:ou(S,PH),mvt:I,jour:D,...range},
+  papiers:{[IL_FAUT]:['nom'],nom:T,fin:D,ou:T,note:T,fichier:I,type:I,piece:I,pour:I,salle:T,prise:ou(S,PH),mvt:I,jour:D,pret:I,...range},
   comptes:{[IL_FAUT]:['nom'],nom:T,solde:N,devise:I,dette:B,projet:I,maj:D,ordre:R},
   releves:{[IL_FAUT]:['total'],total:N},
   mensuel:{[IL_FAUT]:['nom'],nom:T,sens:I,montant:N,devise:I,freq:P,jour:Z(1,31),sujet:I,ordre:R},
   boite:{[IL_FAUT]:['genre'],genre:I,titre:T,pourquoi:T,source:T,rang:R,date:D,mois:M,nb:Z(1,120),fin:D,montant:N,devise:I,cat:T,pays:I,note:T,qui:T,crit:Z(0,2),fait:Z(0,1),but:T,etapes:[ou(v=>typeof v==='string'?T(v):DEHORS,v=>Array.isArray(v)&&typeof v[0]==='string'?[T(v[0]),bonne(v[1]||'')?v[1]:'',v[2]?1:0]:DEHORS)],
-   etat:I,jour:ou(D,A),retour:D,annee:Z(1800,2200),pour:T,valeur:T,sens:I,ou:T,prevenir:Z(0,400),budget:N,modele:I,domaine:I,icone:I,serie:Z(0,1),parmi:Z(1,2),fichier:I,type:I,...repete,...range},
+   etat:I,jour:ou(D,A),retour:D,annee:Z(1800,2200),pour:T,valeur:T,sens:I,ou:T,prevenir:Z(0,400),budget:N,modele:I,domaine:I,icone:I,serie:Z(0,1),parmi:Z(1,2),parMois:N,rendu:Z(0,1),fichier:I,type:I,...repete,...range},
   mots:{[IL_FAUT]:['texte'],cle:I,nom:T,texte:T,le:S,rang:R,lu:S},
   suivis:{[IL_FAUT]:['cle'],cle:I,jusque:D,qui:T,fois:Z(0,1e6)},
   fetes:{[IL_FAUT]:['nom'],nom:T,jour:A,annee:Z(1800,2200),avant:Z(0,400),idees:T,offerts:[{an:Z(1800,2200),quoi:T}],pret:D,vu:D},
@@ -1187,6 +1214,7 @@ const Tamis=(()=>{
   litiges:{[IL_FAUT]:['nom','depuis'],nom:T,bien:I,avec:I,qui:T,depuis:D,but:T,etat:I,fin:D,issue:T,ordre:R,cree:D},
   faits:{[IL_FAUT]:['texte','jour'],litige:I,bien:I,jour:D,genre:I,texte:T,rang:R,avec:I,fichier:I,type:I},
   infos:{[IL_FAUT]:['nom'],nom:T,valeur:T,sujet:I,cree:D},
+  prets:{[IL_FAUT]:['nom'],nom:T,sens:PARLE('du','dois'),montant:N,parMois:N,devise:I,le:D,fin:D,rendus:[{[IL_FAUT]:['le','montant'],le:D,montant:N}],note:T,mensuel:I,cree:D,ordre:R},
   reglages:{taux:E(.01,1e6),debut:M,sujets:[I],depart:D,regles:Z(1900,2200),point:D,copie:D,recus:[I],nom:T,signature:IMG,pastille:B,ia:D,mois:M,quitt:B},
   _:{le:D}
  };
@@ -1563,14 +1591,14 @@ function decoupe(t){return t.split(/\n+|\s*;\s*/).map(x=>x.replace(/^\s*(?:[-•
 const dateLue=s=>Vie.dateDe(s,AUJ);
 /* Un seul lecteur. Vie.lire (calculs.js) nomme ce qu'il reconnaît : une dépense, un loyer, ce qui revient, un papier qui finit, un anniversaire, un projet.
    Le reste, la méthode le classe (classer/methode3.js). Le tunnel et le « + » passent par là tous les deux : une phrase va au même endroit, d'où qu'on l'écrive */
-const FAMILLE={depense:'argent',entree:'argent',loyer:'argent',mensuel:'argent',papier:'papier',fete:'date',cadeau:'idee',idee:'idee',projet:'afaire',info:'info'};
+const FAMILLE={depense:'argent',entree:'argent',loyer:'argent',mensuel:'argent',papier:'papier',fete:'date',cadeau:'idee',idee:'idee',projet:'afaire',info:'info',pret:'argent'};
 const famille=s=>FAMILLE[Vie.lire(s,AUJ,[],[])[0]?.genre]||classe(s),NOMBRE=/(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?=\s*(?:par |\/|$))/;
 const DITE={'a faire':'afaire',idee:'idee',date:'date',argent:'argent',papier:'papier','a retenir':'info'};
 function carte(p){p=p.normalize('NFC');const id=DITE[plat(p.trim().match(/^(à faire|idée|date|argent|papier|à retenir) : /i)?.[1]||'')],s=(id?p.trim().replace(/^[^:]+: /,''):p.trim()).replace(/^[\s\-•*]+/,'').replace(ENTAME,'').replace(/[\s.]+$/,'');if(s.length<2)return null;
  const t=plat(s),g=id||famille(s),d=dateLue(s),q=Vie.sommeDe(s,AUJ),b=!q&&g==='argent'&&s.match(NOMBRE),m=q?q.devise==='€'&&[q.trouve]:b,v=q?q.devise==='€'?q.montant:0:b?+b[1].replace(/[ \u00a0\u202f]/g,'').replace(',','.'):0,an=/(par|chaque|tous les|\/) ?mois\b/.test(t)?12:/(par|chaque|tous les|\/) ?ans?\b/.test(t)?1:0;
  return {t:maj(s),g:g==='a trier'&&d.date>AUJ?'date':g,d:d.date||'',dit:d.date?jourDit(d.date):(t.match(MOISR)||[''])[0].replace(/^a (?=\d)/,'à ').replace('fevrier','février').replace('aout','août').replace('decembre','décembre').replace('debut','début'),v,an,som:m?m[0]:'',mot:d.date?d.trouve:(t.match(MOISR)||[''])[0],ou:tiroir(s),src:''}}
 /* La réponse de son Claude. On lit même une réponse de travers, on n'exécute rien, et les numéros secrets restent dehors */
-const VERS={__proto__:null,'a faire':'afaire',afaire:'afaire',tache:'afaire',todo:'afaire',projet:'afaire',argent:'argent',depense:'argent',mensuel:'argent',abonnement:'argent',papier:'papier',document:'papier',date:'date',fete:'date',anniversaire:'date','rendez-vous':'date',evenement:'date',info:'info',information:'info',idee:'idee'};
+const VERS={__proto__:null,'a faire':'afaire',afaire:'afaire',tache:'afaire',todo:'afaire',projet:'afaire',argent:'argent',depense:'argent',mensuel:'argent',abonnement:'argent',papier:'papier',document:'papier',date:'date',fete:'date',anniversaire:'date','rendez-vous':'date',evenement:'date',info:'info',information:'info',idee:'idee',pret:'argent',credit:'argent'};
 /* Les caractères invisibles servent à cacher des ordres : ils partent les premiers */
 const propre=(s,n=140)=>String(s??'').replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n);
 const luhn=c=>{let s=0;[...c].reverse().forEach((x,i)=>{let n=+x;if(i%2){n*=2;if(n>9)n-=9}s+=n});return s%10===0};
@@ -1587,8 +1615,8 @@ const lisRythme=s=>{s=plat(propre(s,30));return /semaine|hebdo/.test(s)?52:/trim
 const MODELE=/^exemple (?:assurance|cantine)$/i;
 function lisIA(t){const o=lisTab(t);let L=[],dehors=0;
  if(o)L=o.slice(0,60).map(x=>{if(!x||typeof x!=='object')return null;const tx=propre(champ(x,'texte','titre','nom','label'));if(tx.length<2||MODELE.test(tx))return null;if(secret(toutTexte(x))){dehors++;return null}
-  const jour=champ(x,'date','jour','echeance','fin'),d=lisJour(jour),mots=propre(champ(x,'quand'),40)||(d||/^\d/.test(jour)?'':propre(jour,40)),v=lisPrix(champ(x,'montant','prix','somme')),n=maj(tx.replace(/^exemple /i,''));
-  return {t:n,g:VERS[plat(propre(champ(x,'carte','genre','type','categorie')))]||classe(tx),d,dit:d?jourDit(d):mots,v,an:v?lisRythme(champ(x,'rythme','frequence')):0,som:'',mot:'',ou:maj(propre(champ(x,'sujet','tiroir'),24)||tiroir(tx)),src:propre(champ(x,'source','pourquoi'),60),...(typeof x.genre==='string'?{brut:x}:{})}}).filter(Boolean);
+  const jour=champ(x,'date','jour','echeance','fin'),d=lisJour(jour),mots=propre(champ(x,'quand'),40)||(d||/^\d/.test(jour)?'':propre(jour,40)),pm=x.genre==='pret'&&lisPrix(champ(x,'par_mois','parMois')),v=pm||lisPrix(champ(x,'montant','prix','somme')),n0=maj(tx.replace(/^exemple /i,'')),n=x.genre==='pret'&&!pm?/^on |me doi/.test(plat(propre(champ(x,'sens'))))?n0+' te doit':'Tu dois à '+n0:n0;
+  return {t:n,g:VERS[plat(propre(champ(x,'carte','genre','type','categorie')))]||classe(tx),d,dit:d?jourDit(d):mots,v,an:pm?12:v?lisRythme(champ(x,'rythme','frequence')):0,som:'',mot:'',ou:maj(propre(champ(x,'sujet','tiroir'),24)||tiroir(tx)),src:propre(champ(x,'source','pourquoi'),60),...(typeof x.genre==='string'?{brut:x}:{})}}).filter(Boolean);
  /* Pas de tableau : il a répondu avec des phrases. Chaque puce devient une ligne, triée comme les tiennes */
  else L=String(t).split(/\n+/).map(x=>propre(x.replace(/^[\s>#*•\-–|]+|^\s*\d+[.)]\s+/g,'').replace(/\*\*|`/g,''),400)).filter(x=>/\S \S/.test(x)&&x.length<140&&!/[:?]$/.test(x)&&!/^(voici|voila|bien sur|d'accord|parfait|je |si tu|n'hesite|dis-moi|tu |j'ai )/.test(plat(x))).filter(x=>!secret(x)||!++dehors).map(carte).filter(Boolean).slice(0,40);
  const vu=new Set();L=L.filter(c=>{const k=plat(c.t)+c.d+c.v;return !vu.has(k)&&vu.add(k)});
@@ -1725,6 +1753,7 @@ Le projet est au centre : il dit pourquoi, et il rassemble ses étapes. Ce qui f
 - papier : un document et sa date de fin.
 - mensuel : une somme qui revient.
 - avenir : une somme à payer un jour précis.
+- pret : de l'argent prêté, dans un sens ou dans l'autre. Un crédit aussi : il est un pret, pas un mensuel.
 - info : ce qu'on cherche toujours au mauvais moment. Un code de portail, une taille.
 - idee : une envie, sans date. Trois au plus, le reste dans ton carnet.
 
@@ -1737,12 +1766,15 @@ Un seul bloc de code, sans fichier. C'est un tableau JSON, une ligne par chose, 
 {"genre":"papier","titre":"Assurance auto","fin":"2027-06-30"},
 {"genre":"mensuel","titre":"Cantine","montant":62.5,"devise":"€","sens":"depense","freq":1},
 {"genre":"avenir","titre":"Acompte du traiteur","montant":300,"devise":"€","bien":"FR","date":"2027-02-01"},
+{"genre":"pret","titre":"Karim","sens":"on me doit","montant":300,"devise":"€","fin":"2027-03-01"},
+{"genre":"pret","titre":"Crédit voiture","sens":"je dois","par_mois":210,"devise":"€","fin":"2028-06-05"},
 {"genre":"info","titre":"Code du portail","valeur":"12B4"},
 {"genre":"idee","titre":"Apprendre la photo"}
 ]
 Les dates s'écrivent AAAA-MM-JJ. Une date limite que tu ne connais pas ne s'invente pas : l'étape devient « Demander la date limite ». Un anniversaire s'écrit MM-JJ.
 but : pourquoi, puis où j'en suis, en 140 caractères au plus. domaine : maison, famille ou perso.
 jour, retour et budget : seulement si je te les ai donnés. freq : 1 tous les mois, 3 tous les trimestres, 12 tous les ans. sens : depense ou entree.
+pret : montant est ce qui reste à rendre, fin le jour promis ou le dernier versement. sens : « on me doit » ou « je dois ».
 pourquoi : d'où ça vient, ou « proposé ». Je le lirai avant de dire oui.`;
 /* Tout ce qu'une réponse contient, à plat : un numéro secret peut se cacher dans une étape */
 const toutTexte=o=>o&&typeof o==='object'?Object.values(o).map(toutTexte).join(' ; '):String(o??'');
@@ -1781,18 +1813,20 @@ if(typeof module!=='undefined')module.exports=Lire;
    echeances, taches : freq (négatif : en jours, positif : en mois) ; voulu : le jour du mois qu'elles veulent, gardé seulement quand le mois est trop court pour lui (le 31 qui tombe le 28 en février)
    infos/{id}       à retenir : nom, valeur (« Code de la cave », « 4512 »), sujet (voir Lire.TOUS), cree. Ce que le tunnel rangeait dans « À retenir »
    Une tâche ou un papier peut porter sujet : le sujet du tunnel d'où il vient (voiture, famille, logement…)
+   prets/{id}       l'argent prêté, dans les deux sens : nom, sens 'du' (on me doit) ou 'dois', montant, devise, le (le jour du prêt), fin (promis pour), rendus [{le,montant}], note, cree. Un crédit : parMois, et fin est son dernier versement ;
+                    mensuel : sa ligne de chaque mois. Le jour promis est la tâche pret-{id}. Un papier peut porter pret : le papier signé
    reglages/app garde aussi sujets (les sujets épinglés dans la barre, Projets en tête), depart (le jour où le tunnel a rendu ses cartes),
    regles (la dernière année où les règles d'impôt ont été revues), point (dernier point de la semaine), copie (dernière copie), recus (fichiers déjà chargés), nom et signature pour les quittances, pastille */
 const $=i=>document.getElementById(i),$main=$('main'),feuille=$('feuille'),zt=$('toast');
 const {ajoutMois,ajoutDate,douze,p2,attendu,estLoyer,moisDe,rythme,periode,moisP,attenduP,duP}=Calc,{plusJours,ecart,lundi,avance}=Vie;
 const DEPENSES=['Travaux','Syndic','STEG','SONEDE','Internet','Assurance','Impôts','Banque','Voiture','Autre'],DEPENSES_FR=['Courses','Maison','Voiture','Abonnement','Assurance','Impôts','Loisirs','Banque','Autre'],ENTREES=['Autre'];
 const FREQ=[[0,'Une seule fois'],[1,'Tous les mois'],[2,'Tous les 2 mois'],[3,'Tous les 3 mois'],[6,'Tous les 6 mois'],[12,'Tous les ans']],FREQT=[FREQ[0],[-7,'Toutes les semaines'],...FREQ.slice(1)];
-const GENRES={tache:'Tâche',projet:'Projet',papier:'Papier',loyer:'Loyer reçu',depense:'Dépense',entree:'Entrée',avenir:'À payer',mensuel:'Chaque mois',idee:'Idée',fete:'Anniversaire',cadeau:'Idée cadeau',info:'À retenir'};
+const GENRES={tache:'Tâche',projet:'Projet',papier:'Papier',loyer:'Loyer reçu',depense:'Dépense',entree:'Entrée',avenir:'À payer',mensuel:'Chaque mois',idee:'Idée',fete:'Anniversaire',cadeau:'Idée cadeau',info:'À retenir',pret:'Prêt'};
 /* Le nom de chaque collection, pour le dire : une, plusieurs */
-const NOMSC={biens:['bien','biens'],mouvements:['dépense ou entrée','dépenses et entrées'],echeances:['échéance','échéances'],taches:['chose à faire','choses à faire'],projets:['projet','projets'],papiers:['papier','papiers'],comptes:['compte','comptes'],releves:['relevé','relevés'],mensuel:['ligne de chaque mois','lignes de chaque mois'],boite:['carte à valider','cartes à valider'],mots:['commentaire','commentaires'],suivis:['report','reports'],fetes:['anniversaire','anniversaires'],voitures:['voiture','voitures'],compteurs:['compteur','compteurs'],litiges:['litige','litiges'],faits:['fait d’un litige','faits d’un litige'],infos:['chose à retenir','choses à retenir'],reglages:['réglage','réglages'],fichiers:['photo ou PDF','photos et PDF']};
+const NOMSC={biens:['bien','biens'],mouvements:['dépense ou entrée','dépenses et entrées'],echeances:['échéance','échéances'],taches:['chose à faire','choses à faire'],projets:['projet','projets'],papiers:['papier','papiers'],comptes:['compte','comptes'],releves:['relevé','relevés'],mensuel:['ligne de chaque mois','lignes de chaque mois'],boite:['carte à valider','cartes à valider'],mots:['commentaire','commentaires'],suivis:['report','reports'],fetes:['anniversaire','anniversaires'],voitures:['voiture','voitures'],compteurs:['compteur','compteurs'],litiges:['litige','litiges'],faits:['fait d’un litige','faits d’un litige'],infos:['chose à retenir','choses à retenir'],prets:['prêt','prêts'],reglages:['réglage','réglages'],fichiers:['photo ou PDF','photos et PDF']};
 /* Les lignes rangées à qui il manque l'essentiel : elles ne s'affichent pas, et Réglages le dit */
 const abimees=()=>Object.values(S.abimees).reduce((a,b)=>a+b,0);
-const COL={biens:'biens',mouvements:'tous',echeances:'ech',taches:'taches',projets:'projets',papiers:'papiers',comptes:'comptes',releves:'releves',mensuel:'mensuel',boite:'boite',mots:'mots',suivis:'suivis',fetes:'fetes',voitures:'voitures',compteurs:'compteurs',litiges:'litiges',faits:'faits',infos:'infos'};
+const COL={biens:'biens',mouvements:'tous',echeances:'ech',taches:'taches',projets:'projets',papiers:'papiers',comptes:'comptes',releves:'releves',mensuel:'mensuel',boite:'boite',mots:'mots',suivis:'suivis',fetes:'fetes',voitures:'voitures',compteurs:'compteurs',litiges:'litiges',faits:'faits',infos:'infos',prets:'prets'};
 /* Les petites notes gardées sur l'appareil (le journal, les choses du jour, la monnaie affichée) portent le nom de SofAI : le cockpit, à la même adresse, a les siennes */
 const DEMO=!!window.COCKPIT_DEMO,sac=new Map(),lireL=(k,d)=>{if(DEMO)return sac.get(k)??d;try{return localStorage.getItem('sofai-'+k)??d}catch{return d}},garderL=(k,v)=>{if(DEMO)return void sac.set(k,v);try{localStorage.setItem('sofai-'+k,v)}catch{}};
 const S={abimees:{},vue:'accueil',mois:'',devise:lireL('devise','D'),reg:{taux:3.33,debut:''},pret:0,f:{type:'',bien:'',q:''},form:null,projet:'',bien:'',mvts:[],fr:[],frise:'',etape:'',qp:'',auto:'',ouvert:'',litige:'',anaB:'',anaM:'',anaT:''};
@@ -2027,18 +2061,19 @@ const freqDit=f=>(FREQT.find(q=>q[0]===f)?.[1].toLowerCase()||`tous les ${esc(f)
 const frise=(ven,mm)=>`<div class="frise">${Array.from({length:12},(_,i)=>ajoutMois(mc(),i)).map(m=>{const l=ven.filter(v=>v.date.slice(0,7)===m);return `<button type="button" data-act="frise" data-m="${m}" aria-pressed="${m===mm}" aria-label="${maj1(nomMois(m,1))} : ${l.length?pl(l.length,'date','dates'):'rien'}"${l.length?'':' disabled'}><span>${l.slice(0,6).map(v=>SYMB[v.k]).join('')}</span><small>${nomMois(m)[0].toUpperCase()}</small></button>`}).join('')}</div><p class="cles">${SYMB.tache}à faire ${SYMB.du}à payer ${SYMB.papier}date limite${ven.some(v=>v.k==='fete')?` ${SYMB.fete}anniversaire`:''}</p>`;
 
 /* À valider : une carte à la fois, à la couleur de son domaine */
-const deCarte=b=>b.projet&&projetDe(b.projet)?projetDe(b.projet):b.genre==='mensuel'?{...b,domaine:b.domaine||(b.devise==='D'?'tunisie':'perso'),icone:'monnaie'}:b.bien&&b.bien!=='FR'?{domaine:'tunisie',icone:'cle',...b}:b.genre==='fete'||b.genre==='cadeau'?{domaine:'famille',icone:b.genre==='fete'?'gateau':'cadeau'}:b.genre==='info'?{...b,icone:'info'}:b.genre==='tache'&&!b.icone?{...b,icone:icoTache(b)}:b;
+const deCarte=b=>b.projet&&projetDe(b.projet)?projetDe(b.projet):b.genre==='mensuel'?{...b,domaine:b.domaine||(b.devise==='D'?'tunisie':'perso'),icone:'monnaie'}:b.bien&&b.bien!=='FR'?{domaine:'tunisie',icone:'cle',...b}:b.genre==='fete'||b.genre==='cadeau'?{domaine:'famille',icone:b.genre==='fete'?'gateau':'cadeau'}:b.genre==='info'?{...b,icone:'info'}:b.genre==='pret'?{domaine:'perso',icone:'monnaie'}:b.genre==='tache'&&!b.icone?{...b,icone:icoTache(b)}:b;
 const ouCarte=b=>b.projet&&projetDe(b.projet)?projetDe(b.projet).nom:DOMAINES[domDe(deCarte(b))];
 function detail(b){
  if(b.genre==='projet')return `${b.but?`<p>${esc(b.but)}</p>`:''}${b.etapes?.length?`<ul class="et">${b.etapes.map(e=>`<li>${esc(Array.isArray(e)?e[0]:e)}</li>`).join('')}</ul>`:''}`;
  if(b.genre==='fete')return `<p class="fort">${b.jour?maj1(jourFete(b.jour))+(b.annee?` ${+b.annee}`:''):'Date à noter'}</p>`;
  if(b.genre==='cadeau')return `<p class="fort">Pour ${esc(b.pour)}</p>`;
  if(b.genre==='info')return b.valeur?`<p class="fort">${esc(b.valeur)}</p>`:'';
+ if(b.genre==='pret'){const s=suitePret(b);return s?`<p class="fort">${esc(s)}</p>`:''}
  const V=b.genre==='loyer'?poseCarte(b):[];
  const l=[V.length?brut(mil(V.reduce((s,x)=>s+x[1],0)),'D'):b.montant?brut(b.montant,b.devise):'',b.genre==='mensuel'?freqDit(b.freq||1):'',b.bien!==undefined&&b.bien!==''?nomBien(b.bien):'',V.length?nomsP(bienDe(b.bien),V.map(x=>x[0])):'',b.date?quand(b.date):'',b.fin?'jusqu’au '+date(b.fin,1):'',b.projet&&projetDe(b.projet)?projetDe(b.projet).nom:''].filter(Boolean);
  return l.length?`<p class="fort">${esc(maj1(l.join(', ')))}</p>`:'';
 }
-const carte=b=>`<div class="carte d-${domDe(deCarte(b))}" data-carte="${esc(b.id)}"><p class="etiq">${pastille(deCarte(b),'ptite')}${esc(ouCarte(b))}${b.genre==='tache'&&critT(b)||`<span>${GENRES[b.genre]||'Note'}</span>`}</p><h3>${esc(b.titre||b.nom)}</h3>${ditMaj(b)?`<p class="fort">${ditMaj(b)}</p>`:''}${detail(b)}${b.fichier?'<p class="gris petit">Avec la photo.</p>':''}${b.pourquoi?`<p class="gris petit">${esc(b.pourquoi)}</p>`:''}<div class="actions"><button type="button" class="btn" data-act="bnon" data-id="${esc(b.id)}">Non</button><button type="button" class="btn" data-act="bmod" data-id="${esc(b.id)}">Modifier</button><button type="button" class="btn plein" data-act="boui" data-id="${esc(b.id)}">Oui</button></div></div>`;
+const carte=b=>`<div class="carte d-${domDe(deCarte(b))}" data-carte="${esc(b.id)}"><p class="etiq">${pastille(deCarte(b),'ptite')}${esc(ouCarte(b))}${b.genre==='tache'&&critT(b)||`<span>${GENRES[b.genre]||'Note'}</span>`}</p><h3>${esc(nomCarte(b))}</h3>${ditMaj(b)?`<p class="fort">${ditMaj(b)}</p>`:''}${detail(b)}${b.fichier?'<p class="gris petit">Avec la photo.</p>':''}${b.pourquoi?`<p class="gris petit">${esc(b.pourquoi)}</p>`:''}<div class="actions"><button type="button" class="btn" data-act="bnon" data-id="${esc(b.id)}">Non</button><button type="button" class="btn" data-act="bmod" data-id="${esc(b.id)}">Modifier</button><button type="button" class="btn plein" data-act="boui" data-id="${esc(b.id)}">Oui</button></div></div>`;
 const tacheNeuve=o=>({titre:'',date:'',projet:'',bien:'',freq:0,note:'',rang:Date.now()+Math.random(),cree:auj(),fait:'',semaine:'',...o});
 /* Un projet et ses étapes, d'un coup. Une étape est une phrase, ou une phrase et sa date */
 const opsProjet=(p,b)=>[['projets',p,{nom:b.titre,but:b.but||'',etat:b.etat||'cours',ordre:Date.now(),touche:auj(),cible:b.cible||null,mis:b.mis||null,parMois:b.parMois||null,forme:b.forme||'',domaine:b.domaine||'',icone:b.icone||'',...(b.jour?{jour:b.jour}:{}),...(b.retour?{retour:b.retour}:{}),...(b.budget?{budget:b.budget}:{}),...(b.modele?{modele:b.modele}:{}),...(b.valises?.length?{valises:b.valises.map(t=>({t,ok:0}))}:{})}],...(b.etapes||[]).map((e,i)=>{const [t,d,ok]=Array.isArray(e)?e:[e,''];return ['taches',id(),tacheNeuve({titre:t,date:d||'',projet:p,rang:i+1,...(ok?{fait:auj()}:{})})]})];
@@ -2051,6 +2086,7 @@ function opsDe(b,pose){ // une carte acceptée devient des lignes de la base. po
  if(g==='tache')return [['taches',id(),tacheNeuve({titre:b.titre,date:b.date||'',projet:b.projet||'',bien:fr?'':b.bien||'',freq:b.freq||0,...vou,note:b.note||'',...(b.crit===undefined?{}:{crit:b.crit}),...(b.qui?{qui:b.qui}:{})})],b.projet&&toucher(b.projet)];
  if(g==='idee')return [['projets',id(),{nom:b.titre,but:b.but||'',etat:'idee',ordre:Date.now(),touche:auj(),...looks}]];
  if(g==='info')return [['infos',id(),{nom:b.titre,valeur:b.valeur||'',sujet:b.sujet||'',cree:auj()}]];
+ if(g==='pret')return opsCartePret(b);
  if(g==='projet')return opsProjet(id(),b);
  if(g==='fete'){const f=feteDe(b.titre),o=f?avant('fetes',f.id):feteNeuve({nom:b.titre});return [['fetes',f?.id||id(),{...o,...(b.jour?{jour:b.jour}:{}),...(b.annee?{annee:b.annee}:{})}]]}
  if(g==='cadeau'){const f=feteDe(b.pour);return [['fetes',f?.id||id(),avecIdee(f?avant('fetes',f.id):feteNeuve({nom:b.pour}),b.titre)]]}
@@ -2085,6 +2121,7 @@ function vueArgent(){
  const cv=courbe(tot),fr=S.fr.filter(x=>x.date.slice(0,7)===mc()),sfr=fr.reduce((s,x)=>s+(x.type==='entree'?1:-1)*x.montant,0),obj=S.projets.filter(p=>p.cible>0&&p.etat!=='fini');
  $('v-argent').innerHTML=`<div class="bande ${cv?'':'fin'}"><div class="haut"><span class="jour">Tout ce que tu as</span></div><h1>${c.length?eur(tot):'Tes comptes'}</h1>${cv||`<p class="sous">${c.length?'La courbe commence au prochain relevé.':'Deux minutes pour les noter, et tu as ton total.'}</p>`}</div><div class="corps"><div class="deuxcol">
  <div class="bloc"><div class="titre2"><h2>Comptes</h2><button type="button" class="lien" data-act="compte">Ajouter</button></div>${c.length?`${pli('comptes',c.length,'les '+c.length+' comptes',`<ul class="liste">${c.map(x=>`<li><button type="button" class="corpsl" data-act="compte" data-id="${esc(x.id)}"><b>${esc(x.nom)}</b><span class="m">${x.dette?'−':''}${brut(x.solde,x.devise)}</span><small>${x.projet&&projetDe(x.projet)?'Pour '+esc(projetDe(x.projet).nom)+', ':''}${x.maj?'mis à jour '+quand(x.maj):''}</small></button></li>`).join('')}</ul>`)}<button type="button" class="btn large" data-act="soldes">Mettre à jour les soldes</button>${vieux&&ecart(vieux,auj())>31?'<p class="gris petit" style="margin-top:8px">Le plus ancien a plus d’un mois.</p>':''}`:'<p class="gris">Courant, livret, Tunisie, crédit : un nom et un solde suffisent.</p>'}${val?`<p class="gris petit" style="margin-top:10px">Tes biens en Tunisie, à ta part : ${arg(val)}, en plus du total.</p>`:''}</div>
+ ${blocPrets()}
  <div class="bloc"><div class="titre2"><h2>France, chaque mois</h2><button type="button" class="lien" data-act="mensuel">Ajouter</button></div>${S.mensuel.length?`${me.r?`<p class="gros moyen${me.reste<0?' rose':''}">${eur(me.reste)}</p><p class="gris">pour vivre et mettre de côté</p><div class="part" aria-hidden="true">${me.reste>0?`<i class="toi" style="flex:${me.reste/me.r} 1 0">${me.reste/me.r>.2?pc(me.reste/me.r):''}</i>`:''}<i class="dep" style="flex:${Math.min(1,me.c/me.r)} 1 0">${me.c/me.r>.2?pc(me.c/me.r)+' déjà pris':''}</i></div>`:`<p class="gros moyen">${eur(me.c)}</p><p class="gris">qui partent chaque mois, soit ${eur(me.c*12)} par an</p>`}${pli('mensuel',S.mensuel.length,'les '+S.mensuel.length+' lignes',`<ul class="liste">${[...S.mensuel].sort((a,b)=>(a.sens==='entree'?0:1)-(b.sens==='entree'?0:1)||enE(b.montant,b.devise)/(b.freq||1)-enE(a.montant,a.devise)/(a.freq||1)).map(x=>`<li><button type="button" class="corpsl" data-act="mensuel" data-id="${esc(x.id)}"><b>${esc(x.nom)}</b><span class="m ${x.sens==='entree'?'plus1':''}">${x.sens==='entree'?'+':''}${brut(x.montant,x.devise)}</span><small>${maj1(freqDit(x.freq||1))}${x.sens!=='entree'?`, ${eur(enE(x.montant,x.devise)*12/(x.freq||1))} par an`:''}</small></button></li>`).join('')}</ul>`)}`:'<p class="gris">Salaire, loyer, crédit, abonnements : note ce qui revient, et tu vois ce qu’il te reste vraiment.</p>'}
  ${fr.length?`<p class="legendeh" style="margin-top:14px">Noté en ${nomMois(mc())} : ${brut(sfr,'€')}</p><ul class="liste">${fr.slice(-4).reverse().map(x=>`<li><button type="button" class="corpsl" data-act="mvt" data-id="${esc(x.id)}"><b>${esc(titre(x))}</b><span class="m ${x.type==='entree'?'plus1':'moins1'}">${x.type==='entree'?'+':'−'}${brut(x.montant,'€')}</span><small>${date(x.date,0)}, ${esc(x.cat)}</small></button></li>`).join('')}</ul>`:''}</div></div>
  ${obj.length?`<div class="bloc"><h2>Ce que tu construis</h2>${obj.map(p=>{const o=objectifDe(p);return `<button type="button" class="barre1" data-act="projet" data-id="${esc(p.id)}"><span><b>${esc(p.nom)}</b><em>${pc(o.p)}</em></span><i class="j"><i style="width:${o.p*100}%"></i></i><small>${eur(o.mis)} sur ${eur(p.cible)}${o.quand&&o.mois?', prêt en '+nomMois(o.quand,1):''}</small></button>`}).join('')}</div>`:''}
@@ -2490,6 +2527,100 @@ Object.assign(ACTB,{
  recolte:t=>{const b=bienDe(t.dataset.id),r=recoltesDe(b).find(x=>x.an===+t.dataset.an);if(r)ouvrir({genre:'recolte',bien:b.id,an:r.an,v:{an:String(r.an),l:aQ(r.l)?nf2.format(r.l):'',kg:aQ(r.kg)?nf2.format(r.kg):'',note:r.note||''}})},
  recefface:()=>{const f=S.form,o=avant('biens',f.bien);o.recoltes=(o.recoltes||[]).filter(r=>r.an!==f.an);if(!o.recoltes.length)delete o.recoltes;fermer();ecrire([['biens',f.bien,o]],`Récolte ${f.an} effacée.`)},
  toutrec:()=>{S.toutrec=!S.toutrec;rendu()}
+});
+/* ---------- Les prêts, dans les deux sens ----------
+   prets/{id} : ce qu'on te doit (sens 'du'), ce que tu dois (sens 'dois'). Un crédit est un prêt avec une somme par mois : il descend tout seul, mois après mois.
+   Rien de tout ça n'entre dans « Tout ce que tu as ». Les euros et les dinars ne se mélangent pas : deux monnaies, deux lignes.
+   Ce qu'un locataire te doit (une taxe payée pour lui) est déjà noté sur son bien : on le montre ici, on ne le note pas deux fois */
+const estCredit=p=>+p.parMois>0,rendusDe=p=>p.rendus||[],rienDu=v=>v<.005;
+/* Un crédit. Le premier mois compté : celui du premier versement, sinon le mois d'après celui où on l'a noté, puisqu'on ne sait pas si ce mois-ci est déjà parti.
+   n : combien de versements en tout ; vus : combien sont passés ; reste : ce qui reste à verser, ce qu'on a remboursé en avance enlevé */
+function etatCredit(p,j){
+ const m=+p.parMois,jourP=p.le?+p.le.slice(8):1,a=p.le?p.le.slice(0,7):ajoutMois((p.cree||j).slice(0,7),1),num=x=>+x.slice(0,4)*12+ +x.slice(5,7),ici=j.slice(0,7),der=finMois(ici),n=p.fin?Math.max(0,num(p.fin)-num(a)+1):Math.ceil((p.montant||0)/m-1e-6),total=p.fin?n*m:p.montant||0;
+ const vus=Math.max(0,Math.min(n,num(ici)-num(a)+(+j.slice(8)>=Math.min(jourP,der)?1:0))),avant1=rendusDe(p).reduce((s,r)=>s+r.montant,0),reste=mil(Math.max(0,total-vus*m-avant1)),mois=rienDu(reste)?0:Math.max(1,Math.ceil(reste/m-1e-6));
+ return {total,n,vus,reste,mois,rendu:mil(total-reste),fini:rienDu(reste),sur:!!p.le&&!avant1,bout:mois&&mois<1200?ajoutMois(a,vus+mois-1):''}} // une somme par mois minuscule : pas de date dans mille ans
+function etatPret(p,j=auj()){if(estCredit(p))return etatCredit(p,j);const total=p.montant||0,rendu=mil(rendusDe(p).reduce((s,r)=>s+r.montant,0)),reste=mil(Math.max(0,total-rendu));return {total,rendu:Math.min(rendu,total),reste,fini:rienDu(reste)}}
+const pretDe=i=>S.prets.find(p=>p.id===i),chargesDues=()=>S.tous.filter(m=>m.type==='depense'&&m.charge==='loc'&&!m.rendu&&bienDe(m.bien)),ouverts=s=>S.prets.filter(p=>(p.sens==='dois')===(s==='dois')&&!etatPret(p).fini);
+const sommes=L=>['€','D'].map(d=>[d,L.filter(x=>x[1]===d).reduce((s,x)=>s+x[0],0)]).filter(x=>x[1]>0).map(([d,v])=>brut(mil(v),d)),totauxPrets=()=>({du:sommes([...ouverts('du').map(p=>[etatPret(p).reste,p.devise]),...chargesDues().map(m=>[m.montant,'D'])]),dois:sommes(ouverts('dois').map(p=>[etatPret(p).reste,p.devise]))});
+/* « Karim te doit 300 € », « Tu dois 200 € à Tonton Hugo » */
+const aQui=s=>/^(Mon|Ma|Mes|Notre|Nos|Le|La|Les) |^L[’']/.test(s)?s[0].toLowerCase()+s.slice(1):s,ditDu=(nom,sens,v)=>sens==='dois'?`Tu dois ${v} à ${aQui(nom)}`.replace(/ à le /,' au ').replace(/ à les /,' aux '):`${nom} te doit ${v}`;
+const procheD=d=>date(d,Math.abs(ecart(auj(),d))<300?0:1),promis=p=>!p.fin?'Sans date':p.fin<auj()?`C’était pour le ${procheD(p.fin)}`:`Promis pour le ${procheD(p.fin)}`;
+const sousPret=p=>{const e=etatPret(p);return estCredit(p)?`Encore ${pl(e.mois,'mois','mois')}`:p.fin||!e.rendu?promis(p):`${brut(e.rendu,p.devise)} rendus sur ${brut(e.total,p.devise)}`};
+const lignePret=p=>{const e=etatPret(p);return `<li><button type="button" class="corpsl" data-act="pret" data-id="${esc(p.id)}"><b>${esc(p.nom)}</b><span class="m ${p.sens==='dois'||e.fini?'':'plus1'}">${e.fini?'Fini':(p.sens==='dois'?'':'+')+brut(e.reste,p.devise)}</span><small>${e.fini?`${brut(e.total,p.devise)}, tout est rendu`:sousPret(p)}</small></button></li>`};
+const ligneCharge=m=>{const b=bienDe(m.bien);return `<li><button type="button" class="corpsl" data-act="bien" data-id="${esc(b.id)}"><b>${b.locataire?esc(b.locataire):`Le locataire, ${esc(b.nom)}`}</b><span class="m plus1">+${brut(m.montant,'D')}</span><small>${esc(titre(m))}, à sa charge</small></button></li>`};
+function blocPrets(){
+ const T=totauxPrets(),D=ouverts('du').sort((a,b)=>(a.fin||'9')<(b.fin||'9')?-1:1),C=chargesDues(),O=ouverts('dois').sort((a,b)=>etatPret(b).reste-etatPret(a).reste),F=S.prets.filter(p=>etatPret(p).fini),L=[...D.map(lignePret),...C.map(ligneCharge),...O.map(lignePret)],col=(t,l)=>l.length?`<div><span>${t}</span>${l.map(x=>`<p class="gros moyen">${x}</p>`).join('')}</div>`:'';
+ return `<div class="bloc" data-s="prets"><div class="titre2"><h2>Prêts</h2><button type="button" class="lien" data-act="npret">Ajouter</button></div>${L.length?`<div class="deuxs">${col('On te doit',T.du)}${col('Tu dois',T.dois)}</div>${pli('prets',L.length,'les '+L.length+' lignes',`<ul class="liste">${L.join('')}</ul>`)}`:`<p class="gris">${F.length?'Tout est rendu, des deux côtés.':'Prêté, emprunté, un crédit : note-le, et tu sais où tu en es.'}</p>`}${F.length?`<button type="button" class="lien" data-act="pretsfinis">${S.finis?'Cacher ce qui est rendu':`Voir ${pl(F.length,'prêt fini','prêts finis')}`}</button>${S.finis?`<ul class="liste">${F.map(lignePret).join('')}</ul>`:''}`:''}${L.length?'<p class="gris petit" style="margin-top:9px">Ce n’est pas compté dans ton total.</p>':''}</div>`}
+/* La feuille d'un prêt : ce qui est rendu, ce qui reste */
+const jaugeP=x=>`<div class="jauge jpret" aria-hidden="true"><i style="width:${Math.round(Math.max(0,Math.min(1,x))*100)}%"></i></div>`;
+function saisiePret(f){
+ const p=pretDe(f.id);if(!p)return perdu();const e=etatPret(p),c=estCredit(p),du=p.sens!=='dois',d=v=>brut(v,p.devise),cle=`data-id="${esc(p.id)}"`,li=(a,b,s,act='',k='')=>`<li>${act?`<button type="button" class="corpsl" ${act}>`:'<div class="corpsl">'}<b>${a}</b>${b?`<span class="m ${k}">${b}</span>`:''}${s?`<small>${s}</small>`:''}${act?'</button>':'</div>'}</li>`,lig=S.mensuel.find(x=>x.id===p.mensuel),pap=S.papiers.filter(x=>x.pret===p.id);
+ const R=rendusDe(p).map((r,i)=>[r,i]).sort((a,b)=>a[0].le<b[0].le?1:-1).map(([r,i])=>li(c?'En avance':'Rendu',(du?'+':'')+d(r.montant),'le '+date(r.le),`data-act="prendu" ${cle} data-i="${i}"`,du?'plus1':''));
+ const haut=c?`<p class="gros moyen" style="margin-top:10px">${e.fini?'Fini':`Encore ${pl(e.mois,'mois','mois')}`}</p><p class="gris" style="margin-top:6px">${e.fini?`${d(e.total)} versés`:`${d(e.reste)} à verser${e.bout?`, jusqu’en ${nomMois(e.bout,1)}`:''}`}</p>${jaugeP(e.total?e.rendu/e.total:0)}<p class="gris">${e.sur?`${pl(e.vus,'mois payé','mois payés')} sur ${e.n}`:`${d(e.rendu)} versés sur ${d(e.total)}`}</p>`
+  :`${jaugeP(e.total?e.rendu/e.total:0)}<p class="gris">${e.fini?'Tout est rendu':e.rendu?`${d(e.rendu)} rendus sur ${d(e.total)}`:'Rien n’est encore rendu'}</p>`;
+ return `<form id="f" novalidate>${tetef(c||e.fini?esc(p.nom):esc(ditDu(p.nom,p.sens,d(e.reste))))}${haut}
+ <ul class="liste" style="margin:14px 0 4px">${c?li('Chaque mois',d(p.parMois),lig?'Déjà dans « France, chaque mois », jamais compté deux fois':'',lig?`data-act="mensuel" data-id="${esc(lig.id)}"`:''):''}${R.join('')}${c?'':li(du?'Prêté':'Emprunté',d(e.total),p.le?'le '+date(p.le):'')}${p.fin&&!c&&!e.fini?li('Promis pour',procheD(p.fin),p.fin<auj()?'C’est passé':''):''}${pap.map(x=>li(esc(x.nom),'','Papier',`data-act="papier" data-id="${esc(x.id)}"`)).join('')}</ul>${p.note?`<p class="gris" style="margin-top:8px">${joli(p.note)}</p>`:''}
+ ${e.fini?'':`<div class="actions colonne"><button type="button" class="btn plein" data-act="nrendu" ${cle}>${c?'J’ai remboursé en avance':du?'On m’a rendu de l’argent':'J’ai rendu de l’argent'}</button>${c?'':`<button type="button" class="btn" data-act="motpret" ${cle}>Lui écrire un mot</button>`}</div>`}
+ <div class="liensT">${e.fini&&lig?`<button type="button" class="lien" data-act="pretligne" ${cle}>L’enlever de « chaque mois »</button>`:`<button type="button" class="lien" data-act="papierpret" ${cle}>Ranger un papier</button>`}<button type="button" class="lien" data-act="mpret" ${cle}>Modifier</button></div>${erreurP}</form>`}
+/* Noter un prêt, ou le corriger. f.id : lequel. f.boite : la carte dont il vient */
+const SENSP=[['du','On me doit'],['dois','Je dois'],['credit','Un crédit']];
+function saisieNPret(f){
+ const v=f.v,c=v.sens==='credit',L=S.mensuel.filter(x=>x.sens!=='entree');
+ return `<form id="f" novalidate>${tetef(f.id?'Modifier':'Un prêt')}<fieldset><legend>Dans quel sens</legend>${puces('sens',SENSP,v.sens)}</fieldset>
+ ${champT('pnom','nom',v.nom,c?'Son nom':v.sens==='dois'?'À qui':'Qui',`placeholder="${c?'Crédit voiture':'Karim'}"`)}
+ <div class="cote">${champT('pmontant',c?'parMois':'montant',c?v.parMois:v.montant,c?'Chaque mois':'Combien','inputmode="decimal"')}<label class="champ"><span>Monnaie</span><select id="pdevise" name="devise">${opt([['€','Euros'],['D','Dinars']],v.devise)}</select></label></div>
+ <div class="cote"><label class="champ"><span>${c?'Premier versement':'Depuis le'}</span><input id="ple" name="le" type="date" value="${esc(v.le)}"></label><label class="champ"><span>${c?'Dernier versement':'Promis pour le'}</span><input id="pfin" name="fin" type="date" value="${esc(v.fin)}"></label></div>
+ ${c?`<label class="champ"><span>Dans « France, chaque mois »</span><select id="pligne" name="ligne">${opt([['plus','L’ajouter'],...L.map(x=>[x.id,`C’est « ${x.nom} »`]),['','Ne pas l’ajouter']],v.ligne)}</select><em>Une seule ligne, jamais comptée deux fois.</em></label>`:''}
+ ${champT('pnote','note',v.note,'Note','placeholder="facultatif"')}${erreurP}<div class="actions">${f.id?'<button type="button" class="btn" data-act="pretefface">Supprimer</button>':''}<button class="btn plein">Enregistrer</button></div></form>`}
+/* Ce qu'on vient de rendre. f.i : celui qu'on corrige */
+function saisieRendu(f){const p=pretDe(f.id);if(!p)return perdu();const e=etatPret(p),c=estCredit(p),du=p.sens!=='dois';
+ return `<form id="f" novalidate>${tetef(c?'Remboursé en avance':du?`${esc(p.nom)} m’a rendu`:`Rendu à ${esc(aQui(p.nom))}`)}<p class="gris">${f.i===undefined?`Il reste ${brut(e.reste,p.devise)}.`:''}</p><div class="cote">${champM('rmontant','montant',f.v.montant,'Combien',esc(p.devise))}<label class="champ"><span>Le</span><input id="rle" name="le" type="date" max="${auj()}" value="${esc(f.v.le)}"></label></div>${erreurP}<div class="actions">${f.i===undefined?'':'<button type="button" class="btn" data-act="renduefface">Effacer</button>'}<button class="btn plein">Enregistrer</button></div></form>`}
+/* Le jour promis est une chose à faire, comme la fin d'un papier : elle arrive sur l'accueil et dans « Tout ce qui vient ». Rendu en entier, elle s'en va. Même jour, même somme : on n'y touche pas */
+function rappelPret(i,p){
+ const c='pret-'+i,t=S.taches.find(x=>x.id===c),e=p&&etatPret(p),a=avant('prets',i);if(!p||estCredit(p)||!p.fin||e.fini)return t?['taches',c,null]:null;
+ const v=brut(e.reste,p.devise),ti=p.sens==='dois'?`Rendre ${v} à ${aQui(p.nom)}`:`${p.nom} doit te rendre ${v}`,meme=a&&a.fin===p.fin;if(t&&meme)return t.titre===ti?null:['taches',c,{...avant('taches',c),titre:ti}];
+ return ['taches',c,tacheNeuve({titre:ti,date:p.fin>auj()?p.fin:auj()})]}
+const opsPret=(i,p)=>[['prets',i,p],rappelPret(i,p)];
+const pretNeuf=o=>({nom:'',sens:'du',montant:null,devise:'€',le:'',fin:'',note:'',rendus:[],cree:auj(),ordre:Date.now(),...o});
+/* La ligne de chaque mois d'un crédit : la sienne, à la même somme. ligne : 'plus' pour en créer une, '' pour aucune */
+function ligneCredit(p,ligne){
+ const i=ligne==='plus'?id():ligne,x=i&&ligne!=='plus'?avant('mensuel',i):null;if(!ligne||ligne!=='plus'&&!x){delete p.mensuel;return null}
+ p.mensuel=i;return x&&x.montant===p.parMois&&(x.devise||'€')===p.devise&&(x.freq||1)===1?null:['mensuel',i,{...(x||{nom:p.nom,sens:'depense',jour:p.le?+p.le.slice(8):null}),montant:p.parMois,devise:p.devise,freq:1}]}
+const memeLigne=nom=>S.mensuel.find(x=>x.sens!=='entree'&&memeNom(x.nom,nom))?.id||'plus';
+/* Une carte « prêt » : ce qu'elle dit avant le oui, et ce qu'elle écrit */
+const ditPret=b=>{const v=b.montant?brut(b.montant,b.devise):'';return b.rendu?b.sens==='dois'?`Tu as rendu ${v} à ${aQui(b.titre)}`:`${b.titre} t’a rendu ${v}`:b.parMois?b.titre:ditDu(b.titre,b.sens,v)},nomCarte=b=>b.genre==='pret'?ditPret(b):b.titre||b.nom;
+const suitePret=b=>{if(b.rendu){const p=pretDuNom(b),r=p&&mil(Math.max(0,etatPret(p).reste-b.montant));return p?rienDu(r)?'Tout est rendu':`Il reste ${brut(r,p.devise)}`:''}return b.parMois?[`${brut(b.parMois,b.devise)} par mois`,b.fin?`jusqu’en ${nomMois(b.fin.slice(0,7),1)}`:''].filter(Boolean).join(', '):promis(b)};
+const pretDuNom=b=>ouverts(b.sens).find(p=>!estCredit(p)&&memeNom(p.nom,b.titre)&&p.devise===b.devise);
+function opsCartePret(b){
+ const i=id(),pap=(k,nom)=>b.fichier&&['papiers',id(),{nom,fin:'',ou:'',bien:'',note:'',pret:k,fichier:b.fichier,type:b.type||''}];
+ if(b.rendu){const x=pretDuNom(b);if(!x)return [['mouvements',i,{type:b.sens==='dois'?'depense':'entree',cat:'Autre',bien:'',...(b.devise==='€'?{pays:'FR'}:{}),montant:b.montant,date:b.date||auj(),note:ditPret(b)}]];const p=avant('prets',x.id);p.rendus=[...rendusDe(p),{le:b.date||auj(),montant:b.montant}];return [...opsPret(x.id,p),pap(x.id,`Reçu, ${b.titre}`)]}
+ const p=pretNeuf({nom:b.titre,sens:b.sens,montant:b.montant||null,devise:b.devise,le:b.date||'',fin:b.fin||'',note:b.note||'',...(b.parMois?{parMois:b.parMois}:{})}),l=b.parMois?ligneCredit(p,memeLigne(b.titre)):null;
+ return [...opsPret(i,p),l,pap(i,`Papier signé, ${b.titre}`)]}
+const versPret=(x,p={})=>{const q=v=>v?nf2.format(v):'',c=x.parMois>0;return {genre:'npret',...p,v:{sens:c?'credit':x.sens||'du',nom:x.nom||'',montant:q(x.montant),parMois:q(x.parMois),devise:x.devise||'€',le:x.le||'',fin:x.fin||'',note:x.note||'',ligne:p.id?x.mensuel||'':x.nom?memeLigne(x.nom):'plus'}}};
+Object.assign(DESSINB,{pret:saisiePret,npret:saisieNPret,rendu:saisieRendu});
+Object.assign(VALIDE,{
+ pret:()=>{},
+ npret:f=>{
+  const v=f.v,c=v.sens==='credit',nom=(v.nom||'').trim(),n=nombre(c?v.parMois:v.montant),o=f.id?avant('prets',f.id):{};if(!o)return fermer();
+  if(!nom)return erreur(c?'Donne-lui un nom.':'Écris son prénom.','pnom');if(!(n>0&&n<1e9))return erreur('Écris la somme en chiffres.','pmontant');for(const k of ['le','fin'])if(v[k]&&!bonneDate(v[k]))return erreur('Cette date n’existe pas.','p'+k);
+  if(c&&!v.fin&&!(o.montant>0))return erreur('Il manque le dernier versement. Il est sur le papier de la banque.','pfin');if(c&&v.le&&v.fin&&v.fin<v.le)return erreur('Le dernier versement vient après le premier.','pfin');if(!c&&v.le>auj())return erreur('Ce jour n’est pas encore là.','ple');
+  const p=pretNeuf({...o,nom,sens:v.sens==='du'?'du':'dois',devise:v.devise==='D'?'D':'€',le:v.le||'',fin:v.fin||'',note:(v.note||'').trim()}),i=f.id||id();if(c){p.parMois=n;if(v.fin)p.montant=null}else{p.montant=n;delete p.parMois;delete p.mensuel}
+  const l=c?ligneCredit(p,v.ligne):null,ops=[...opsPret(i,p),l];ops.push(...finCarte(f,ops,{nom:`Papier signé, ${nom}`,pret:i}));fermer();ecrire(ops,c?`${nom} : ${brut(n,p.devise)} par mois, noté.`:`${ditDu(nom,p.sens,brut(etatPret(p).reste,p.devise))} : noté.`)},
+ rendu:f=>{
+  const p=avant('prets',f.id),n=nombre(f.v.montant),le=f.v.le;if(!p)return fermer();if(!(n>0))return erreur('Écris la somme en chiffres.','rmontant');if(!bonneDate(le)||le>auj())return erreur('Choisis le jour, aujourd’hui au plus tard.','rle');
+  const R=rendusDe(p).slice();if(f.i!==undefined)R.splice(f.i,1);const reste=etatPret({...p,rendus:R}).reste;if(n>reste+.005&&alerte(f,'trop'+n,`Il ne reste que ${brut(reste,p.devise)} à rendre. Tu confirmes ${brut(n,p.devise)} ?`))return;
+  p.rendus=[...R,{le,montant:n}].sort((a,b)=>a.le<b.le?-1:1);const e=etatPret(p),ops=opsPret(f.id,p);ops.push(...finCarte(f,ops,{nom:`Reçu, ${p.nom}`,pret:f.id}));fermer();ecrire(ops,e.fini?`${p.nom} : tout est rendu.`:`${p.nom} : il reste ${brut(e.reste,p.devise)}.`)}
+});
+const motPret=p=>{const e=etatPret(p),v=brut(e.reste,p.devise),q=p.fin?` On avait dit le ${procheD(p.fin)}.`:'';return p.sens==='dois'?`Bonjour ${p.nom},\nJe n’oublie pas les ${v} que je te dois.${p.fin?p.fin<auj()?' J’ai du retard, pardon.':` Je te les rends le ${procheD(p.fin)}, comme prévu.`:' Dis-moi quand ça t’arrange.'}\nMerci !`:`Bonjour ${p.nom},\nTu te souviens de l’argent que je t’ai prêté${p.le?` le ${date(p.le)}`:''} ? ${e.rendu?`Il reste ${v}.`:`C’était ${v}.`}${q}\nDis-moi ce qui t’arrange. Merci !`};
+Object.assign(ACTB,{
+ pret:t=>{if(pretDe(t.dataset.id))ouvrir({genre:'pret',id:t.dataset.id})},pretsfinis:()=>{S.finis=!S.finis;rendu()},
+ npret:()=>ouvrir(versPret({le:auj()})),mpret:t=>{const p=pretDe(t.dataset.id);ouvrir(versPret(p,{id:p.id}))},
+ nrendu:t=>ouvrir({genre:'rendu',id:t.dataset.id,v:{montant:'',le:auj()}}),prendu:t=>{const r=rendusDe(pretDe(t.dataset.id))[+t.dataset.i];if(r)ouvrir({genre:'rendu',id:t.dataset.id,i:+t.dataset.i,v:{montant:nf2.format(r.montant),le:r.le}})},
+ renduefface:()=>{const f=S.form,p=avant('prets',f.id);p.rendus=rendusDe(p).filter((_,i)=>i!==f.i);fermer();ecrire(opsPret(f.id,p),'Effacé.')},
+ pretefface:()=>{const f=S.form,p=avant('prets',f.id);if(!f.oui){releve();f.oui=1;dessineForm();return erreur(`Il disparaît${p.mensuel?'. Sa ligne de chaque mois reste':rendusDe(p).length?', avec ce qui a été rendu':''}. Touche encore une fois pour confirmer.`)}const ops=[['prets',f.id,null],rappelPret(f.id,null),...S.papiers.filter(x=>x.pret===f.id).map(x=>{const o=avant('papiers',x.id);delete o.pret;return ['papiers',x.id,o]})];fermer();ecrire(ops,`${p.nom} : supprimé.`)},
+ pretligne:t=>{const p=avant('prets',t.dataset.id),m=p.mensuel;delete p.mensuel;fermer();ecrire([['prets',t.dataset.id,p],['mensuel',m,null]],`${p.nom} n’est plus dans « France, chaque mois ».`)},
+ motpret:t=>{const p=pretDe(t.dataset.id);ouvrir({genre:'message',titre:p.nom,v:{texte:motPret(p)}})},
+ papierpret:t=>{const p=pretDe(t.dataset.id);ouvrir(fiche('papiers',null,{v:{nom:`${estCredit(p)?'Contrat':'Papier signé'}, ${p.nom}`,prevenir:0,pret:p.id}}))}
 });
 /* ---------- Taxes, papiers, quittances, dossier de l'année ----------
    Rien ne se coche deux fois : une taxe est réglée quand son paiement est noté ou sa preuve rangée, un papier est là quand il est rangé.
@@ -2991,7 +3122,7 @@ const phraseDe=s=>' '+Vie.plat(s||'').replace(/[^a-z0-9]+/g,' ').trim()+' ';
 /* Le bien dont parle une phrase : par son nom, ou par le petit nom qu'il portait au départ */
 const surnom=b=>/^[a-z]{3,8}\d?$/.test(b.id)?b.id.replace(/(\d)$/,' $1'):'',bienCite=s=>{const t=phraseDe(s);return S.biens.filter(b=>t.includes(phraseDe(b.nom))||surnom(b)&&(t.includes(` ${surnom(b)} `)||t.includes(` ${b.id} `))).sort((x,y)=>y.nom.length-x.nom.length)[0]};
 function remplirDe(t){ // ce que la tâche demande, ou rien
- if(!t||t.fait)return null;const r=Vie.remplir(t.titre);if(!r)return null;const b=bienDe(t.bien)||bienCite(t.titre),simple=()=>({f:'reponse',choix:r.choix,l:r.l||[]});let q=r;
+ if(!t||t.fait)return null;const pr1=/^pret-/.test(t.id)&&pretDe(t.id.slice(5));if(pr1)return {f:'pret',p:pr1,nom:'Ouvrir le prêt',court:'Ouvrir'};const r=Vie.remplir(t.titre);if(!r)return null;const b=bienDe(t.bien)||bienCite(t.titre),simple=()=>({f:'reponse',choix:r.choix,l:r.l||[]});let q=r;
  if(r.f==='piece'){const p=b&&piecesDe(b).filter(x=>x.piece===r.p&&!x.non).sort((x,y)=>x.ok-y.ok)[0];q=p?{f:'piece',b,p}:r.p==='ass'?{f:'papier',papier:'Assurance habitation'}:simple()}
  else if(r.f==='bail')q=b?{f:'bail',b}:simple();else if(r.f==='somme')q=projetDe(t.projet)?r:simple();
  q.nom=q.f==='reponse'?(q.choix?'Noter mon choix':'Noter la réponse'):'Le faire maintenant';q.court=q.f==='reponse'?(q.choix?'Choisir':'Répondre'):'Le faire';return q;
@@ -3042,6 +3173,7 @@ const DESSINF={autofaire:saisieAutoFaire,factures:saisieFactures,somme:saisieSom
 const ACTF={
  faire:t=>{const x=S.taches.find(q=>q.id===t.dataset.id),r=remplirDe(x);if(!r)return ACT.ouvre({dataset:{cle:'t:'+t.dataset.id}});if(S.form?.genre==='tuile')sauveMot(S.form);
   const met=o=>{Object.assign(S.form,{tache:x.id,...o});dessineForm()};
+  if(r.f==='pret')return ACT.pret({dataset:{id:r.p.id}});
   if(r.f==='auto'){const q=autoCitee(x,r.pays),v=S.voitures.find(o=>o.id===q);return ouvrir({genre:'autofaire',tache:x.id,o:r.o,v:{qui:q,nom:'',pays:r.pays||(domDe(projetDe(x.projet)||{})==='tunisie'?'TN':'FR'),date:v?.[r.o]||'',assureur:v?.assureur||''}})}
   if(r.f==='piece'){ACT.piece({dataset:{id:r.b.id,p:r.p.piece,y:r.p.pour}});return S.form&&met({})}
   if(r.f==='papier')return ouvrir(fiche('papiers',null,{tache:x.id,v:{nom:r.papier,prevenir:60,bien:x.bien||''}}));
@@ -3246,6 +3378,9 @@ function repondre(q){
    if(est(/ (km|kilometrage|kilometres?|compteur) /))return R1(esc(v.nom),v.km?`${esp(nf.format(v.km))}\u00a0km`:'Pas encore noté',v.kmLe?`Notés ${quand(v.kmLe)}.`:'',['pageauto',v.id,'Voir la voiture']);
    if(est(/ (panne|assistance|depannage) /))return R1('En cas de panne',v.assistance?`<a href="tel:${numero(v.assistance)}">${esc(v.assistance)}</a>`:'Pas encore noté',v.assureur?`Assureur : ${esc(v.assureur)}.`:'',['pageauto',v.id,'Voir la voiture']);
    if(est(/ (coute|depense|depenses|cout|prix|paye|combien) /)){const an=dit?a:+j.slice(0,4),L=l.map(x=>[x,depAuto(x).filter(y=>+y.date.slice(0,4)===an).reduce((s,y)=>s+y.montant,0)]);return R1(l.length>1?`Tes voitures en ${an}`:`${esc(v.nom)} en ${an}`,brut(Math.round(L[0][1]),DEV(v)),l.length>1?lig(L.map(([x,s])=>`${esc(x.nom)} : ${brut(Math.round(s),DEV(x))}`)):L[0][1]?'Entretien et dépenses notés.':'Aucune dépense notée.',['pageauto',v.id,'Voir la voiture'])}}}
+ /* Les prêts : « combien me doit Karim », « à qui je dois de l'argent », « il reste combien sur le crédit voiture » */
+ if(S.prets.length&&!b&&!est(/ (loyers?|retards?|impayes?) /)){const L=S.prets.filter(p=>!etatPret(p).fini),N=L.filter(p=>motsUtiles(p.nom).some(w=>w.length>2&&t.includes(` ${w} `))),moi=est(/ (je dois|dois je|mes dettes|dettes?) /),eux=est(/ (me doit|me doivent|on me doit) /),O=N.length?N:moi||eux||est(/ (prets?|prete|emprunt\w*|credits?) /)?L.filter(p=>moi===eux||(p.sens==='dois')===moi):[];
+  if(O.length&&(N.length&&(moi||eux||est(/ (reste|combien|rendu|credit|pret|prete) /))||!N.length)){const C=!N.length&&(eux||!moi)?chargesDues():[],s=sommes([...O.map(p=>[etatPret(p).reste,p.devise]),...C.map(m=>[m.montant,'D'])]).join(' et '),x=O[0],seul=O.length+C.length===1;return R1(seul?esc(x.nom):moi?'Ce que tu dois':eux?'Ce qu’on te doit':'Tes prêts',s,seul?sousPret(x)+'.':lig([...O.map(p=>`${esc(p.nom)} : ${p.sens==='dois'?'tu dois':'te doit'} ${brut(etatPret(p).reste,p.devise)}`),...C.map(m=>`${esc(titre(m))}, à la charge du locataire : ${brut(m.montant,'D')}`)]),seul?['pret',x.id,'Voir']:['vue','','Voir la page Argent','argent'])}}
  /* Les loyers en retard, ce qu'on te doit */
  if(est(/ (retards?|impayes?|qui me doit|me doit|doivent|pas paye|manque.* loyers?) /)&&!est(/ (papiers?|taches?|choses?) /)&&S.biens.length){const R=Calc.retards(S,debut(),j).filter(x=>!b||x.b===b),C=S.mvts.filter(x=>x.charge==='loc'&&!x.rendu&&(!b||x.bien===b.id)),s=R.reduce((q,x)=>q+x.r,0)+C.reduce((q,x)=>q+x.montant,0);
   return R1(b?`Ce qu’on te doit pour ${nb(b)}`:'Ce qu’on te doit',s?arg(s):'Rien',s?lig([...R.map(x=>`${nb(x.b)}, loyer ${de(nomP(x.b,x.m))} : ${brut(x.r,'D')}`),...C.map(x=>`${esc(titre(x))}, à la charge du locataire : ${brut(x.montant,'D')}`)]):'Aucun loyer en retard.',b||R[0]?versB(b||R[0].b):['vue','','Voir les biens','biens'])}
@@ -3439,7 +3574,7 @@ const sujetCarte=c=>Lire.TOUS[c.k]?c.k:Lire.VERSP[Vie.plat(c.ou||'')]||{papier:'
 /* Une carte du tunnel devient ce que le « + » aurait compris : un genre et ses champs. valider : pourquoi elle attend un oui au lieu d'être rangée d'office */
 function itemCarte(c,B=S.biens,P=S.projets.filter(p=>p.etat==='cours')){
  if(c.brut&&GENRES[c.brut.genre])return {...c.brut,source:'ia'};
- const lu=Vie.lire(c.t,auj(),B,P)[0]||{},[n,v,,h]=Array.isArray(c.net)?c.net:[c.t,'','',''],t=Vie.plat(c.t),d=bonneDate(c.d)?c.d:'';
+ const lu=Vie.lire(c.t,auj(),B,P,S.prets)[0]||{},[n,v,,h]=Array.isArray(c.net)?c.net:[c.t,'','',''],t=Vie.plat(c.t),d=bonneDate(c.d)?c.d:'';
  /* La somme en euros est sur la carte. Une somme en dinars est restée dans la phrase : on va la chercher, et elle quitte le titre */
  const q=+c.v>0?{montant:+c.v,devise:'€'}:Vie.sommeDe(c.t,auj()),somme=q?q.montant:0,devise=q?q.devise:'€',net=maj1(String(n||c.t).trim()),nom=((q?.trouve?Vie.titreDe(net,[q.trouve]):net)+(!h?'':/\d/.test(h)?h:Vie.moment(h))).slice(0,120),dedans=+c.v>0&&!!c.som&&lu.genre==='tache';
  const freq={12:1,4:3,1:12}[c.an]||0,sens=RENTRE.test(t)?'entree':'depense',lieu=lu.bien||(devise==='€'?'FR':''),projet=lu.projet?{projet:lu.projet}:{};
@@ -3453,6 +3588,7 @@ function itemCarte(c,B=S.biens,P=S.projets.filter(p=>p.etat==='cours')){
  if(c.g==='argent'){
   if(lu.sur)return lu; // un loyer qu'il reste à ranger : à lui de dire où
   if(!somme)return lu.genre==='loyer'?{...lu,valider:'Un loyer reçu : vérifie le bien et le mois.'}:tache();
+  if(lu.genre==='pret')return lu;
   if(DETTE.test(t))return {...tache(),titre:maj1(c.t.trim()).slice(0,120),note:''}; // « Sami me doit 50 euros » : rien n'est encore rentré
   if(lu.genre==='loyer')return {...lu,valider:'Un loyer reçu : vérifie le bien et le mois.'};
   if(lu.genre==='mensuel')return {...lu,titre:nom};
@@ -3472,7 +3608,7 @@ function itemCarte(c,B=S.biens,P=S.projets.filter(p=>p.etat==='cours')){
 /* Une phrase écrite dans le « + ». Vie.lire nomme ce qu'il reconnaît, avec ses biens et ses projets. Là où il ne voit qu'une chose à faire, la méthode du tunnel dit
    si c'en est bien une, ou de l'argent, un papier, une idée, une chose à retenir. Le tunnel et le « + » rangent donc pareil (essais/lecture.js) */
 function lisPhrase(p,B=S.biens,P=S.projets.filter(x=>x.etat==='cours')){
- const lu=Vie.lire(p,auj(),B,P),x=lu[0];if(lu.length!==1)return lu;
+ const lu=Vie.lire(p,auj(),B,P,S.prets),x=lu[0];if(lu.length!==1)return lu;
  /* Un solde, un relevé : le nom et la valeur, séparés comme dans le tunnel */
  if(x.genre==='info'){const c=Lire.carte(p),y=c&&itemCarte({...c,net:Lire.net(c)},B,P);return [y?.nom?{...x,titre:y.nom,nom:y.nom,valeur:y.valeur}:x]}
  if(x.genre==='avenir'&&!Vie.dateDe(p,auj()).date){const e=S.ech?.find(e=>memeNom(titre(e),x.titre));if(e)return [{...x,date:e.date}]; /* déjà notée : elle garde sa date */
@@ -3545,7 +3681,7 @@ function gestes(i){
 function saisieInfos(){const l=[...S.infos].sort((a,b)=>Vie.plat(a.nom)<Vie.plat(b.nom)?-1:1);
  return `<form id="f" novalidate>${tetef('À retenir')}${l.length?`<ul class="liste">${l.map(x=>`<li><button type="button" class="corpsl" data-act="info" data-id="${esc(x.id)}"><b>${joli(x.nom)}</b><small>${x.valeur?`<span class="repd">${joli(x.valeur)}</span>`:''}${Lire.TOUS[x.sujet]?esc(Lire.TOUS[x.sujet]):''}</small></button></li>`).join('')}</ul>`:'<p class="gris">Un code, une taille, un numéro : ce qu’on cherche toujours au mauvais moment.</p>'}<div class="actions"><button type="button" class="btn plein" data-act="info">Ajouter</button></div></form>`}
 /* Tout effacer : deux touchers, et une copie proposée d'abord */
-function saisieEfface(f){const n=[S.taches,S.projets,S.papiers,S.tous,S.ech,S.biens,S.fetes,S.infos,S.mensuel,S.comptes,S.voitures,S.compteurs,S.litiges,S.boite].reduce((a,l)=>a+l.length,0);
+function saisieEfface(f){const n=[S.taches,S.projets,S.papiers,S.tous,S.ech,S.biens,S.fetes,S.infos,S.mensuel,S.comptes,S.voitures,S.compteurs,S.litiges,S.prets,S.boite].reduce((a,l)=>a+l.length,0);
  return `<form id="f" novalidate>${tetef('Tout effacer ?')}<p>${n?pl(n,'chose disparaît','choses disparaissent'):'Tes réglages disparaissent'} de ce téléphone, avec les photos et les PDF. Sans copie de secours, impossible de les retrouver.${coffreOk()?' Garde le papier de tes six mots : il ouvre tes copies.':''}</p>${erreurP}<div class="actions tr"><button type="button" class="btn plein" data-act="sauver">Faire une copie d’abord</button><button type="button" class="btn" data-act="fermer">Garder</button><button type="button" class="btn" data-act="effacer"><span class="rose">${f.oui?'Oui, tout effacer':'Tout effacer'}</span></button></div></form>`}
 const DESSINH={linfos:saisieInfos,efface:saisieEfface}; // « infos » est le nom de la fiche d'une seule chose (FICHES) : la liste a le sien
 const ACTH={
@@ -3823,8 +3959,8 @@ function comprendre(t){
 async function colleCopie(t){
  const d=Lire.copieCollee(t);if(!d)return false;if(d==='coupée'){erreur('Il manque un bout de la copie. Copie tout le message, du début à la fin.','depot');return true}
  if(S.form?.genre==='depot'){brou.texte='';poseBrouillon()}await charger(d);return true}
-const bref=o=>[GENRES[o.genre],o.montant?brut(o.montant,o.devise):'',o.genre==='loyer'?nomsP(bienDe(o.bien),poseCarte(o).map(x=>x[0])):'',o.date?quand(o.date):'',o.fin?'jusqu’au '+date(o.fin,1):'',o.genre==='fete'&&o.jour?jourFete(o.jour):'',o.genre==='projet'&&o.etapes?.length?pl(o.etapes.length,'étape','étapes'):'',esc(o.valeur||'')].filter(Boolean).join(', ');
-const ditCompris=L=>L.length?`<p class="gris">Je comprends ça :</p><ul class="compris1">${L.slice(0,3).map(o=>`<li>${pastille(deCarte(o))}<span><b>${joli(o.titre)}</b><small>${bref(o)}</small></span></li>`).join('')}</ul>${L.length>3?`<p class="gris">Et ${pl(L.length-3,'autre','autres')}.</p>`:''}`:'';
+const bref=o=>o.genre==='pret'?['Prêt',esc(Lire.mini(suitePret(o)))].filter(Boolean).join(', '):[GENRES[o.genre],o.montant?brut(o.montant,o.devise):'',o.genre==='loyer'?nomsP(bienDe(o.bien),poseCarte(o).map(x=>x[0])):'',o.date?quand(o.date):'',o.fin?'jusqu’au '+date(o.fin,1):'',o.genre==='fete'&&o.jour?jourFete(o.jour):'',o.genre==='projet'&&o.etapes?.length?pl(o.etapes.length,'étape','étapes'):'',esc(o.valeur||'')].filter(Boolean).join(', ');
+const ditCompris=L=>L.length?`<p class="gris">Je comprends ça :</p><ul class="compris1">${L.slice(0,3).map(o=>`<li>${pastille(deCarte(o))}<span><b>${joli(nomCarte(o))}</b><small>${bref(o)}</small></span></li>`).join('')}</ul>${L.length>3?`<p class="gris">Et ${pl(L.length-3,'autre','autres')}.</p>`:''}`:'';
 function saisiePose(f){
  const L=f.lit?[]:comprendre(f.v.texte);
  return `<form id="f" class="poser${L.length?' ecrit':''}" novalidate>${tetef('Pose-le ici.')}
@@ -3858,7 +3994,7 @@ function gestesP(){let m=0;feuille.addEventListener('input',e=>{if(e.target.id!=
    Une tâche, un projet, une dépense : seulement quand son IA ou un fichier les redonne. Celui qui tape deux fois « Appeler le garage » peut en vouloir deux */
 const memeNom=(a,b)=>{const n=s=>Vie.plat(s||'').replace(/\s+/g,' ').trim();return n(a)===n(b)},deIA=b=>b.source==='ia'||b.source==='fichier';
 /* Plusieurs choses du même nom dans un seul message : trois acomptes, deux cantines. Elles ne se corrigent pas l'une l'autre. REPERE : ce qui les distingue. Rend 1 si chacune a le sien, 2 si elles ont le même */
-const REPERE={avenir:'date',papier:'fin',info:'valeur',mensuel:'montant'};
+const REPERE={avenir:'date',papier:'fin',info:'valeur',mensuel:'montant',pret:'montant'};
 function poseParmi(L){
  const cle=o=>[o.genre,Vie.plat(o.titre),o.sens||'',o.bien||''].join('|'),rep=o=>o[REPERE[o.genre]]??'',G=new Map();
  for(const o of L)if(o&&REPERE[o.genre])G.set(cle(o),(G.get(cle(o))||new Map()).set(JSON.stringify({...o,pourquoi:''}),rep(o))); // deux fois la même ligne n'en font qu'une
@@ -3882,6 +4018,8 @@ function dejaLa(b){
  if(g==='papier')return R('papiers',S.papiers.filter(x=>!x.mvt&&x.piece!=='edl'&&n(x.nom)&&(!b.bien||(x.bien||'')===b.bien)&&!(x.fichier&&b.fichier&&!x.fin&&!b.fin)),x=>(x.fin||'')===(b.fin||''),
   ()=>({...(b.fin?{fin:b.fin}:{}),...(b.ou?{ou:b.ou}:{}),...(b.fichier?{fichier:b.fichier,type:b.type||''}:{})}),x=>[le(x.fin,1),le(b.fin,1)],x=>[x.ou||'',b.ou||''],x=>[x.fichier&&b.fichier?'sa photo':'',b.fichier?'la nouvelle':'']);
  if(g==='info')return R('infos',S.infos.filter(x=>n(x.nom)),x=>(x.valeur||'')===(b.valeur||''),()=>b.valeur?{valeur:b.valeur}:{},x=>[x.valeur||'',b.valeur||'']);
+ /* Son IA donne ce qui reste à rendre : ce qui est déjà rendu ici s'y ajoute. Tapé à la main, un deuxième prêt à la même personne en est un autre ; un crédit, non */
+ if(g==='pret')return b.rendu||!deIA(b)&&!b.parMois?null:R('prets',ouverts(b.sens).filter(x=>n(x.nom)&&x.devise===b.devise&&estCredit(x)===!!b.parMois),x=>etatPret(x).reste===b.montant,x=>({...(b.parMois?{parMois:b.parMois}:b.montant?{montant:mil(b.montant+etatPret(x).rendu)}:{}),...(b.fin?{fin:b.fin}:{})}),x=>b.parMois?[brut(x.parMois,x.devise)+' par mois',brut(b.parMois,b.devise)+' par mois']:[brut(etatPret(x).reste,x.devise),b.montant?brut(b.montant,b.devise):''],x=>[le(x.fin,1),le(b.fin,1)]);
  if(g==='fete')return R('fetes',feteDe(b.titre),0,()=>({...(b.jour?{jour:b.jour}:{}),...(b.annee?{annee:b.annee}:{})}),x=>[x.jour?'le '+jourFete(x.jour):'',b.jour?'le '+jourFete(b.jour):''],x=>[x.annee?String(x.annee):'',b.annee?String(b.annee):'']);
  if(g==='cadeau'){const f=feteDe(b.pour);return R('fetes',f&&lignesDe(f.idees).some(n)&&f,0,()=>({}))}
  if(g==='idee')return R('projets',S.projets.find(x=>x.etat!=='fini'&&n(x.nom)),0,()=>({}));
@@ -3893,6 +4031,7 @@ function opsMaj(b){
  if(b.genre==='tache'){const t=dejaTache(b);if(!t)return b.fait?[]:null;return b.fait?[...finie(t.id),t.projet&&toucher(t.projet)]:[['taches',t.id,{...avant('taches',t.id),...(b.date?{date:b.date}:{})}]]}
  if(b.genre==='projet'){const p=dejaProjet(b);return p?opsMajProjet(p,b):null}
  const d=dejaLa(b);if(!d)return null;const a=avant(d.c,d.x.id),o={...a,...d.v};if(d.c==='echeances'&&o.date!==a.date){delete o.voulu;if(b.voulu)o.voulu=b.voulu}
+ if(d.c==='prets'){const l=estCredit(o)&&o.mensuel?ligneCredit(o,o.mensuel):null;return [...opsPret(d.x.id,o),l].filter(Boolean)}
  return d.c==='papiers'&&o.fin!==a.fin?opsPapier(d.x.id,o,prevDe(d.x.id,d.x)||(b.prevenir??60)):[[d.c,d.x.id,o]]}
 function opsMajProjet(p,b){
  const E=etapesDe(p),anc=avant('projets',p.id),ops=[['projets',p.id,{...anc,etat:anc.etat==='idee'?'cours':anc.etat,but:b.but||anc.but||'',touche:auj(),...(b.jour?{jour:b.jour}:{}),...(b.retour?{retour:b.retour}:{}),...(b.budget?{budget:b.budget}:{})}]],der=Math.max(0,...E.map(t=>+t.rang||0));
@@ -3904,7 +4043,8 @@ function opsMajProjet(p,b){
 /* « Tout garder » : deux cartes touchent parfois la même ligne, un projet et une de ses étapes. Chacune apporte ce qu'elle change, et n'efface pas ce que l'autre vient de poser */
 function fondre(ops){const M=new Map(),s=JSON.stringify;
  for(const o of ops.filter(Boolean)){const k=o[0]+'/'+o[1],q=M.get(k)?.[2],a=q&&o[2]&&avant(o[0],o[1]);if(!a){M.set(k,o);continue}
-  const n={...q};for(const c of new Set([...Object.keys(a),...Object.keys(o[2])]))if(s(o[2][c])!==s(a[c]))c in o[2]?n[c]=o[2][c]:delete n[c];M.set(k,[o[0],o[1],n])}
+  const n={...q};for(const c of new Set([...Object.keys(a),...Object.keys(o[2])]))if(s(o[2][c])!==s(a[c]))c in o[2]?n[c]=c==='rendus'?[...(q.rendus||[]),...o[2].rendus.slice((a.rendus||[]).length)]:o[2][c]:delete n[c];M.set(k,[o[0],o[1],n])} // deux remboursements du même prêt s'ajoutent
+ for(const [c,i,n] of [...M.values()])if(c==='prets'&&n){const r=rappelPret(i,n);r?M.set('taches/pret-'+i,r):M.delete('taches/pret-'+i)} // et la chose à faire dit ce qu'il reste après les deux
  return [...M.values()]}
 /* Rien ne bouge : la carte ne servirait à rien. « touche » n'est que le jour où on a regardé le projet */
 const rienDeNeuf=b=>{const s=o=>JSON.stringify(Object.entries(o).filter(([k])=>k!=='touche').sort()),l=opsMaj(b);return !!l&&l.filter(Boolean).every(([c,i,v])=>{const a=avant(c,i);return !!a&&!!v&&s(a)===s(v)})};
@@ -3955,7 +4095,7 @@ async function motsTenus(f){ // les deux mots sont bons : on garde
 }
 
 /* ---- La copie. Avec un coffre, elle se ferme d'abord, puis un toucher la range ---- */
-const compteCopie=()=>{const p=S.projets.length,a=papiersVus().length,c=[S.taches,S.tous,S.ech,S.biens,S.fetes,S.infos,S.mensuel,S.comptes,S.voitures,S.compteurs,S.litiges,S.faits,S.boite].reduce((n,l)=>n+l.length,0);return [p?pl(p,'projet','projets'):'',c?pl(c,'chose','choses'):'',a?pl(a,'papier','papiers'):''].filter(Boolean).join(', ')+(S.papiers.some(x=>x.fichier)||S.faits.some(x=>x.fichier)?', leurs photos':'')+'.'};
+const compteCopie=()=>{const p=S.projets.length,a=papiersVus().length,c=[S.taches,S.tous,S.ech,S.biens,S.fetes,S.infos,S.mensuel,S.comptes,S.voitures,S.compteurs,S.litiges,S.faits,S.prets,S.boite].reduce((n,l)=>n+l.length,0);return [p?pl(p,'projet','projets'):'',c?pl(c,'chose','choses'):'',a?pl(a,'papier','papiers'):''].filter(Boolean).join(', ')+(S.papiers.some(x=>x.fichier)||S.faits.some(x=>x.fichier)?', leurs photos':'')+'.'};
 function saisieCopie(f){
  if(!f.x)return histoire({fond:'rose',nom:'Copie de secours',corps:`<p class="gros">Je ferme ta copie.</p><p class="pet" id="avance">Quelques secondes.</p>${erreurP}`});
  const g=f.apercu.replace(/[+/=]/g,'').slice(0,48).match(/.{1,16}/g)||[];
@@ -4110,7 +4250,7 @@ const saisieReg=f=>`<form id="f" novalidate>${tetef('Réglages')}
  ${pastillePossible()?`<div class="bloc petitb"><ul class="menu" style="margin:0"><li><button type="button" data-act="pastille" aria-pressed="${!!S.reg.pastille}"><span><b>Pastille rouge sur l’icône</b><small>${S.reg.pastille?'Activée : elle compte tes choses critiques':'Le nombre de choses critiques, à jour chaque fois que tu ouvres l’appli'}</small></span><em>${S.reg.pastille?'Enlever':'Activer'}</em></button></li></ul></div>`:''}
  <div class="bloc petitb"><h3>Tes données</h3><p class="gris">Elles sont dans cette appli, sur cet appareil. Si tu supprimes l’appli, elles partent avec elle : garde une copie.</p><p class="gris">La sauvegarde iCloud de l’iPhone emporte aussi cette appli. Pour qu’Apple n’en ait pas la clé : Réglages de l’iPhone, ton nom, iCloud, Protection avancée des données.</p>
  <ul class="menu"><li><button type="button" data-act="sauver"><span><b>Faire une copie de secours</b></span>${fleche}</button></li><li><button type="button" data-act="secu"><span><b>Sécurité</b><small>${coffreOk()?'Tes copies sont illisibles sans tes six mots':S.coffre==='muet'?'Ta clé ne répond pas : ferme l’appli et rouvre-la':S.coffre?'Ta clé n’est plus là : refais tes six mots':'Tes copies se lisent sans mot de passe'}</small></span>${fleche}</button></li><li><label class="fich"><span><b>Charger un fichier</b><small>Une mise à jour ou une copie</small></span>${fleche}<input type="file" id="frecharge" accept=".json,.txt,application/json,text/plain"></label></li><li><button type="button" data-act="histoire"><span><b>Revenir sur un changement</b><small>Les quinze derniers</small></span>${fleche}</button></li><li><button type="button" data-act="gestes"><span><b>Revoir les gestes</b><small>Le bouton +, la carte du jour, la question</small></span>${fleche}</button></li>${DEMO?'':`<li><button type="button" data-act="revoir"><span><b>Revoir le tunnel</b><small>Une visite : rien n’est enregistré, rien n’est effacé</small></span>${fleche}</button></li>`}${DEMO?'':`<li><button type="button" data-act="toutoter"><span><b class="rose">Tout effacer</b><small>Repartir de zéro sur ce téléphone</small></span>${fleche}</button></li>`}</ul></div>
- ${abimees()?`<p class="gris petit">${abimees()>1?`${abimees()} lignes abîmées ne s’affichent pas. Elles restent dans tes copies.`:'Une ligne abîmée ne s’affiche pas. Elle reste dans tes copies.'}</p>`:''}<p class="gris petit">Version 9.10, du 2 janvier 2027</p></form>`;
+ ${abimees()?`<p class="gris petit">${abimees()>1?`${abimees()} lignes abîmées ne s’affichent pas. Elles restent dans tes copies.`:'Une ligne abîmée ne s’affiche pas. Elle reste dans tes copies.'}</p>`:''}<p class="gris petit">Version 9.11, du 2 janvier 2027</p></form>`;
 /* Ce que le tamis a laissé à la porte d'un fichier : on le dit, et de quel côté chercher */
 const ditDehors=d=>{const {n,ou}=Tamis.dehors(d),l=[...new Set(ou.map(c=>NOMSC[c.split('.')[0]]?.[1]).filter(Boolean))];return n?(n>1?`${n} choses mal formées sont restées dehors`:'Une chose mal formée est restée dehors')+(l.length?` (${l.slice(0,4).join(', ')}${l.length>4?'…':''}).`:'.'):''};
 const saisieRecharge=f=>`<form id="f" novalidate>${tetef('Reprendre une copie')}<p>Copie ${f.data.date?`du ${date(f.data.date.slice(0,10),1)}`:'sans date'} : ${pl(Object.keys(f.data.lignes).length,'ligne','lignes')}, ${pl(Object.keys(f.data.fichiers||{}).length,'fichier','fichiers')}.</p><p class="gris">Elle remplace tout ce qui est dans SofAI aujourd’hui.</p>${ditDehors(f.data)?`<p class="gris">${esc(ditDehors(f.data))}</p>`:''}${erreurP}<div class="actions"><button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="recharger">Tout remplacer</button></div></form>`;
@@ -4174,7 +4314,7 @@ async function validerFiche(f){
  if(g==='comptes'){const d=!!o.dette;Object.assign(o,{dette:d,maj:auj(),ordre:o.ordre||Date.now()});ops.push([g,i,o],releveAvec({[i]:o}));dit=`${o.nom} enregistré.`}
  if(g==='mensuel'){o.freq=+o.freq||1;ops.push([g,i,o]);dit=`${o.nom} enregistré.`}
  if(g==='infos'){o.cree=o.cree||auj();ops.push([g,i,o]);dit=`${o.nom} : noté.`}
- if(g==='papiers'){const prev=+o.prevenir||0;delete o.prevenir;if(f.v.fichier)Object.assign(o,{fichier:f.v.fichier,type:f.v.type||''});o.fichier??='';o.type??=''; /* la photo que la feuille montre : celle de la carte remplace l'ancienne */
+ if(g==='papiers'){if(pretDe(v.pret))o.pret=v.pret;const prev=+o.prevenir||0;delete o.prevenir;if(f.v.fichier)Object.assign(o,{fichier:f.v.fichier,type:f.v.type||''});o.fichier??='';o.type??=''; /* la photo que la feuille montre : celle de la carte remplace l'ancienne */
   if(f.blob){const z=$('f').querySelector('.plein');z.textContent='Envoi du fichier…';z.disabled=true;try{const r=await as.upload(f.blob);o.fichier=r.id;o.type=r.contentType}catch(e){z.disabled=false;z.textContent='Enregistrer';return erreur(e.code==='too_large'?'Ce fichier est trop lourd (32 Mo au plus).':'Le fichier n’est pas parti. Réessaie, ou enregistre sans lui.','x-fichier')}}
   ops.push(...opsPapier(i,o,prev));dit=`${o.nom} rangé.`}
  ops.push(...(g==='papiers'?[f.boite&&['boite',f.boite,null]]:finCarte(f,ops)));   // la feuille d'un papier montre déjà sa photo : si on l'a changée, c'est voulu
@@ -4209,6 +4349,7 @@ function propre(x){ // ne garde que ce que la page connaît
  else if(g==='fete')Object.assign(o,{jour:/^\d\d-\d\d$/.test(x.jour||'')?x.jour:'',annee:+x.annee>1899&&+x.annee<=+auj().slice(0,4)?+x.annee:null});
  else if(g==='cadeau'){if(!x.pour)return null;o.pour=String(x.pour).slice(0,40)}
  else if(g==='projet')Object.assign(o,{...(dt(x.jour)?{jour:x.jour}:{}),...(dt(x.retour)?{retour:x.retour}:{}),...(+x.budget>0?{budget:+x.budget}:{}),...(x.modele?{modele:String(x.modele)}:{}),but:String(x.but||'').slice(0,140),etapes:(Array.isArray(x.etapes)?x.etapes:[]).slice(0,12).map(e=>e&&typeof e==='object'&&!Array.isArray(e)?[Lire.propre(e.titre||e.t||'',120),dt(e.date),e.fait?1:0]:String(e).slice(0,120)).filter(e=>Array.isArray(e)?e[0]:e),etat:x.etat==='pause'?'pause':'cours'});
+ else if(g==='pret'){const pm=+(x.parMois??x.par_mois)>0?+(x.parMois??x.par_mois):null,fin=dt(x.fin);if(!(pm?fin||mt:mt))return null;Object.assign(o,{sens:pm||/^(je |j'|tu |nous |on )?(dois|doit|devons|emprunt|depense|sort)/.test(n(x.sens))&&!/me doi|nous doi/.test(n(x.sens))?'dois':'du',...(mt?{montant:mt}:{}),devise:/^d|dinar|tnd/i.test(x.devise||'')?'D':'€',date:dt(x.date),fin,...(pm?{parMois:pm}:{}),...(x.rendu===1&&mt&&!pm?{rendu:1}:{}),note:String(x.note||'').slice(0,140)})}
  else if(g==='idee')o.but=String(x.but||'').slice(0,140);
  else if(g==='info')Object.assign(o,{valeur:String(x.valeur||'').slice(0,200),sujet:Lire.TOUS[x.sujet]?x.sujet:''});
  else if(g==='mensuel'){if(!mt)return null;Object.assign(o,{montant:mt,devise:dev,sens:x.sens==='entree'?'entree':'depense',freq:[1,3,12].includes(+x.freq)?+x.freq:1})}
@@ -4228,7 +4369,7 @@ async function ranger(){
  if(dehors)note=dehors>1?`J’ai laissé ${dehors} lignes dehors : des numéros secrets.`:'J’ai laissé une ligne dehors : un numéro secret.';
  if(lu.length===1&&lu[0].genre==='projet'&&lu[0].source!=='message'&&!docs.length&&!items.length)return ouvreLance(lu[0],{phrase:maj1(txt),brouillon:1}); // tant que le projet n'est pas créé, la phrase reste dans le « + »
  /* Une photo et une seule ligne vont ensemble, si cette ligne sait garder une photo. Sinon la photo devient un papier */
- if(docs.length===1&&lu.length===1&&/^(papier|loyer|depense|entree|avenir)$/.test(lu[0].genre))lu[0].doc=docs[0];else if(!note&&docs.length)note='Donne un nom à chaque papier, et une date limite s’il en a une.';
+ if(docs.length===1&&lu.length===1&&/^(papier|loyer|depense|entree|avenir|pret)$/.test(lu[0].genre))lu[0].doc=docs[0];else if(!note&&docs.length)note='Donne un nom à chaque papier, et une date limite s’il en a une.';
  for(const d of docs)if(!lu.some(q=>q.doc===d))lu.push({genre:'papier',titre:d.type==='application/pdf'?d.nom.replace(/\.pdf$/i,''):'Photo du '+date(auj()),doc:d});
  items.push(...lu.reverse());   // la dernière posée passe devant : la première ligne écrite sera la première carte
  const envoyes=new Map(),ops=[],ids=[],vus=new Set(),exclus=[];let rang=(S.boite[0]?.rang??0)-1,cote=0;const P=items.map(propre);poseParmi(P);
@@ -4255,7 +4396,7 @@ function saisieCherche(f){return `<form id="f" novalidate>${tetef('Chercher')}<i
 function resultats(q){q=(q||'').trim();if(q.length<2)return blocEssais();const r=blocReponse(q),l=trouver(q);return r+(l?(r?'<h3 class="aussi">Trouvé aussi</h3>':'')+l:r?'':'<p class="gris">Rien trouvé.</p>')}
 function trouver(q){q=Vie.plat(q);const m=motsUtiles(q);
  const T=(...x)=>{const s=Vie.plat(x.join(' '));return s.includes(q)||m.length>0&&m.every(w=>s.includes(w))},l=[...S.biens.filter(b=>T(b.nom,b.locataire||'',b.note||'')).map(b=>['bien',b.id,b.nom,'Bien'+(b.locataire?', '+b.locataire:'')]),...papiersVus().filter(p=>T(p.nom,p.ou,p.note,nomBien(p.bien))).map(p=>[(p.projet||p.voiture||p.mvt||p.piece==='edl')&&p.fichier?'voir':'papier',p.id,p.nom,'Papier'+(p.ou?', original : '+p.ou:'')]),...S.taches.filter(t=>T(t.titre,t.note,t.qui||'',t.rep||'')).sort((a,b)=>!!a.fait-!!b.fait).map(t=>['tache',t.id,t.titre,t.fait?(t.rep?t.rep+'. ':'')+'Fait le '+date(t.fait):'À faire'+(t.date?', '+quand(t.date):'')]),...S.projets.filter(p=>T(p.nom,p.but)).map(p=>['projet',p.id,p.nom,{cours:'Projet',pause:'Projet en pause',idee:'Idée',fini:'Projet terminé'}[p.etat]]),
-  ...S.ech.filter(e=>T(titre(e),e.cat,nomBien(e.bien))).map(e=>['ech',e.id,titre(e),'À payer '+quand(e.date)+(e.montant?', '+montantDe(e):'')]),...S.tous.filter(x=>T(titre(x),x.cat,nomBien(x.pays==='FR'?'FR':x.bien))).sort((a,b)=>a.date<b.date?1:-1).map(x=>['mvt',x.id,titre(x),`${x.type==='entree'?'+':'−'}${montantDe(x)}, ${date(x.date,1)}`]),...S.fetes.filter(f=>T(f.nom,f.idees||'')).map(f=>['fete',f.id,f.nom,'Anniversaire'+(f.jour?', '+jourFete(f.jour):'')]),...S.voitures.filter(v=>T(v.nom,v.assureur||'',v.note||'','voiture')).map(v=>['pageauto',v.id,v.nom,'Voiture']),...S.compteurs.filter(c=>T(c.nom,'compteur',nomBien(c.lieu))).map(c=>['relever',c.id,c.nom,'Compteur'+(bienDe(c.lieu)?', '+bienDe(c.lieu).nom:'')]),...S.litiges.filter(x=>T(x.nom,x.qui||'',x.but||'','litige',nomBien(x.bien))).map(x=>['litige',x.id,x.nom,(x.etat==='fini'?'Litige réglé':'Litige en cours')+(bienDe(x.bien)?', '+bienDe(x.bien).nom:'')]),...S.faits.filter(x=>!x.avec&&T(x.texte)).map(x=>['mfait',x.id,x.texte.slice(0,80),date(x.jour,1)+(litigeDe(x.litige)?', '+litigeDe(x.litige).nom:'')]),...S.infos.filter(x=>T(x.nom,x.valeur||'')).map(x=>['info',x.id,x.nom,x.valeur||'À retenir']),...S.comptes.filter(c=>T(c.nom)).map(c=>['compte',c.id,c.nom,brut(c.solde,c.devise)]),...S.mensuel.filter(c=>T(c.nom)).map(c=>['mensuel',c.id,c.nom,brut(c.montant,c.devise)+', '+freqDit(c.freq||1)])];
+  ...S.ech.filter(e=>T(titre(e),e.cat,nomBien(e.bien))).map(e=>['ech',e.id,titre(e),'À payer '+quand(e.date)+(e.montant?', '+montantDe(e):'')]),...S.tous.filter(x=>T(titre(x),x.cat,nomBien(x.pays==='FR'?'FR':x.bien))).sort((a,b)=>a.date<b.date?1:-1).map(x=>['mvt',x.id,titre(x),`${x.type==='entree'?'+':'−'}${montantDe(x)}, ${date(x.date,1)}`]),...S.fetes.filter(f=>T(f.nom,f.idees||'')).map(f=>['fete',f.id,f.nom,'Anniversaire'+(f.jour?', '+jourFete(f.jour):'')]),...S.voitures.filter(v=>T(v.nom,v.assureur||'',v.note||'','voiture')).map(v=>['pageauto',v.id,v.nom,'Voiture']),...S.compteurs.filter(c=>T(c.nom,'compteur',nomBien(c.lieu))).map(c=>['relever',c.id,c.nom,'Compteur'+(bienDe(c.lieu)?', '+bienDe(c.lieu).nom:'')]),...S.litiges.filter(x=>T(x.nom,x.qui||'',x.but||'','litige',nomBien(x.bien))).map(x=>['litige',x.id,x.nom,(x.etat==='fini'?'Litige réglé':'Litige en cours')+(bienDe(x.bien)?', '+bienDe(x.bien).nom:'')]),...S.faits.filter(x=>!x.avec&&T(x.texte)).map(x=>['mfait',x.id,x.texte.slice(0,80),date(x.jour,1)+(litigeDe(x.litige)?', '+litigeDe(x.litige).nom:'')]),...S.infos.filter(x=>T(x.nom,x.valeur||'')).map(x=>['info',x.id,x.nom,x.valeur||'À retenir']),...S.prets.filter(p=>T(p.nom,p.note||'',estCredit(p)?'credit':'pret dette')).map(p=>['pret',p.id,p.nom,etatPret(p).fini?'Prêt rendu':estCredit(p)?sousPret(p):ditDu(p.nom,p.sens,brut(etatPret(p).reste,p.devise))]),...S.comptes.filter(c=>T(c.nom)).map(c=>['compte',c.id,c.nom,brut(c.solde,c.devise)]),...S.mensuel.filter(c=>T(c.nom)).map(c=>['mensuel',c.id,c.nom,brut(c.montant,c.devise)+', '+freqDit(c.freq||1)])];
  return l.length?`<ul class="liste">${l.slice(0,30).map(([a,i,t,s])=>`<li><button type="button" class="corpsl" data-act="${a}" data-id="${esc(i)}"><b>${esc(t)}</b><small>${esc(s)}</small></button></li>`).join('')}</ul>${l.length>30?`<p class="gris petit">Et ${l.length-30} autres : précise ta recherche.</p>`:''}`:''}
 
 /* Ouvrir, dessiner, relever, fermer */
@@ -4318,6 +4459,7 @@ function finCarte(f,ops=[],p){
 }
 function modifierCarte(b){ // ouvre la fiche qui correspond, déjà remplie ; l'enregistrer retire la carte
  const g=b.genre,p={boite:b.id},T=g==='tache'&&dejaTache(b),P=g==='projet'&&dejaProjet(b),d=!T&&!P&&dejaLa(b);
+ if(g==='pret'){const q=b.rendu&&pretDuNom(b);return ouvrir(q?{genre:'rendu',id:q.id,...p,v:{montant:nf2.format(b.montant),le:b.date||auj()}}:versPret(d?{...d.x,...d.v}:{...b,nom:b.titre,le:b.date,...(b.rendu?{montant:b.montant}:{})},{...p,...(d?{id:d.x.id}:{})}))}
  if(T)return ouvrir(fiche('taches',{...T,...(b.date?{date:b.date}:{})},p));
  if(P){const E=etapesDe(P);return ouvreLance({...b,titre:P.nom,jour:b.jour||P.jour,retour:b.retour||P.retour,budget:b.budget||P.budget,etapes:(b.etapes||[]).filter(e=>!E.some(q=>memeNom(q.titre,Array.isArray(e)?e[0]:e)))},{...p,maj:P.id,touche:true})}
  if(d?.c==='echeances')return ouvrir({genre:'mvt',mode:'ech',id:d.x.id,...p,v:enSaisie({...d.x,...d.v})});
@@ -4412,7 +4554,7 @@ feuille.addEventListener('change',e=>{const f=S.form,n=e.target.name;if(!f)retur
  if(e.target.id==='fedl'){if(e.target.files.length)prendreEdl(e.target.files);return}
  if(e.target.id==='ffait'){if(e.target.files.length)prendreFait(e.target.files);return}
  if(f.genre==='autofaire'&&n==='qui'){releve();const x=S.voitures.find(o=>o.id===f.v.qui);f.v.date=x?.[f.o]||'';f.v.assureur=x?.assureur||'';dessineForm();feuille.querySelector('[name=qui]:checked')?.focus();return}
- if(f.genre==='litige'&&n==='avec'||f.genre==='factures'&&n==='bien'){releve();dessineForm();feuille.querySelector(`input[name=${n}]:checked,select[name=${n}]`)?.focus();return}
+ if(f.genre==='litige'&&n==='avec'||f.genre==='npret'&&n==='sens'||f.genre==='factures'&&n==='bien'){releve();dessineForm();feuille.querySelector(`input[name=${n}]:checked,select[name=${n}]`)?.focus();return}
  if(e.target.id==='lliste'){f.v.liste=e.target.checked?'1':'0';return}
  if(f.genre==='compteur'&&(n==='genre'||n==='lieu')){releve();dessineForm();return}
  if(e.target.id==='fphoto'){const x=e.target.files[0];if(!x)return;releve();const suite=(b,u)=>{f.blob=b;f.nomF=x.name||'Photo';f.url=u;if(S.form===f)dessineForm()};if(x.type==='application/pdf')suite(x,'');else image(x,1800).then(b=>suite(b,URL.createObjectURL(b)),()=>erreur('Je n’arrive pas à ouvrir cette image.'));return}
@@ -4429,7 +4571,7 @@ $main.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='
  if(i==='curseur'){$('cv').textContent=eur(+v);$('cq').textContent=quandPret(projetDe(S.projet),+v)}});
 const estCopie=d=>[1,2,3].includes(d?.cockpit)&&!!d.lignes,lireCopie=async(f,dire)=>{try{const d=await Coffre.lit(f);if(!estCopie(d)&&!Coffre.est(d))throw 0;return d}catch{dire('Ce fichier n’est pas une copie de secours.')}};
 gestesH();gestesP();
-const rienDedans=()=>!S.projets.length&&!S.biens.length&&!S.taches.length&&!S.boite.length&&!S.comptes.length&&!S.papiers.length&&!S.fetes.length&&!S.voitures.length&&!S.compteurs.length&&!S.infos.length&&!S.tous.length&&!S.ech.length&&!S.mensuel.length&&!S.litiges.length&&!S.faits.length;
+const rienDedans=()=>!S.projets.length&&!S.biens.length&&!S.taches.length&&!S.boite.length&&!S.comptes.length&&!S.papiers.length&&!S.fetes.length&&!S.voitures.length&&!S.compteurs.length&&!S.infos.length&&!S.tous.length&&!S.ech.length&&!S.mensuel.length&&!S.litiges.length&&!S.faits.length&&!S.prets.length;
 async function charger(d){
  if(Coffre.est(d)){if(!Coffre.possible())return toast('Ce téléphone ne sait pas ouvrir une copie fermée.');const c=await Coffre.ouvreIci(d);if(!c)return ouvrir({genre:'cle',data:d,v:{six:''}});d=c} // fermée avec les mots de ce téléphone, elle s'ouvre toute seule
  if(!estCopie(d))return erreur('Ce fichier n’est pas pour SofAI.');
